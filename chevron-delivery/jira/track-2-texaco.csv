@@ -1,0 +1,534 @@
+"Issue ID","Parent ID","Issue Type","Summary","Epic Name","Epic Link","Description","Acceptance Criteria","Priority","Labels","Fix Version","External Key"
+"1","","Epic","Pod 2 · Texaco (repository texaco) · Set-up","Pod 2 · Texaco (repository texaco) · Set-up","","Pod 2 · Texaco (repository texaco) · Set-up (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-SET-UP"
+"2","","Epic","Pod 2 · Texaco (repository texaco) · Foundations","Pod 2 · Texaco (repository texaco) · Foundations","","Pod 2 · Texaco (repository texaco) · Foundations (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-FOUNDATIONS"
+"3","","Epic","Pod 2 · Texaco (repository texaco) · Blocks","Pod 2 · Texaco (repository texaco) · Blocks","","Pod 2 · Texaco (repository texaco) · Blocks (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-BLOCKS"
+"4","","Epic","Pod 2 · Texaco (repository texaco) · Templates","Pod 2 · Texaco (repository texaco) · Templates","","Pod 2 · Texaco (repository texaco) · Templates (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-TEMPLATES"
+"5","","Epic","Pod 2 · Texaco (repository texaco) · Integrations","Pod 2 · Texaco (repository texaco) · Integrations","","Pod 2 · Texaco (repository texaco) · Integrations (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-INTEGRATIONS"
+"6","","Epic","Pod 2 · Texaco (repository texaco) · Forms","Pod 2 · Texaco (repository texaco) · Forms","","Pod 2 · Texaco (repository texaco) · Forms (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-FORMS"
+"7","","Epic","Pod 2 · Texaco (repository texaco) · Migration","Pod 2 · Texaco (repository texaco) · Migration","","Pod 2 · Texaco (repository texaco) · Migration (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-MIGRATION"
+"8","","Epic","Pod 2 · Texaco (repository texaco) · Quality","Pod 2 · Texaco (repository texaco) · Quality","","Pod 2 · Texaco (repository texaco) · Quality (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-QUALITY"
+"9","","Epic","Pod 2 · Texaco (repository texaco) · Readiness","Pod 2 · Texaco (repository texaco) · Readiness","","Pod 2 · Texaco (repository texaco) · Readiness (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-READINESS"
+"10","","Epic","Pod 2 · Texaco (repository texaco) · Launch","Pod 2 · Texaco (repository texaco) · Launch","","Pod 2 · Texaco (repository texaco) · Launch (report/chevron-delivery).","","High","eds-migration lean-backlog","","TXC-LAUNCH"
+"11","1","Story","TXC-001 Team, access and board of Pod 2","","Pod 2 · Texaco (repository texaco) · Set-up","The Pod 2 · Texaco team staffed and with access to GitHub texaco, aem.live, da.live, Jira and the live sites; it works in its own repository, with no code shared with the other tracks.
+
+Depends on: PRG-001
+
+Plan: Pod 2 · Texaco (repository texaco) · step 0 Mobilise","Done when:
+- Roles staffed: delivery lead, product owner, tech lead, developers, migration, QA
+- Every member signs in to GitHub, da.live and the preview","High","eds-migration lean-backlog track-2 step-0","Pod 2 · Texaco (repository texaco)","TXC-001"
+"12","1","Story","TXC-002 Repository texaco from aem-boilerplate, Code Sync and CI","","Pod 2 · Texaco (repository texaco) · Set-up","github.com/{org}/texaco; AEM Code Sync; code-only canonical site texaco; branch protection, code owners, lint and PSI checks, pull requests with the branch preview link. The repository serves only the Texaco websites: this track owns all of it (scripts/, styles/tokens.css, blocks, brand files, integrations and import tooling), and a merge to main goes live only on this track's websites. The block contract (PRG-003) applies from the first pull request: the same block names, authoring tables, option class names and theme variable names as the other repositories.
+
+Depends on: TXC-001, PRG-003
+
+Plan: Pod 2 · Texaco (repository texaco) · step 1 Repository and sites","Done when:
+- A pull request shows its branch preview and passes the checks
+- https://main--texaco--{org}.aem.page answers
+- The visual comparison of every pull request covers every brand look of the repository (Texaco lubricants, Texaco fuels)
+- A merge to main changes only the Texaco websites of this track","High","eds-migration lean-backlog track-2 step-1","Pod 2 · Texaco (repository texaco)","TXC-002"
+"13","1","Story","TXC-003 Create the 16 websites with the Admin APIs (one site per domain)","","Pod 2 · Texaco (repository texaco) · Set-up","From the site manifest: each site in Experience Workspace (admin.da.live: site, locale folder, nav, footer, metadata, redirects) and in the configuration service (admin.hlx.page: code = texaco, content = content.da.live, profile texaco, access). Sites: www.texaco.com, www.texacolubricants.com, hu.texacolubricants.com, bg.texacolubricants.com, cz.texacolubricants.com, de.texacolubricants.com, fr.texacolubricants.com, gr.texacolubricants.com, it.texacolubricants.com, nl.texacolubricants.com, pl.texacolubricants.com, pt.texacolubricants.com, ro.texacolubricants.com, ru.texacolubricants.com, se.texacolubricants.com, www.texaco.com.ng
+
+Depends on: TXC-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 1 Repository and sites","Done when:
+- Every site previews a page from da.live on https://main--{site}--{org}.aem.page
+- Authors and publishers set per site
+- The set-up script runs twice without change","High","eds-migration lean-backlog track-2 step-1","Pod 2 · Texaco (repository texaco)","TXC-003"
+"14","2","Story","TXC-004 Theme: 2 brand files on the shared theme variable names of chevron (texaco.css, texaco-fuels.css)","","Pod 2 · Texaco (repository texaco) · Foundations","Shared tokens: Breakpoints: 768 px (tablet), 992 px (desktop navigation), 1200 px (wide), as Pod 1; Texaco fuels adds 581 and 900 px for the station finder; Content width: max 1200 px, centred, on all 15 websites; Gutters: 25 px at desktop, 0 to 20 px on mobile today (as Pod 1); Body text: Trebuchet MS 16 / 19.2 px, gray #6d6d6d (lubricants); D-DIN 16 / 19.2 px (fuels); Text scale p1 to p8: 30, 24, 20, 18, 16, 14, 11, 10 px — the same at every breakpoint, as Pod 1. One colour palette (texaco-red #da291c, texaco-red-dark #ad2116, dark #231f20, gray-line #d0d3d4, gray-section #f7f7f7, light-gray #f5f5f5 …). Brand files: texaco.css for www.texacolubricants.com, bg.texacolubricants.com, cz.texacolubricants.com, de.texacolubricants.com, fr.texacolubricants.com, gr.texacolubricants.com, hu.texacolubricants.com, it.texacolubricants.com, nl.texacolubricants.com, pl.texacolubricants.com, pt.texacolubricants.com, ro.texacolubricants.com, ru.texacolubricants.com, se.texacolubricants.com (Base brand file of the repository: one look for the hub and the 13 countries); texaco-fuels.css for www.texaco.com (Own brand file: D-DIN fonts, star logo, black footer; station finder styles like Chevron with Techron). Background colours are block option classes in the options sheet, never section metadata styles. Values, evidence and screenshots: report/chevron-delivery/tracks/texaco/brands.html
+
+Depends on: TXC-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 2 Theme","Done when:
+- Every website renders its fonts, colours, type scale, buttons and links like the live site at 390, 768 and 1440 px
+- Font web licences confirmed before the fonts are self-hosted: D-DIN (texaco.com) and Gotham Narrow Bold (fuels buttons) are self-hosted on the live site today: confirm the web licence for the new domains with Chevron brand / legal. Trebuchet MS is a system font.
+- Every button and link has a visible keyboard focus ring
+- The decisions proposed on December 6, 2026 are applied: Focus; Button hover; Texaco fuels link colour; Heading scale; Gutters; Header; Icons and fonts; Backgrounds
+- Every background option of the options sheet renders on every brand file (dark colours switch the text to white)
+- A token change is checked on every brand file of the repository
+- No change to styles/tokens.css or another track's brand files; a new theme variable is requested from Pod 1","High","eds-migration lean-backlog track-2 step-2","Pod 2 · Texaco (repository texaco)","TXC-004"
+"15","2","Story","TXC-005 Header and footer variants on the shared header and footer blocks","","Pod 2 · Texaco (repository texaco) · Foundations","The header and footer blocks of chevron are owned by Pod 1; this story adds the Texaco variants as named options set in site metadata (no brand check in the block JavaScript) and the Texaco brand-file styling. Header and navigation from a fragment per site, footer from a fragment per site, utility bar, country / language selector, share, cookie banner hook, 404 page. Measured on the live sites: Trebuchet MS look (texaco.css): Red utility bar #da291c, 38 px (56 px at tablet); header 94 px desktop (111 / 128 px where the labels wrap), 84 px mobile; Texaco Lubricants logo 80 × 80 px left; menu links Trebuchet MS 13.92 px bold uppercase black, hover light gray background; mega menu as Chevron Lubricants Light gray #f5f5f5, about 392 px, two link columns, links Trebuchet MS 16 / 22 px; D-DIN and D-DIN Bold look (texaco-fuels.css): Red utility bar 30 px; header 99 px desktop, 116 px tablet, 69 px mobile; Texaco star logo 46 × 55 px; menu links D-DIN 16 px Black, three link columns, white links (about 468 px desktop). Screenshots: report/chevron-delivery/tracks/texaco/brands.html
+
+Depends on: TXC-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 3 Page chrome","Done when:
+- Header and footer match the live site on every Pod 2 website at 390, 768 and 1440 px, menus open and closed
+- Navigation and footer authored per site in da.live
+- The header fits the longest menu labels of every language of the track
+- Keyboard: the menu opens, moves and closes with the keyboard; focus is visible","High","eds-migration lean-backlog track-2 step-3","Pod 2 · Texaco (repository texaco)","TXC-005"
+"16","3","Story","TXC-006 Block: Columns","","Pod 2 · Texaco (repository texaco) · Blocks","Block Columns of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-006; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Columns (placed by authors). Complexity Medium. Replaces 1 AEM component(s): multi-column (432 pages; Columns (no shadow cards on Texaco)). On 432 pages of the track, websites: www.texacolubricants.com 87, de.texacolubricants.com 43, ru.texacolubricants.com 32, nl.texacolubricants.com 30, ro.texacolubricants.com 27, se.texacolubricants.com 27, fr.texacolubricants.com 25, it.texacolubricants.com 25. Variants: Columns: Text, images, buttons side by side; logo rows. By authoring (no option): Columns per row = cells in the row (1 to 7; 7 only for logo rows); Image left or right = the cell it is authored in; Equal widths by default (20 / 20 / 20 / 20 / 20 = five cells); Stacks on mobile by default. Options (only where authoring cannot express it): split-60-40 = Wider first column (40 pages); split-40-60 = Wider last column (39 pages); split-25-50-25 = Wide middle column (26 pages); split-75-25 = Narrow last column (25 pages); split-25-75 = Narrow first column (image or icon beside text) (15 pages); center = Centre text and buttons (128 pages (buttons centred on 182)); dividers = A line between the columns (4 pages); no-stack = Keep the row on mobile (logos, icons) (72 pages). Block library entries (shown in the / menu): Columns, Columns (split-60-40), Columns (split-40-60), Columns (split-25-50-25), Columns (split-75-25), Columns (split-25-75), Columns (center), Columns (dividers), Columns (no-stack).  Example pages: https://www.texaco.com/ https://www.texacolubricants.com/ https://hu.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#columns
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps multi-column onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-006"
+"17","3","Story","TXC-007 Block: Cards","","Pod 2 · Texaco (repository texaco) · Blocks","Block Cards of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-007; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Cards (placed by authors). Complexity Medium. Replaces 9 AEM component(s): contact-tiles-component (3,181 pages; Product details (support tiles on the product pages); the same tiles elsewhere are Cards (contact)), selector (500 pages; Cards (contact) in one ""Where to buy"" fragment per website), html-component (253 pages; Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297)), contact-tiles (175 pages; Cards (contact)), promo (145 pages; Cards (marketing)), premium-tiles (36 pages; Cards (overlay)), timeline (14 pages; Cards (timeline)), testimonial (4 pages; Cards (quote)), image-tiles (1 page; Cards (overlay)). On 3,562 pages of the track, websites: www.texacolubricants.com 386, de.texacolubricants.com 334, se.texacolubricants.com 329, nl.texacolubricants.com 318, fr.texacolubricants.com 316, gr.texacolubricants.com 314, ru.texacolubricants.com 314, cz.texacolubricants.com 313. Variants: Cards: Image, text and link per card (today: brand cards in HTML components) | Cards (marketing): Promotion card with brand colour panel and angled image (today: promo) | Cards (overlay): Text over the image or video tile (today: premium tiles, image tiles) | Cards (contact): Icon, title, text and link per tile (today: contact tiles, ""Where to buy"" tiles) | Cards (quote): Quote, person, photo and button (today: testimonial) | Cards (timeline): Year, title, text and image on a time line (today: timeline). By authoring (no option): Cards per row = cells in the row (1 to 6); Image, text and button order = authored order; More rows = more cards; The ""Where to buy"" tiles (500 pages) are one fragment per website, placed on the pages as a link to the fragment. Options (only where authoring cannot express it): center = Centre text and buttons in the cards (promo buttons centred on 119 of 145 pages). Block library entries (shown in the / menu): Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline). Interactions seen on the live pages: Icon tiles with heading, text and link; brand theme.; Tiles linking to locator pages.; auto-advance (6.5s, no input); click next arrow (Next); click previous arrow.  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#cards
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps contact-tiles-component, selector, html-component, contact-tiles, promo, premium-tiles, timeline, testimonial, image-tiles onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-007"
+"18","3","Story","TXC-008 Block: Hero","","Pod 2 · Texaco (repository texaco) · Blocks","Block Hero of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-008; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Hero (placed by authors). Complexity Low. Replaces 1 AEM component(s): panel-with-button (46 pages; Hero (banner)). On 46 pages of the track, websites: nl.texacolubricants.com 6, cz.texacolubricants.com 5, de.texacolubricants.com 5, fr.texacolubricants.com 5, it.texacolubricants.com 5, pl.texacolubricants.com 5, ro.texacolubricants.com 5, ru.texacolubricants.com 5. Variants: Hero (banner): Call-to-action strip: heading, text and button on a colour, always centred (today: panel with button). By authoring (no option): Heading, text and button as authored; Always centred (46 of 46 pages). Options: none. Block library entries (shown in the / menu): Hero (banner).  Example pages: https://cz.texacolubricants.com/cs_cz/home/learning/about-our-brands/industrial-products.html https://de.texacolubricants.com/de_de/home/learning/about-our-brands/industrial-products.html https://fr.texacolubricants.com/fr_fr/home/learning/about-our-brands/industrial-products.html. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#hero
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps panel-with-button onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-008"
+"19","3","Story","TXC-009 Block: Carousel","","Pod 2 · Texaco (repository texaco) · Blocks","Block Carousel of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-009; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Carousel (placed by authors). Complexity Medium. Replaces 5 AEM component(s): square-carousel (108 pages; Carousel (cards)), carousel (36 pages; Carousel), image-carousel (1 page; Carousel (cards)), cards-carousel-component (1 page; Carousel (cards)), promo-carousel (1 page; Carousel). On 144 pages of the track, websites: ru.texacolubricants.com 19, de.texacolubricants.com 16, ro.texacolubricants.com 15, se.texacolubricants.com 15, it.texacolubricants.com 13, nl.texacolubricants.com 12, www.texacolubricants.com 10, pl.texacolubricants.com 10. Variants: Carousel: One slide at a time (today: carousel, promo carousel) | Carousel (cards): Pages of cards with arrows and a pager (today: square carousel on 108 pages, cards carousel, image carousel). By authoring (no option): Each row = one slide or one page of cards; Cards per page = cells in the row; Auto-advance, arrows and pager as on the live sites. Options: none. Block library entries (shown in the / menu): Carousel, Carousel (cards). Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (arrow-next gtm-square-carousel); click previous arrow; click 2nd of 5 tabs; click next arrow (item square center); next/prev arrows.  Example pages: https://www.texaco.com/ https://www.texacolubricants.com/en_uk/home/landing-pages/no_no/delo-600-adf.html https://hu.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#carousel
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps square-carousel, carousel, image-carousel, cards-carousel-component, promo-carousel onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-009"
+"20","3","Story","TXC-010 Block: Accordion","","Pod 2 · Texaco (repository texaco) · Blocks","Block Accordion of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-010; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Accordion (placed by authors). Complexity Low. Replaces 2 AEM component(s): accordion-text (69 pages; Accordion), drawer (9 pages; Accordion with one row; cards in the panel from a fragment). On 78 pages of the track, websites: de.texacolubricants.com 7, ro.texacolubricants.com 7, ru.texacolubricants.com 7, se.texacolubricants.com 7, www.texacolubricants.com 6, gr.texacolubricants.com 5, hu.texacolubricants.com 5, nl.texacolubricants.com 5. Variants: Accordion: Title and content per row (today: accordion text on 69 pages, drawer on 9). By authoring (no option): Each row = title | content; A link to a fragment in the content brings cards or columns into the panel (today: drawer). Options: none. Block library entries (shown in the / menu): Accordion. Interactions seen on the live pages: click 2nd of 2 tabs; click 1st of 1 expanders.  Example pages: https://www.texaco.com/en_us/home/compressed-natural-gas-faqs.html https://www.texacolubricants.com/en_uk/home/landing-pages/techron-fuel-system-cleaner.html https://hu.texacolubricants.com/hu_hu/home/learning/about-our-brands/delo.html. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#accordion
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps accordion-text, drawer onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-010"
+"21","3","Story","TXC-011 Block: List","","Pod 2 · Texaco (repository texaco) · Blocks","Block List of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-011; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. List (placed by authors). Complexity Low. Replaces 1 AEM component(s): check-list (12 pages; List). On 12 pages of the track, websites: nl.texacolubricants.com 4, cz.texacolubricants.com 1, de.texacolubricants.com 1, fr.texacolubricants.com 1, it.texacolubricants.com 1, pl.texacolubricants.com 1, ro.texacolubricants.com 1, ru.texacolubricants.com 1. Variants: List: A list with check icons; long lists show the first items and ""Show more"" (today: check list, 12 pages). By authoring (no option): Check = the :check: icon authored at the start of the item; ""Show more"" appears by itself on long lists. Options: none. Block library entries (shown in the / menu): List.  Example pages: https://cz.texacolubricants.com/cs_cz/home/learning/about-our-brands/industrial-products/power-gen-varnish-prevention.html https://de.texacolubricants.com/de_de/home/learning/about-our-brands/industrial-products/power-gen-varnish-prevention.html https://fr.texacolubricants.com/fr_fr/home/learning/about-our-brands/industrial-products/power-gen-varnish-prevention.html. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#list
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps check-list onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-011"
+"22","3","Story","TXC-012 Block: Embed","","Pod 2 · Texaco (repository texaco) · Blocks","Block Embed of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-012; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Embed (placed by authors). Complexity Low. Replaces 3 AEM component(s): html-component (253 pages; Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297)), video (80 pages; Embed (player with playlist)), iframe (2 pages; Embed). On 325 pages of the track, websites: www.texacolubricants.com 67, de.texacolubricants.com 32, ru.texacolubricants.com 24, ro.texacolubricants.com 23, se.texacolubricants.com 23, it.texacolubricants.com 22, nl.texacolubricants.com 22, pl.texacolubricants.com 20. Variants: Embed: Video player with playlist, or an embedded tool or calculator. By authoring (no option): The link decides: video links play, any other link is embedded (calculators, product selector: 40 HTML component iframes); Several video links = player with a playlist (80 pages); A video link in normal text opens the video in a pop-up. Options: none. Block library entries (shown in the / menu): Embed. Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (Next); click previous arrow; video; Embeds the external tool full-width..  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#embed
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps html-component, video, iframe onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-012"
+"23","3","Story","TXC-013 Block: Form","","Pod 2 · Texaco (repository texaco) · Blocks","Block Form of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-013; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Form (placed by authors). Complexity High. Replaces 4 AEM component(s): html-component (253 pages; Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297)), salesforce-embed-component (72 pages; Form (Salesforce CloudPages reference)), marketo-v3 (25 pages; Form (Marketo form id)), contact-us (1 page; Form (feedback form)). On 315 pages of the track, websites: www.texacolubricants.com 78, de.texacolubricants.com 45, nl.texacolubricants.com 28, ru.texacolubricants.com 24, it.texacolubricants.com 23, pl.texacolubricants.com 22, fr.texacolubricants.com 21, ro.texacolubricants.com 18. Variants: Form: Lead and contact forms (today: Salesforce CloudPages embeds on 72 pages, Marketo on 25, feedback form). By authoring (no option): The authored form reference decides where it posts; Fields come from the form definition, not from options. Options: none. Block library entries (shown in the / menu): Form. Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (Next); click previous arrow; Form fields and validation as configured in SFMC.; Posts to the SFMC CloudPages processor..  Example pages: https://www.texaco.com/en_us/home/contact-us.html https://www.texacolubricants.com/ https://hu.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#form
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps html-component, salesforce-embed-component, marketo-v3, contact-us onto it","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-013"
+"24","3","Story","TXC-014 Block: Search","","Pod 2 · Texaco (repository texaco) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 1, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 1: Search; Pod 3: Search. Behaviour differences are named options, never brand checks. Search (placed by authors). Complexity High. Replaces 2 AEM component(s): search-results (15 pages; Search), search-box (5 pages; Search). On 20 pages of the track, websites: www.texaco.com 6, bg.texacolubricants.com 1, cz.texacolubricants.com 1, de.texacolubricants.com 1, gr.texacolubricants.com 1, www.texacolubricants.com 1, fr.texacolubricants.com 1, hu.texacolubricants.com 1. Variants: Search: Search box and results with paging (15 search pages, 5 search boxes). By authoring (no option): Placed on the search page; the header search goes to it. Options: none. Block library entries (shown in the / menu): Search. Interactions seen on the live pages: Results list for q with paging..  Example pages: https://www.texaco.com/en_us/home/find-a-station.html https://www.texacolubricants.com/en_uk/home/search-results.html https://hu.texacolubricants.com/hu_hu/home/search-results.html. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#search
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 1, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Placed on the search page; the header search goes to it
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Search
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps search-results, search-box onto it","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-014"
+"25","3","Story","TXC-015 Block: Locator","","Pod 2 · Texaco (repository texaco) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 1, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 1: Locator (distributors), Locator (stations), Locator (map), Locator (search); Pod 3: Locator (stations). Behaviour differences are named options, never brand checks. Locator (placed by authors). Complexity High. Replaces 4 AEM component(s): retailer-finder (54 pages; Locator (distributors) with the brand filter), find-a-station (5 pages; Locator (stations)), distributor (1 page; Locator (distributors)), find-a-station-search (1 page; Locator (search)). On 61 pages of the track, websites: www.texaco.com 6, nl.texacolubricants.com 5, bg.texacolubricants.com 4, cz.texacolubricants.com 4, de.texacolubricants.com 4, gr.texacolubricants.com 4, www.texacolubricants.com 4, fr.texacolubricants.com 4. Variants: Locator (distributors): Distributor and retailer finder with filters (today: retailer finder on 54 pages, distributor) | Locator (stations): Gas station finder of texaco.com (today: find a station, 5 pages) | Locator (search): Small search box that opens the station finder (today: find a station search). By authoring (no option): Market and language from the page; Brand filter as an authored row. Options: none. Block library entries (shown in the / menu): Locator (distributors), Locator (stations), Locator (search). Interactions seen on the live pages: Brand filter, location input, radius, map + list.; Find a Station and Plan a Trip modes.; Search options panel with radius and amenity filters.; Map / list views; station cards.; Location input (Google Places), radius 'search within N miles', ISOCLEAN Certified marketers only toggle, Search >.; Results plotted on a Google map with markers (list below)..  Example pages: https://www.texaco.com/ https://www.texacolubricants.com/en_uk/home/where-to-buy/find-a-distributor.html https://hu.texacolubricants.com/hu_hu/home/where-to-buy/find-a-distributor.html. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#locator
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 1, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Market and language from the page; Brand filter as an authored row
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Locator (distributors), Locator (stations), Locator (search)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps retailer-finder, find-a-station, distributor, find-a-station-search onto it","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-015"
+"26","3","Story","TXC-016 Block: Product list","","Pod 2 · Texaco (repository texaco) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 1, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 1: Product list, Product list (carousel). Behaviour differences are named options, never brand checks. Product list (placed by authors). Complexity High. Replaces 1 AEM component(s): product-list-component (578 pages; Product list; Product list (carousel) for featured products). On 578 pages of the track, websites: de.texacolubricants.com 45, pl.texacolubricants.com 44, www.texacolubricants.com 43, fr.texacolubricants.com 42, cz.texacolubricants.com 41, it.texacolubricants.com 41, nl.texacolubricants.com 41, ro.texacolubricants.com 41. Variants: Product list: Product tiles with filters (catalogue and brand pages: 540 pages) | Product list (carousel): Featured products on content, article and home pages. By authoring (no option): Category or brand authored in the block; Tiles and filters from the AEM product API. Options: none. Block library entries (shown in the / menu): Product list, Product list (carousel). Interactions seen on the live pages: Paged carousel with numbered pager and prev/next.; Brand themes via --texaco / --caltex modifiers..  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#product-list
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 1 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Category or brand authored in the block; Tiles and filters from the AEM product API
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Product list, Product list (carousel)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps product-list-component onto it","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-016"
+"27","3","Story","TXC-017 Block: Article list","","Pod 2 · Texaco (repository texaco) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 1, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 1: Article list, Article list (carousel). Behaviour differences are named options, never brand checks. Article list (placed by authors). Complexity Medium. Replaces 2 AEM component(s): knowledge-center (289 pages; Article list), html-component (253 pages; Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297)). On 539 pages of the track, websites: www.texacolubricants.com 292, de.texacolubricants.com 31, pt.texacolubricants.com 27, it.texacolubricants.com 21, pl.texacolubricants.com 19, ro.texacolubricants.com 19, ru.texacolubricants.com 19, nl.texacolubricants.com 18. Variants: Article list: Articles with filter and load more (today: knowledge centre on 289 pages) | Article list (carousel): Featured blog posts on the home pages (today: HTML component blog slider, 14 pages). By authoring (no option): Tag or filter authored in the block; Articles come from the query index. Options: none. Block library entries (shown in the / menu): Article list, Article list (carousel). Interactions seen on the live pages: click 1st of 1 expanders; video; auto-advance (6.5s, no input); click next arrow (Next); click previous arrow.  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#article-list
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 1 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Tag or filter authored in the block; Articles come from the query index
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Article list, Article list (carousel)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps knowledge-center, html-component onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-017"
+"28","3","Story","TXC-018 Block: Link menu","","Pod 2 · Texaco (repository texaco) · Blocks","Block Link menu of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-018; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Link menu (placed by authors). Complexity Low. Replaces 1 AEM component(s): page-links-dropdown (275 pages; Link menu). On 275 pages of the track, websites: bg.texacolubricants.com 22, gr.texacolubricants.com 22, hu.texacolubricants.com 22, pt.texacolubricants.com 22, ru.texacolubricants.com 22, cz.texacolubricants.com 21, de.texacolubricants.com 19, www.texacolubricants.com 19. Variants: Link menu: A drop-down that jumps to one of a list of pages (today: page links dropdown, 275 pages). By authoring (no option): The links as an authored list. Options: none. Block library entries (shown in the / menu): Link menu.  Example pages: https://www.texacolubricants.com/en_uk/home/products/by_brand/delo.html https://hu.texacolubricants.com/hu_hu/home/products/by_brand/delo.html https://bg.texacolubricants.com/bg_bg/home/products/by_brand/delo.html. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#link-menu
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps page-links-dropdown onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-018"
+"29","3","Story","TXC-019 Block: Table","","Pod 2 · Texaco (repository texaco) · Blocks","Block Table of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-019; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Table (placed by authors). Complexity Low. Replaces 1 AEM component(s): html-component (253 pages; Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297)). On 253 pages of the track, websites: www.texacolubricants.com 62, de.texacolubricants.com 26, it.texacolubricants.com 17, nl.texacolubricants.com 15, pl.texacolubricants.com 15, ru.texacolubricants.com 15, fr.texacolubricants.com 14, ro.texacolubricants.com 14. Variants: Table: Data table (today: tables inside HTML components, 5 pages). By authoring (no option): Rows and columns as authored; first row = header. Options: none. Block library entries (shown in the / menu): Table. Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (Next); click previous arrow.  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Background options (options sheet, no section metadata): light-gray, texaco-red, blue, techron-gray, havoline-yellow, havoline, delo, caltex-blue, blue-2, black. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#table
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps html-component onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-019"
+"30","3","Story","TXC-020 Block: Article header","","Pod 2 · Texaco (repository texaco) · Blocks","Block Article header of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-023; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Article header (automatic, nothing for authors to place). Complexity Low. Replaces 3 AEM component(s): banner (250 pages; Article header (title band, author and tags from metadata)), author-bio (250 pages; Article header (author from metadata)), title-header (95 pages; Article header). On 344 pages of the track, websites: www.texacolubricants.com 467, pt.texacolubricants.com 28, de.texacolubricants.com 13, nl.texacolubricants.com 12, ro.texacolubricants.com 10, it.texacolubricants.com 9, cz.texacolubricants.com 8, gr.texacolubricants.com 8. Variants: Article header: Title band, author, date and tags of an article. By authoring (no option): Nothing to place: built from the page metadata. Options: none.  Example pages: https://www.texacolubricants.com/en_uk/home/become-distributor.html https://hu.texacolubricants.com/hu_hu/home/become-distributor.html https://bg.texacolubricants.com/bg_bg/home/become-distributor.html. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#article-header
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps banner, author-bio, title-header onto it","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-020"
+"31","3","Story","TXC-021 Block: Modal","","Pod 2 · Texaco (repository texaco) · Blocks","Block Modal of the texaco repository, with the same name, authoring table and options as in the chevron repository (CHV-025; block contract). This story covers the Texaco websites: the block code, the Texaco styling in the Texaco brand file, the variants and options its pages use, its library sample pages and the import of its pages. Modal (automatic, nothing for authors to place). Complexity Low. Replaces 1 AEM component(s): contact-us-button (4,075 pages; A button linking to the contact form fragment, opened in the Modal). On 4,075 pages of the track, websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281, cz.texacolubricants.com 279, ru.texacolubricants.com 276. Variants: Modal: Pop-up with a fragment (the contact form of the floating contact button). By authoring (no option): Nothing to place: any link to a /modals/ fragment opens it in a pop-up. Options: none.  Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. Plan and evidence: report/chevron-delivery/tracks/texaco/block-plan.html#modal
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 3 Page chrome","Done when:
+- Block name, authoring table and option names match the block contract; the Texaco styling lives in the Texaco brand file
+- Every variant and option the Texaco pages use renders like the live pages on the Texaco looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps contact-us-button onto it","High","eds-migration lean-backlog track-2 step-3","Pod 2 · Texaco (repository texaco)","TXC-021"
+"32","3","Story","TXC-022 Normal content and icons (no block)","","Pod 2 · Texaco (repository texaco) · Blocks","These AEM components become normal authored content, heading anchors, icons or the header and footer fragments, so nothing is built as a block: richtext (760 pages) → Normal text; colours and sizes follow the block background option and the headings; text on a colour band = one-cell Columns with the background option, divider (682 pages) → Horizontal line, html-component (253 pages) → Split at import: brand cards → Cards (151), calculators and iframes → Embed (40), blog slider → Article list (carousel) (14), tables → Table (5), forms → Form (4), the rest normal text (297), article-page-content (250 pages) → Normal text and images of the article; its blue title band is the Article header, social-media (26 pages) → Heading and icon links as normal content, anchor-tag (19 pages) → Heading id (a link to #id jumps to the heading), finder-buttons (13 pages) → Heading and buttons as normal content. No section metadata styles: a colour band is a block with a background option (text on a colour band = a one-cell Columns with the option).
+
+Depends on: TXC-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- The import parser turns each of these components into normal content, heading anchors, icons or the fragments; it never writes section metadata styles
+- Text that sits on a colour band today is imported as a one-cell Columns with the background option
+- Icons used (:check:, social icons) are in the icons folder of the repository","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-022"
+"33","3","Story","TXC-023 Block library and the / menu","","Pod 2 · Texaco (repository texaco) · Blocks","The Texaco entries of the block library of the texaco repository in Experience Workspace: a sample page per block with every variant and option entry (33 entries: Columns, Columns (split-60-40), Columns (split-40-60), Columns (split-25-50-25), Columns (split-75-25), Columns (split-25-75), Columns (center), Columns (dividers), Columns (no-stack), Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline), Hero (banner), Carousel, Carousel (cards), Accordion, List, Embed, Form, Search, Locator (distributors), Locator (stations), Locator (search), Product list, Product list (carousel), Article list, Article list (carousel), Link menu, Table), the blocks sheet, the options sheet with the class names of every block option and background option (131 rows: report/chevron-delivery/tracks/texaco/options-sheet.csv) and the icons. Authors type / and pick the entry; no option has to be typed by hand, no section metadata style exists.
+
+Depends on: TXC-006, TXC-007, TXC-008, TXC-009, TXC-010, TXC-011, TXC-012, TXC-013, TXC-014, TXC-015, TXC-016, TXC-017, TXC-018, TXC-019, TXC-020, TXC-021, TXC-022
+
+Plan: Pod 2 · Texaco (repository texaco) · step 4 Blocks","Done when:
+- Every library entry renders on the preview with real sample content from the live sites
+- Typing / in a page lists every block and variant of the repository
+- The options sheet lists every option class with its label; picking one adds the class to the block
+- Library set in the site configuration of every Pod 2 website","High","eds-migration lean-backlog track-2 step-4","Pod 2 · Texaco (repository texaco)","TXC-023"
+"34","4","Story","TXC-024 Page templates (8)","","Pod 2 · Texaco (repository texaco) · Templates","Templates of the pages the track migrates: product-detail 2,506, content-page 766, article 624, brand-listing 79, locator 60, contact-form 31, search-results 15, home 14 (the product detail page has its own story).
+
+Depends on: TXC-006, TXC-007, TXC-008, TXC-009, TXC-010, TXC-011, TXC-012, TXC-013, TXC-014, TXC-015, TXC-016, TXC-017, TXC-018, TXC-019, TXC-020, TXC-021, TXC-022, TXC-023
+
+Plan: Pod 2 · Texaco (repository texaco) · step 6 Templates","Done when:
+- One pilot page per template signed off on each brand look of the track
+- Responsive at 390, 768 and 1440 px","High","eds-migration lean-backlog track-2 step-6","Pod 2 · Texaco (repository texaco)","TXC-024"
+"35","4","Story","TXC-025 Product detail page (2,506 pages): automatic Product details block","","Pod 2 · Texaco (repository texaco) · Templates","The product detail template (product-detail) on 14 website(s): www.texacolubricants.com 213, gr.texacolubricants.com 202, de.texacolubricants.com 193, se.texacolubricants.com 193, cz.texacolubricants.com 192, fr.texacolubricants.com 190, nl.texacolubricants.com 187, bg.texacolubricants.com 177. On Edge Delivery the page is the automatic Product details block (nothing for authors to place); it replaces contact-tiles-component (3,181), sticky-nav (2,506), fast-facts (2,506), pdp-header (2,506): product header, sticky in-page navigation, fast facts, product content and the support tiles (contact, SDS / PDS, where to buy). Product data comes from the AEM product API; the page is prerendered for search engines and LLMs (content overlay with the json2html service) with schema.org Product and BreadcrumbList JSON-LD and a short product URL (solution design and SEO alignment). Data sheets (PDS / SDS) linked from the document app. Blocks on these pages (block plan): Modal (2,506), Product details (2,506).
+
+Depends on: TXC-024
+
+Plan: Pod 2 · Texaco (repository texaco) · step 6 Templates","Done when:
+- Every product page renders from the AEM product API on every brand look of the track, matching the live site at 390, 768 and 1440 px
+- The prerendered page has the full product content in the HTML and valid Product and BreadcrumbList JSON-LD
+- The old product addresses redirect to the short product URL
+- PDS / SDS links open the document app","High","eds-migration lean-backlog track-2 step-6","Pod 2 · Texaco (repository texaco)","TXC-025"
+"36","5","Story","TXC-026 Integration: Adobe Helix RUM","","Pod 2 · Texaco (repository texaco) · Integrations","Adobe Helix RUM on 4,096 pages the track migrates. What it is today: Real user monitoring script of Edge Delivery (already on some pages); measures page speed and clicks without cookies. Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texaco.com/ https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. On Edge Delivery: Built into Edge Delivery (real user monitoring). Owner: Platform.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- RUM data visible for every website of the track
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-026"
+"37","5","Story","TXC-027 Integration: Google Tag Manager","","Pod 2 · Texaco (repository texaco) · Integrations","Google Tag Manager on 4,096 pages the track migrates. What it is today: Tag container loaded on every page; it fires the analytics and marketing tags. Containers in the page code: GTM-TGZ24WD (4,315 pages), GTM-KDTTVF9 (4,315 pages), GTM-T92FCG (22 pages). Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texaco.com/ https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. On Edge Delivery: Loaded once, after the page (delayed phase), one container per brand; every tag through it. Owner: Analytics owner.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Container loads on every website; no tag in block code
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): GTM-TGZ24WD (4,315 pages), GTM-KDTTVF9 (4,315 pages), GTM-T92FCG (22 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-027"
+"38","5","Story","TXC-028 Integration: Marketo Munchkin (tracking)","","Pod 2 · Texaco (repository texaco) · Integrations","Marketo Munchkin (tracking) on 4,096 pages the track migrates. What it is today: Marketo Munchkin tracking script (munchkin.marketo.net); no Marketo form on most pages. Munchkin ids in the page code: 494-SKC-981 (4,337 pages). Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texaco.com/ https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. On Edge Delivery: Marketo Munchkin tracking script (munchkin.marketo.net, no Marketo form on the pages): loaded through the tag manager after marketing consent. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Munchkin loads only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 494-SKC-981 (4,337 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-028"
+"39","5","Story","TXC-029 Integration: reCAPTCHA / hCaptcha","","Pod 2 · Texaco (repository texaco) · Integrations","reCAPTCHA / hCaptcha on 4,077 pages the track migrates. What it is today: Google reCAPTCHA on the contact and lead forms (www.google.com/recaptcha); one site key per form owner. Site keys in the page code: 6LeylvIhAAAAAPSgsdJ0kCCfUVszAeytvYONmqXo (66 pages), 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (1 pages). Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texaco.com/en_us/home/contact-us.html https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. On Edge Delivery: Site keys valid for the new domains; loaded only on pages with a form. Owner: Marketing / IT.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Forms pass the check from the production and preview hosts
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 6LeylvIhAAAAAPSgsdJ0kCCfUVszAeytvYONmqXo (66 pages), 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (1 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-029"
+"40","5","Story","TXC-030 Integration: OneTrust (consent)","","Pod 2 · Texaco (repository texaco) · Integrations","OneTrust (consent) on 4,076 pages the track migrates. What it is today: Cookie banner and preference centre (cdn.cookielaw.org, geolocation.onetrust.com); its categories decide which tags may run. Domain script ids in the page code: a7bb1a05-043a-440c-bc55-4945e5ff25f1 (1 pages). Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texaco.com/ https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/. On Edge Delivery: OneTrust script with the new domains in its domain list; categories drive every tag. Owner: Privacy owner.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Banner and preference centre work on every domain; tags wait for consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): a7bb1a05-043a-440c-bc55-4945e5ff25f1 (1 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-030"
+"41","5","Story","TXC-031 Integration: Google Analytics / GA4","","Pod 2 · Texaco (repository texaco) · Integrations","Google Analytics / GA4 on 4,075 pages the track migrates. What it is today: Page views and events sent to Google Analytics (GA4 measurement id, older Universal Analytics id on some pages). GA4 ids in the page code: G-HTCT689029 (42 pages). Websites: www.texacolubricants.com 589, de.texacolubricants.com 306, se.texacolubricants.com 287, nl.texacolubricants.com 286, gr.texacolubricants.com 285, fr.texacolubricants.com 281 …. Example pages: https://www.texacolubricants.com/ https://hu.texacolubricants.com/ https://bg.texacolubricants.com/ https://cz.texacolubricants.com/. On Edge Delivery: Through the tag manager, consent category analytics. Owner: Analytics owner.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Page views and events arrive in the GA4 property
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): G-HTCT689029 (42 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-031"
+"42","5","Story","TXC-032 Integration: LinkedIn Insight","","Pod 2 · Texaco (repository texaco) · Integrations","LinkedIn Insight on 589 pages the track migrates. What it is today: LinkedIn Insight tag (snap.licdn.com) for B2B ads measurement. Partner ids in the page code: 598073 (610 pages). Websites: www.texacolubricants.com 589. Example pages: https://www.texacolubricants.com/ https://www.texacolubricants.com/en_uk/home/Our-People.html https://www.texacolubricants.com/en_uk/home/become-distributor.html https://www.texacolubricants.com/en_uk/home/cbp/social-media-posts.html. On Edge Delivery: Through the tag manager, marketing consent. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Fires only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 598073 (610 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-032"
+"43","5","Story","TXC-033 Integration: Facebook Pixel","","Pod 2 · Texaco (repository texaco) · Integrations","Facebook Pixel on 239 pages the track migrates. What it is today: Meta pixel (connect.facebook.net) for ads measurement. Pixel ids in the page code: 1391306922536305 (248 pages). Websites: pt.texacolubricants.com 239. Example pages: https://pt.texacolubricants.com/ https://pt.texacolubricants.com/pt_pt/home/become-distributor.html https://pt.texacolubricants.com/pt_pt/home/chevron-warranty.html https://pt.texacolubricants.com/pt_pt/home/chevron-warranty/texaco-warranty-belgium.html. On Edge Delivery: Through the tag manager, consent category marketing. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Fires only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 1391306922536305 (248 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-033"
+"44","5","Story","TXC-034 Integration: YouTube embed","","Pod 2 · Texaco (repository texaco) · Integrations","YouTube embed on 133 pages the track migrates. What it is today: YouTube players and playlists embedded in video blocks (www.youtube.com/embed). Websites: de.texacolubricants.com 13, nl.texacolubricants.com 13, ro.texacolubricants.com 13, ru.texacolubricants.com 13, se.texacolubricants.com 13, www.texacolubricants.com 11 …. Example pages: https://www.texaco.com/ https://www.texacolubricants.com/en_uk/home/landing-pages/no_no/delo-600-adf.html https://hu.texacolubricants.com/hu_hu/home/learning/about-our-brands/delo/delo-customer-success-stories.html https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/delo/delo-customer-success-stories.html. On Edge Delivery: Video / embed block, lazy and consent-gated. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Videos play after consent; no player before interaction
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-034"
+"45","5","Story","TXC-035 Integration: Drift (chat)","","Pod 2 · Texaco (repository texaco) · Integrations","Drift (chat) on 76 pages the track migrates. What it is today: Drift chat widget. Websites: se.texacolubricants.com 76. Example pages: https://se.texacolubricants.com/sv_se/home/learning/about-our-brands/delo/delo-600-adf.html https://se.texacolubricants.com/sv_se/home/learning/about-our-brands/techron/faqs.html https://se.texacolubricants.com/sv_se/home/products/aries-xlx-32.html https://se.texacolubricants.com/sv_se/home/products/atf-hd-389.html. On Edge Delivery: Keep or retire (decision); if kept, through the tag manager. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Decision implemented
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-035"
+"46","5","Story","TXC-036 Integration: Salesforce (Experience/Marketing Cloud)","","Pod 2 · Texaco (repository texaco) · Integrations","Salesforce (Experience/Marketing Cloud) on 13 pages the track migrates. What it is today: Salesforce Marketing / Experience Cloud tracking and links. Websites: www.texacolubricants.com 1, hu.texacolubricants.com 1, bg.texacolubricants.com 1, cz.texacolubricants.com 1, de.texacolubricants.com 1, fr.texacolubricants.com 1 …. Example pages: https://www.texacolubricants.com/en_uk/home/where-to-buy.html https://hu.texacolubricants.com/hu_hu/home/where-to-buy.html https://bg.texacolubricants.com/bg_bg/home/where-to-buy.html https://cz.texacolubricants.com/cs_cz/home/where-to-buy.html. On Edge Delivery: Marketing Cloud tracking / Experience Cloud links through the tag manager. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Tracking and links work from the new domains
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-036"
+"47","5","Story","TXC-037 Integration: Salesforce Embedded Service (chat SDK)","","Pod 2 · Texaco (repository texaco) · Integrations","Salesforce Embedded Service (chat SDK) on 13 pages the track migrates. What it is today: Salesforce chat (embedded_svc, chevron.my.site.com ESW deployment, salesforce-scrt.com business hours). Deployments in the page code: embedded_svc (13 pages). Websites: www.texacolubricants.com 1, hu.texacolubricants.com 1, bg.texacolubricants.com 1, cz.texacolubricants.com 1, de.texacolubricants.com 1, fr.texacolubricants.com 1 …. Example pages: https://www.texacolubricants.com/en_uk/home/where-to-buy.html https://hu.texacolubricants.com/hu_hu/home/where-to-buy.html https://bg.texacolubricants.com/bg_bg/home/where-to-buy.html https://cz.texacolubricants.com/cs_cz/home/where-to-buy.html. On Edge Delivery: Chat loader after consent; one chat generation kept (decision). Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Chat opens on the pages that have it today
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): embedded_svc (13 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-037"
+"48","5","Story","TXC-038 Integration: Google Maps","","Pod 2 · Texaco (repository texaco) · Integrations","Google Maps on 7 pages the track migrates. What it is today: Google Maps JavaScript API with a browser key in the page (maps.googleapis.com): map, geocoding and place autocomplete of the locators. Loaders in the page code: maps.googleapis.com/maps/api/js (key in page) (7 pages). Websites: www.texaco.com 7. Example pages: https://www.texaco.com/ https://www.texaco.com/en_us/home/contact-us.html https://www.texaco.com/en_us/home/find-a-station.html https://www.texaco.com/en_us/home/renewable-diesel-blend.html. On Edge Delivery: Browser key restricted to the new domains (HTTP referrers). Owner: Chevron API owners.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Maps load on every locator; key refuses other domains
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): maps.googleapis.com/maps/api/js (key in page) (7 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-038"
+"49","5","Story","TXC-039 Integration: Vimeo embed","","Pod 2 · Texaco (repository texaco) · Integrations","Vimeo embed on 2 pages the track migrates. What it is today: Vimeo players embedded in pages. Websites: de.texacolubricants.com 2. Example pages: https://de.texacolubricants.com/de_de/home/landing-pages/hdax-effiziente-gasmotorenole-webinar-2025/webinar.html https://de.texacolubricants.com/de_de/home/landing-pages/hdax-effiziente-gasmotorenole-webinar/webinar.html. On Edge Delivery: Embed block, lazy and consent-gated. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- Videos play after consent
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-039"
+"50","5","Story","TXC-040 Integration: Chevron StationFinder API (apis.chevron.com)","","Pod 2 · Texaco (repository texaco) · Integrations","Station finder on texaco.com. Seen live (browser requests and page code, 2026-12-06): apis.chevron.com/api/StationFinder/nearby. Example pages: https://www.texaco.com/ https://www.texaco.com/en_us/home/find-a-station.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-040"
+"51","5","Story","TXC-041 Integration: Chevron GeoIP to location API","","Pod 2 · Texaco (repository texaco) · Integrations","Default city of the station finder. Seen live (browser requests and page code, 2026-12-06): apis.chevron.com/api/GeoIPToLocation/getcity. Example pages: https://www.texaco.com/en_us/home/contact-us.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-041"
+"52","5","Story","TXC-042 Integration: Chevron distributor / installer locator (JSONP)","","Pod 2 · Texaco (repository texaco) · Integrations","Distributor finders of the Texaco sites. Seen live (browser requests and page code, 2026-12-06): chevrondelo.chevron.com/api/ws_techron-marketerLocator-search.en-gb.aspx. Example pages: https://bg.texacolubricants.com/bg_bg/home/where-to-buy/find-a-distributor.html https://cz.texacolubricants.com/cs_cz/home/where-to-buy/find-a-distributor.html https://de.texacolubricants.com/de_de/home/where-to-buy/find-a-distributor.html https://fr.texacolubricants.com/fr_fr/home/where-to-buy/find-a-distributor.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-042"
+"53","5","Story","TXC-043 Integration: Olyslager lubricant advisor","","Pod 2 · Texaco (repository texaco) · Integrations","Product advisor. Seen live (browser requests and page code, 2026-12-06): api.olyslager.com/data, api.olyslager.com/config, api.olyslager.com/auth/authentication/token. In the page code of 42 pages. Example pages: https://bg.texacolubricants.com/bg_bg/home/services/self-services/heavy-duty-diesel/heavy-duty-product-selector.html https://bg.texacolubricants.com/bg_bg/home/services/self-services/personal-rec-vehicles/chevron-products-selector.html https://cz.texacolubricants.com/cs_cz/home/services/self-services/heavy-duty-diesel/heavy-duty-product-selector.html https://cz.texacolubricants.com/cs_cz/home/services/self-services/personal-rec-vehicles/chevron-products-selector.html. Dependency: Lubricants marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-043"
+"54","5","Story","TXC-044 Integration: earlweb product selector","","Pod 2 · Texaco (repository texaco) · Integrations","Product selector iframe. Not seen on the public pages read: confirm with the owner whether it is still used. Dependency: Lubricants marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-044"
+"55","5","Story","TXC-045 Integration: Qualtrics site intercept","","Pod 2 · Texaco (repository texaco) · Integrations","Surveys (tag manager). Seen live (browser requests and page code, 2026-12-06): siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php. Example pages: https://bg.texacolubricants.com/bg_bg/home/chevron-warranty.html https://bg.texacolubricants.com/ https://bg.texacolubricants.com/bg_bg/home/products/by_brand/delo.html https://bg.texacolubricants.com/bg_bg/home/contact-us.html. Dependency: Marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-045"
+"56","5","Story","TXC-046 Integration: PDS / SDS document app (cglapps.chevron.com)","","Pod 2 · Texaco (repository texaco) · Integrations","Data sheet links. Seen live (browser requests and page code, 2026-12-06): cglapps.chevron.com/sdspds/HomePage.aspx, cglapps.chevron.com/msdspds/PDSDetailPage.aspx. In the page code of 4,315 pages. Example pages: https://bg.texacolubricants.com/ https://bg.texacolubricants.com/bg_bg/home/become-distributor.html https://bg.texacolubricants.com/bg_bg/home/chevron-warranty.html https://bg.texacolubricants.com/bg_bg/home/chevron-warranty/texaco-warranty-belgium.html. Dependency: Chevron lubricants allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-046"
+"57","5","Story","TXC-047 Replace AEM servlet: knowledge center","","Pod 2 · Texaco (repository texaco) · Integrations","Article and video lists. Today on AEM, called as /bin/chevron/knowledgecenter. Example pages: https://bg.texacolubricants.com/bg_bg/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment.html https://bg.texacolubricants.com/bg_bg/home/learning/from-chevron/industrial-machinery.html https://cz.texacolubricants.com/cs_cz/home/learning/from-chevron/industrial-machinery.html https://cz.texacolubricants.com/cs_cz/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment.html. Replacement: Edge Delivery query index.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains
+- The example pages above show the same results on Edge Delivery","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-047"
+"58","5","Story","TXC-048 Replace AEM servlet: site search","","Pod 2 · Texaco (repository texaco) · Integrations","Header search and search results. Today on AEM (not seen on the public pages read). Replacement: Query index per site and locale.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains","High","eds-migration lean-backlog track-2 step-7","Pod 2 · Texaco (repository texaco)","TXC-048"
+"59","6","Story","TXC-049 Form integration: Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronbusiness.com)","","Pod 2 · Texaco (repository texaco) · Forms","Forms of the track that post to Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronbusiness.com) (69 pages the track migrates). Today: the form posts from the browser (POST) to https://cloud.northamerica.chevronbusiness.com/form-processor-v3; fields: firstName, lastName, company, phone, email, MobilePhone, street, city, state, postalCode, productlist, comments; required: city, email, firstName, lastName, phone, postalCode, state, street; hidden: LeadSource, Status, contactKey, country, currencyIsoCode, formId, formName, formURL; reCAPTCHA: yes. Honeypot: formURL. Example pages: https://www.texaco.com/en_us/home/renewable-diesel-blend/b2b-business-solutions.html https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo.html https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo/delo-600-adf.html https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo/texaco-delo-400.html https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo/texaco-delo-400-xsp-sd.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-049"
+"60","6","Story","TXC-050 Form integration: Brevo (Sendinblue)","","Pod 2 · Texaco (repository texaco) · Forms","Forms of the track that post to Brevo (Sendinblue) (4 pages the track migrates). Today: the form posts from the browser (POST) to https://7ca4750e.sibforms.com/serve/MUIEAMHIumyfrkaq7kMtjNG6G9KV5oeOdjowoR4v5RQuM_AHJ4hG9NiLPRh1cj_jyvK5BF-VblvnlIQaiYflV9KMwLly4UNrDp2KhT1x8GL_WkNxwhSxg-ig19cmCZI2XZj7CXfmNZGThrtPkil5FMtgXcH5OljY7XCvWTmIdcdOHlpsU2dzqho_5wgOv-_K6Uv0wpROOMRz_3t6; fields: NAME, EMAIL, ADDRESS, DIETARY_REQUIREMENTS, PHONE_NUMBER, INVITED_BY, FOREIGN_CORRUPT_PRACTICES_ACT, email_address_check; required: ADDRESS, EMAIL, FOREIGN_CORRUPT_PRACTICES_ACT, NAME, PHONE_NUMBER; hidden: locale; reCAPTCHA: no. Honeypot: email_address_check. Consent text: ""Chevron AlBakri Lubricants Company (CBL) may wish to contact you by email with relevant information about our products and services in the future. Please click "". Example pages: https://www.texacolubricants.com/en_uk/home/landing-pages/ipowere-2022-technology-seminar-and-annual-lunch.html https://www.texacolubricants.com/en_uk/home/landing-pages/transport-and-logistics-awards-2022.html https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo/delo-600-adf-roadshow-registration.html https://gr.texacolubricants.com/el_gr/home/learning/about-our-brands/delo/delo-600-adf-roadshow-registration.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-050"
+"61","6","Story","TXC-051 Form integration: Salesforce Web-to-Case / Web-to-Lead","","Pod 2 · Texaco (repository texaco) · Forms","Forms of the track that post to Salesforce Web-to-Case / Web-to-Lead (1 page the track migrates). Today: the form posts from the browser (POST) to https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8; fields: captcha_settings; required: checked in JavaScript; hidden: 00N1O00000Bm2Ke, 00N300000015pY9, 00N300000015pb2, 00N300000015pbC, 00N300000015pcU, 00N5Y00000Qdv0E, 00N5Y00000Qdv0q, 00N5Y00000Qdv0v; reCAPTCHA: yes. Honeypot: retURL. Example pages: https://www.texaco.com/en_us/home/contact-us.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-2 step-5","Pod 2 · Texaco (repository texaco)","TXC-051"
+"62","7","Story","TXC-052 Import tooling, URL map and pilot","","Pod 2 · Texaco (repository texaco) · Migration","Importer writing into the sites of the track (admin.da.live), URL map (old URL → new URL; other addresses of a page → its official address), pilot: texaco.com with one page per template (Texaco fuels), plus one page per Texaco lubricants template imported from texacolubricants.com and signed off (not launched).
+
+Depends on: TXC-003, TXC-024
+
+Plan: Pod 2 · Texaco (repository texaco) · step 9 Import and pilot","Done when:
+- Pilot pages signed off
+- One page per Texaco lubricants template signed off on texacolubricants.com
+- URL map rules agreed
+- Import re-runs safely","High","eds-migration lean-backlog track-2 step-9","Pod 2 · Texaco (repository texaco)","TXC-052"
+"63","7","Story","TXC-053 Bulk migration of the 4,096 pages the track migrates","","Pod 2 · Texaco (repository texaco) · Migration","Per website, in wave order: www.texaco.com 21, www.texacolubricants.com 589, hu.texacolubricants.com 221, bg.texacolubricants.com 256, cz.texacolubricants.com 279, de.texacolubricants.com 306, fr.texacolubricants.com 281, gr.texacolubricants.com 285, it.texacolubricants.com 265, nl.texacolubricants.com 286, pl.texacolubricants.com 270, pt.texacolubricants.com 239, ro.texacolubricants.com 235, ru.texacolubricants.com 276, se.texacolubricants.com 287, www.texaco.com.ng 0. Pages owned by another website are not imported here. Note for the team: this story is to be split into one story per website of the track (15 websites: www.texaco.com, www.texacolubricants.com, hu.texacolubricants.com, bg.texacolubricants.com, cz.texacolubricants.com, de.texacolubricants.com, fr.texacolubricants.com, gr.texacolubricants.com, it.texacolubricants.com, nl.texacolubricants.com, pl.texacolubricants.com, pt.texacolubricants.com, ro.texacolubricants.com, ru.texacolubricants.com, se.texacolubricants.com). The idea is to migrate one pilot page of each template first and sign it off, then run the bulk migration of the rest. It is kept as one story for now.
+
+Depends on: TXC-052
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Every page of the website's page list imported (pages/<site>.csv)
+- Import report without failures","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-053"
+"64","7","Story","TXC-054 Redirects: 9,389 list URLs that are not a page to migrate","","Pod 2 · Texaco (repository texaco) · Migration","Other addresses of a page (column of pages/<site>.csv), broken URLs, URLs ending on another website: one 301 each to the right page (or retired); per-site redirects sheet. Every list URL with its status: report/all-websites.
+
+Depends on: TXC-052
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Every URL of the lists answers 200 on its website or one 301
+- No redirect chain or loop","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-054"
+"65","8","Story","TXC-055 Quality baseline on the pilot","","Pod 2 · Texaco (repository texaco) · Quality","Accessibility (WCAG 2.2 AA), Core Web Vitals, SEO (canonical, hreflang between the sites of a brand, sitemap, robots), cross-browser, visual regression per brand.
+
+Depends on: TXC-052
+
+Plan: Pod 2 · Texaco (repository texaco) · step 10 Quality","Done when:
+- Baseline reports pass on the pilot
+- Visual regression runs on every pull request on every brand look of the chevron repository","High","eds-migration lean-backlog track-2 step-10","Pod 2 · Texaco (repository texaco)","TXC-055"
+"66","9","Story","TXC-056 Production readiness: CDN, domains and cut-over","","Pod 2 · Texaco (repository texaco) · Readiness","Production CDN routes each domain of the track to its site; push invalidation; robots and sitemap per domain; cut-over and rollback rehearsed on the pilot domain; authors trained.
+
+Depends on: PRG-002
+
+Plan: Pod 2 · Texaco (repository texaco) · step 11 Production readiness","Done when:
+- Cut-over and rollback rehearsed
+- Authors of each website trained","High","eds-migration lean-backlog track-2 step-11","Pod 2 · Texaco (repository texaco)","TXC-056"
+"67","10","Story","TXC-057 Launch wave 2.0 Pilot: www.texaco.com","","Pod 2 · Texaco (repository texaco) · Launch","Texaco fuels: a small website (Texaco brand file, fuels header, station finder, app and card links) that proves the repository, the brand file, import and every gate; the pilot gate also imports one page per Texaco lubricants template from texacolubricants.com (not launched) so those templates are proven before wave 2.1. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.texaco.com 21.
+
+Depends on: PRG-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-057"
+"68","10","Story","TXC-058 Launch wave 2.1 Texaco lubricants hub: www.texacolubricants.com","","Pod 2 · Texaco (repository texaco) · Launch","First Texaco lubricants launch (English): the lubricants templates (product detail, knowledge centre) on the Texaco look. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.texacolubricants.com 589.
+
+Depends on: PRG-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-058"
+"69","10","Story","TXC-059 Launch wave 2.2 Texaco country sites: hu.texacolubricants.com, bg.texacolubricants.com, cz.texacolubricants.com, de.texacolubricants.com, fr.texacolubricants.com, gr.texacolubricants.com, it.texacolubricants.com, nl.texacolubricants.com, pl.texacolubricants.com, pt.texacolubricants.com, ro.texacolubricants.com, ru.texacolubricants.com, se.texacolubricants.com","","Pod 2 · Texaco (repository texaco) · Launch","13 countries repeating the hub; translation QA per locale. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: hu.texacolubricants.com 221, bg.texacolubricants.com 256, cz.texacolubricants.com 279, de.texacolubricants.com 306, fr.texacolubricants.com 281, gr.texacolubricants.com 285, it.texacolubricants.com 265, nl.texacolubricants.com 286, pl.texacolubricants.com 270, pt.texacolubricants.com 239, ro.texacolubricants.com 235, ru.texacolubricants.com 276, se.texacolubricants.com 287.
+
+Depends on: PRG-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-059"
+"70","10","Story","TXC-060 Launch wave 2.3 texaco.com.ng (when decided): www.texaco.com.ng","","Pod 2 · Texaco (repository texaco) · Launch","No page today: new site, redirect or retired. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.texaco.com.ng 0.
+
+Depends on: PRG-005
+
+Plan: Pod 2 · Texaco (repository texaco) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-2 step-12","Pod 2 · Texaco (repository texaco)","TXC-060"

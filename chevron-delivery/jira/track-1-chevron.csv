@@ -1,0 +1,660 @@
+"Issue ID","Parent ID","Issue Type","Summary","Epic Name","Epic Link","Description","Acceptance Criteria","Priority","Labels","Fix Version","External Key"
+"1","","Epic","Pod 1 · Chevron (repository chevron) · Set-up","Pod 1 · Chevron (repository chevron) · Set-up","","Pod 1 · Chevron (repository chevron) · Set-up (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-SET-UP"
+"2","","Epic","Pod 1 · Chevron (repository chevron) · Foundations","Pod 1 · Chevron (repository chevron) · Foundations","","Pod 1 · Chevron (repository chevron) · Foundations (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-FOUNDATIONS"
+"3","","Epic","Pod 1 · Chevron (repository chevron) · Blocks","Pod 1 · Chevron (repository chevron) · Blocks","","Pod 1 · Chevron (repository chevron) · Blocks (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-BLOCKS"
+"4","","Epic","Pod 1 · Chevron (repository chevron) · Templates","Pod 1 · Chevron (repository chevron) · Templates","","Pod 1 · Chevron (repository chevron) · Templates (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-TEMPLATES"
+"5","","Epic","Pod 1 · Chevron (repository chevron) · Integrations","Pod 1 · Chevron (repository chevron) · Integrations","","Pod 1 · Chevron (repository chevron) · Integrations (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-INTEGRATIONS"
+"6","","Epic","Pod 1 · Chevron (repository chevron) · Forms","Pod 1 · Chevron (repository chevron) · Forms","","Pod 1 · Chevron (repository chevron) · Forms (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-FORMS"
+"7","","Epic","Pod 1 · Chevron (repository chevron) · Sign-in","Pod 1 · Chevron (repository chevron) · Sign-in","","Pod 1 · Chevron (repository chevron) · Sign-in (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-SIGN-IN"
+"8","","Epic","Pod 1 · Chevron (repository chevron) · Migration","Pod 1 · Chevron (repository chevron) · Migration","","Pod 1 · Chevron (repository chevron) · Migration (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-MIGRATION"
+"9","","Epic","Pod 1 · Chevron (repository chevron) · Quality","Pod 1 · Chevron (repository chevron) · Quality","","Pod 1 · Chevron (repository chevron) · Quality (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-QUALITY"
+"10","","Epic","Pod 1 · Chevron (repository chevron) · Readiness","Pod 1 · Chevron (repository chevron) · Readiness","","Pod 1 · Chevron (repository chevron) · Readiness (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-READINESS"
+"11","","Epic","Pod 1 · Chevron (repository chevron) · Launch","Pod 1 · Chevron (repository chevron) · Launch","","Pod 1 · Chevron (repository chevron) · Launch (report/chevron-delivery).","","High","eds-migration lean-backlog","","CHV-LAUNCH"
+"12","1","Story","CHV-001 Team, access and board of Pod 1","","Pod 1 · Chevron (repository chevron) · Set-up","The Pod 1 · Chevron team staffed and with access to GitHub chevron, aem.live, da.live, Jira and the live sites; it works in its own repository, with no code shared with the other tracks.
+
+Depends on: PRG-001
+
+Plan: Pod 1 · Chevron (repository chevron) · step 0 Mobilise","Done when:
+- Roles staffed: delivery lead, product owner, tech lead, developers, migration, QA
+- Every member signs in to GitHub, da.live and the preview","High","eds-migration lean-backlog track-1 step-0","Pod 1 · Chevron (repository chevron)","CHV-001"
+"13","1","Story","CHV-002 Repository chevron from aem-boilerplate, Code Sync and CI","","Pod 1 · Chevron (repository chevron) · Set-up","github.com/{org}/chevron; AEM Code Sync; code-only canonical site chevron; branch protection, code owners, lint and PSI checks, pull requests with the branch preview link. The repository serves only the Chevron websites: this track owns all of it (scripts/, styles/tokens.css, blocks, brand files, integrations and import tooling), and a merge to main goes live only on this track's websites. The block contract (PRG-003) applies from the first pull request: the same block names, authoring tables, option class names and theme variable names as the other repositories.
+
+Depends on: CHV-001, PRG-003
+
+Plan: Pod 1 · Chevron (repository chevron) · step 1 Repository and sites","Done when:
+- A pull request shows its branch preview and passes the checks
+- https://main--chevron--{org}.aem.page answers
+- The visual comparison of every pull request covers every brand look of the repository (Chevron, Marine, Oronite, Techron)
+- A merge to main changes only the Chevron websites of this track","High","eds-migration lean-backlog track-1 step-1","Pod 1 · Chevron (repository chevron)","CHV-002"
+"14","1","Story","CHV-003 Create the 8 websites with the Admin APIs (one site per domain)","","Pod 1 · Chevron (repository chevron) · Set-up","From the site manifest: each site in Experience Workspace (admin.da.live: site, locale folder, nav, footer, metadata, redirects) and in the configuration service (admin.hlx.page: code = chevron, content = content.da.live, profile chevron, access). Sites: www.chevronlubricants.com, www.chevronlubricants.ca, fr.chevronlubricants.ca, latinamerica.chevronlubricants.com, www.chevronmarineproducts.com, www.oronite.com, www.chevronwithtechron.com, www.chevroncontechron.com
+
+Depends on: CHV-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 1 Repository and sites","Done when:
+- Every site previews a page from da.live on https://main--{site}--{org}.aem.page
+- Authors and publishers set per site
+- The set-up script runs twice without change","High","eds-migration lean-backlog track-1 step-1","Pod 1 · Chevron (repository chevron)","CHV-003"
+"15","2","Story","CHV-004 Theme: styles/tokens.css (theme variable names shared by Tracks 1 to 3) and 4 brand files (chevron.css, chevron-marine.css, chevron-oronite.css, chevron-with-techron.css)","","Pod 1 · Chevron (repository chevron) · Foundations","Shared tokens: Breakpoints: 768 px (tablet), 992 px (desktop navigation), 1200 px (wide); 480 px and 808 px used by a few components; Techron adds 581, 900 and 1024 px for the station finder; Content width: max 1200 px, centred; full-bleed sections at 100 %; Gutters: 25 px at desktop and tablet; 0 to 20 px on mobile today (components add 12 to 15 px); Body text: Brand body font 16 / 19.2 px, colour #6d6d6d; Text scale p1 to p8: 30, 24, 20, 18, 16, 14, 11, 10 px — the same at every breakpoint. One colour palette (strong-blue #0c2e72, dark-blue #0b2d71, blue #0066b2, link-blue #2459a9, blue-2 #017da4, blue-7 #edf2fa …). Brand files: chevron.css for www.chevronlubricants.com, www.chevronlubricants.ca, fr.chevronlubricants.ca, latinamerica.chevronlubricants.com (Base brand file of the repository); chevron-marine.css for www.chevronmarineproducts.com (Variant of chevron.css: logo, utility bar, heading weight, footer); chevron-oronite.css for www.oronite.com (Variant of chevron.css: link blue, heading scale, dark footer, button hover); chevron-with-techron.css for www.chevronwithtechron.com, www.chevroncontechron.com (Own brand file: Interstate fonts, blue utility bar; US and Mexico differ in header and footer). Background colours are block option classes in the options sheet, never section metadata styles. Values, evidence and screenshots: report/chevron-delivery/tracks/chevron/brands.html
+
+Depends on: CHV-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 2 Theme","Done when:
+- Every website renders its fonts, colours, type scale, buttons and links like the live site at 390, 768 and 1440 px
+- Font web licences confirmed before the fonts are self-hosted: Gotham (Hoefler & Co.) and Interstate (Font Bureau) are commercial fonts. Self-hosting them on the new sites needs a web licence for the domains and traffic: confirm with Chevron brand / legal (the font files are on the live sites).
+- Every button and link has a visible keyboard focus ring
+- The decisions of December 5, 2026 are applied: Header layouts; Focus; Button hover; Techron link colour; Heading scale; Gutters; Techron US and Mexico; Icons and unused fonts
+- Every background option of the options sheet renders on every brand file (dark colours switch the text to white)
+- A token change is checked on every brand file of the repository","High","eds-migration lean-backlog track-1 step-2","Pod 1 · Chevron (repository chevron)","CHV-004"
+"16","2","Story","CHV-005 Header, footer and page chrome (two header layouts)","","Pod 1 · Chevron (repository chevron) · Foundations","Header from a fragment per site with two layouts set in site metadata: logo left with search box and a highlighted button (chevronlubricants.com, chevronwithtechron.com) or logo centred between the menu items with a search icon (the other 6 websites); utility bar per site (30 px light gray, navy on chevronlubricants.com, 43 px strong blue on Marine, blue on Techron); mega menu with image tiles; mobile menu. Footer from a fragment per site: Chevron Lubricants contact band, lead form, brand strip and legal links; one-row footers on Marine and Oronite (dark on Oronite); Techron US light with 3 columns, Mexico dark. Country / language selector, share, cookie banner hook, 404 page. Screenshots: report/chevron-delivery/tracks/chevron/brands.html
+
+Depends on: CHV-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 3 Page chrome","Done when:
+- Header and footer match the live site on every Pod 1 website at 390, 768 and 1440 px, menus open and closed
+- The header layout (logo left or centred) and the utility bar are set per website in site metadata
+- Navigation and footer authored per site in da.live
+- Keyboard: the menu opens, moves and closes with the keyboard; focus is visible","High","eds-migration lean-backlog track-1 step-3","Pod 1 · Chevron (repository chevron)","CHV-005"
+"17","3","Story","CHV-006 Block: Columns","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Columns, Columns (split-60-40), Columns (split-40-60), Columns (split-25-50-25), Columns (split-75-25), Columns (split-25-75), Columns (center), Columns (dividers), Columns (no-stack); Pod 3: Columns, Columns (split-25-50-25), Columns (split-60-40), Columns (center), Columns (dividers). Behaviour differences are named options, never brand checks. Columns (placed by authors). Complexity Medium. Replaces 4 AEM component(s): multi-column (1,174 pages; Columns for side-by-side layout; Cards when the items are cards (shadow, image + text + button)), multi-column-with-header (5 pages; Heading as normal text above Columns), image-check-list (2 pages; Columns: image cell and a List cell), textimage (1 page; Columns: image and text cells). On 1,174 pages of the track, websites: www.chevronlubricants.ca 301, fr.chevronlubricants.ca 246, latinamerica.chevronlubricants.com 242, www.chevronlubricants.com 170, www.chevronmarineproducts.com 138, www.oronite.com 40, www.chevronwithtechron.com 37, www.chevroncontechron.com 8. Variants: Columns: Text, images, buttons side by side. By authoring (no option): Columns per row = cells in the row (1 to 6); Image left or right = the cell it is authored in; Equal widths by default; Stacks on mobile by default. Options (only where authoring cannot express it): split-25-75 = Narrow first column (image or icon beside text) (482 pages); split-75-25 = Narrow last column (7 pages); split-25-50-25 = Wide middle column (116 pages); split-60-40 = Wider first column (71 pages); split-40-60 = Wider last column (49 pages); split-40-20-20-20 = Wide first of four columns (24 pages); center = Centre text and buttons (667 pages); dividers = A line between the columns (115 pages); boxed = A border around the whole block (171 pages); no-stack = Keep the row on mobile (logos, icons) (283 pages). Block library entries (shown in the / menu): Columns, Columns (split-25-75), Columns (split-75-25), Columns (split-25-50-25), Columns (split-60-40), Columns (split-40-60), Columns (split-40-20-20-20), Columns (center), Columns (dividers), Columns (boxed), Columns (no-stack).  Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#columns
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Columns per row = cells in the row (1 to 6); Image left or right = the cell it is authored in; Equal widths by default; Stacks on mobile by default
+- Only these options exist: split-25-75, split-75-25, split-25-50-25, split-60-40, split-40-60, split-40-20-20-20, center, dividers, boxed, no-stack
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Columns, Columns (split-25-75), Columns (split-75-25), Columns (split-25-50-25), Columns (split-60-40), Columns (split-40-60), Columns (split-40-20-20-20), Columns (center), Columns (dividers), Columns (boxed), Columns (no-stack)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps multi-column, multi-column-with-header, image-check-list, textimage onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-006"
+"18","3","Story","CHV-007 Block: Cards","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline); Pod 3: Cards. Behaviour differences are named options, never brand checks. Cards (placed by authors). Complexity Medium. Replaces 6 AEM component(s): multi-column (1,174 pages; Columns for side-by-side layout; Cards when the items are cards (shadow, image + text + button)), premium-tiles (31 pages; Cards (overlay); one card per row for the full-width tile), promo (17 pages; Cards (marketing)), testimonial (15 pages; Cards (quote)), contact-tiles (1 page; Cards (contact)), timeline (1 page; Cards (timeline)). On 1,195 pages of the track, websites: www.chevronlubricants.ca 312, fr.chevronlubricants.ca 265, latinamerica.chevronlubricants.com 257, www.chevronlubricants.com 176, www.chevronmarineproducts.com 144, www.oronite.com 40, www.chevronwithtechron.com 37, www.chevroncontechron.com 8. Variants: Cards: Image, text and button in a shadow card | Cards (marketing): Promotion card with brand colour panel and angled image (today: promo) | Cards (overlay): Text over the image (today: premium tiles, overlay items) | Cards (contact): Icon, title, phone / e-mail link (today: contact tiles) | Cards (quote): Quote, person, photo and button (today: testimonial) | Cards (timeline): Year, title, text and image on a time line (today: timeline). By authoring (no option): Cards per row = cells in the row (1 to 6); Image, text and button order = authored order; More rows = more cards; A video link in a card plays the video (today: video tiles). Options (only where authoring cannot express it): center = Centre text and buttons in the cards (see Columns: 667 pages). Block library entries (shown in the / menu): Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline).  Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#cards
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Cards per row = cells in the row (1 to 6); Image, text and button order = authored order; More rows = more cards; A video link in a card plays the video (today: video tiles)
+- Only these options exist: center
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps multi-column, premium-tiles, promo, testimonial, contact-tiles, timeline onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-007"
+"19","3","Story","CHV-008 Block: Hero","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 2, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Hero (banner). Behaviour differences are named options, never brand checks. Hero (placed by authors). Complexity Low. Replaces 3 AEM component(s): panel-with-button (81 pages; Hero (banner)), product-catalog-header (70 pages; Hero on the catalogue pages), overlay-panel-component (6 pages; Hero; the panel opens from a link to a fragment). On 157 pages of the track, websites: www.chevronlubricants.com 88, www.chevronlubricants.ca 25, latinamerica.chevronlubricants.com 25, fr.chevronlubricants.ca 19. Variants: Hero: Large image with heading, text and buttons on it | Hero (banner): Call-to-action strip: icon, text and button on a colour or image, always centred (today: panel with button). By authoring (no option): Image, heading, text, buttons as authored; A link to a fragment opens it in a pop-up (today: overlay panel). Options (only where authoring cannot express it): center = Centre text and buttons on the image (full-width tiles: centred 14 pages, left 6). Block library entries (shown in the / menu): Hero, Hero (center), Hero (banner). Interactions seen on the live pages: click 1st of 1 expanders; click ""Parcs de véhicules à essence +"" (modal trigger).  Example pages: https://www.chevronlubricants.com/en_us/home/become-distributor.html https://www.chevronlubricants.ca/en_ca/home/become-distributor.html https://fr.chevronlubricants.ca/. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#hero
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Image, heading, text, buttons as authored; A link to a fragment opens it in a pop-up (today: overlay panel)
+- Only these options exist: center
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Hero, Hero (center), Hero (banner)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps panel-with-button, product-catalog-header, overlay-panel-component onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-008"
+"20","3","Story","CHV-009 Block: Carousel","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Carousel, Carousel (cards); Pod 3: Carousel, Carousel (cards), Carousel (offers). Behaviour differences are named options, never brand checks. Carousel (placed by authors). Complexity Medium. Replaces 8 AEM component(s): square-carousel (37 pages; Carousel (cards)), image-carousel (23 pages; Carousel (cards)), cards-carousel-component (11 pages; Carousel (cards): 2 or 3 cells per row), article-hero-carousel-component (10 pages; Carousel), oronite-carousel (9 pages; Carousel), v2 (2 pages; Carousel (Oronite featured slider)), promo-carousel (2 pages; Carousel), carousel (1 page; Carousel). On 92 pages of the track, websites: www.chevronlubricants.com 22, www.chevronlubricants.ca 19, latinamerica.chevronlubricants.com 19, fr.chevronlubricants.ca 17, www.oronite.com 12, www.chevronwithtechron.com 5, www.chevronmarineproducts.com 1. Variants: Carousel: One slide at a time: image, heading, text, button (today: article hero, Oronite, promo, carousel, v2) | Carousel (cards): Pages of cards with arrows and a numbered pager (today: square, image, cards carousel). By authoring (no option): Each row = one slide (Carousel) or one page of cards (Carousel (cards)); Cards per page = cells in the row; Auto-advance, arrows and pager as on the live sites. Options: none. Block library entries (shown in the / menu): Carousel, Carousel (cards). Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (arrow-next gtm-square-carousel); click previous arrow; click 2nd of 5 tabs; click next arrow (item square center); click next arrow (arrow-next slick-arrow).  Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/delo/benchmark.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo/benchmark.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/delo/benchmark.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#carousel
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Each row = one slide (Carousel) or one page of cards (Carousel (cards)); Cards per page = cells in the row; Auto-advance, arrows and pager as on the live sites
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Carousel, Carousel (cards)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps square-carousel, image-carousel, cards-carousel-component, article-hero-carousel-component, oronite-carousel, v2, promo-carousel, carousel onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-009"
+"21","3","Story","CHV-010 Block: Accordion","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Accordion; Pod 3: Accordion. Behaviour differences are named options, never brand checks. Accordion (placed by authors). Complexity Low. Replaces 2 AEM component(s): accordion-text (58 pages; Accordion), drawer (49 pages; Accordion with one row; cards in the panel from a fragment). On 107 pages of the track, websites: latinamerica.chevronlubricants.com 28, www.chevronlubricants.ca 27, www.chevronlubricants.com 15, www.chevronmarineproducts.com 12, www.oronite.com 11, fr.chevronlubricants.ca 9, www.chevronwithtechron.com 5. Variants: Accordion: Title and content per row; one row = a single expander. By authoring (no option): Each row = title | content; A link to a fragment in the content brings cards or columns into the panel (today: drawer). Options: none. Block library entries (shown in the / menu): Accordion. Interactions seen on the live pages: click 2nd of 2 tabs; click 1st of 1 expanders.  Example pages: https://www.chevronlubricants.com/en_us/home/faqs.html https://www.chevronlubricants.ca/en_ca/home/landing-pages/unpublished-pages/ebook/agriculture-ebook.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/delo.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#accordion
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Each row = title | content; A link to a fragment in the content brings cards or columns into the panel (today: drawer)
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Accordion
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps accordion-text, drawer onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-010"
+"22","3","Story","CHV-011 Block: List","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 2, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: List. Behaviour differences are named options, never brand checks. List (placed by authors). Complexity Low. Replaces 1 AEM component(s): check-list (99 pages; List). On 99 pages of the track, websites: www.chevronlubricants.ca 28, latinamerica.chevronlubricants.com 27, fr.chevronlubricants.ca 23, www.chevronlubricants.com 21. Variants: List: A list with check icons or bullets; long lists show the first items and a ""Show more"" (today: check list). By authoring (no option): Check or bullet = the :check: icon authored at the start of the item, or none; ""Show more"" appears by itself when the list is longer than the first items (67 of 99 pages). Options: none. Block library entries (shown in the / menu): List.  Example pages: https://www.chevronlubricants.com/en_us/home/landing-pages/delo-600-adf-mixed-fleet.html https://www.chevronlubricants.ca/en_ca/home/landing-pages/unpublished-pages/delo-600-adf-mixed-fleet.html https://fr.chevronlubricants.ca/fr_ca/home/landing-pages/ebook/agriculture-ebook.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#list
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Check or bullet = the :check: icon authored at the start of the item, or none; ""Show more"" appears by itself when the list is longer than the first items (67 of 99 pages)
+- No options: everything comes from authoring
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: List
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps check-list onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-011"
+"23","3","Story","CHV-012 Block: Embed","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Embed; Pod 3: Embed. Behaviour differences are named options, never brand checks. Embed (placed by authors). Complexity Low. Replaces 3 AEM component(s): chevron-video-commons (321 pages; Embed), video (207 pages; Embed (player or playlist); video text links open the Modal from normal text), iframe (38 pages; Embed). On 554 pages of the track, websites: www.chevronlubricants.com 262, fr.chevronlubricants.ca 96, latinamerica.chevronlubricants.com 94, www.chevronlubricants.ca 90, www.oronite.com 11, www.chevronmarineproducts.com 10, www.chevronwithtechron.com 3. Variants: Embed: Video player or embedded tool. By authoring (no option): The link decides: a YouTube / video link plays the video, any other link is embedded (product selector, tools); Several video links = player with a playlist (59 pages); An image before the link = the custom thumbnail; A video link in normal text opens the video in a pop-up (158 pages), no block or option. Options: none. Block library entries (shown in the / menu): Embed. Interactions seen on the live pages: video; Embeds the external tool full-width..  Example pages: https://www.chevronlubricants.com/en_us/home/chevron-products-selector.html https://www.chevronlubricants.ca/en_ca/home/chevron-products-selector.html https://fr.chevronlubricants.ca/. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#embed
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: The link decides: a YouTube / video link plays the video, any other link is embedded (product selector, tools); Several video links = player with a playlist (59 pages); An image before the link = the custom thumbnail; A video link in normal text opens the video in a pop-up (158 pages), no block or option
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Embed
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps chevron-video-commons, video, iframe onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-012"
+"24","3","Story","CHV-013 Block: Form","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Form; Pod 3: Form. Behaviour differences are named options, never brand checks. Form (placed by authors). Complexity High. Replaces 3 AEM component(s): salesforce-embed-component (53 pages; Form (Salesforce CloudPages reference)), marketo-v3 (18 pages; Form (Marketo form id)), contact-us (4 pages; Form (feedback form)). On 72 pages of the track, websites: www.chevronlubricants.com 27, www.chevronlubricants.ca 12, fr.chevronlubricants.ca 10, www.chevronwithtechron.com 9, www.chevronmarineproducts.com 8, latinamerica.chevronlubricants.com 7, www.oronite.com 1, www.chevroncontechron.com 1. Variants: Form: Lead, contact and feedback forms. By authoring (no option): The authored form reference decides where it posts (Salesforce CloudPages, Marketo form id, feedback form); Fields come from the form definition, not from options. Options: none. Block library entries (shown in the / menu): Form. Interactions seen on the live pages: Form fields and validation as configured in SFMC.; Posts to the SFMC CloudPages processor..  Example pages: https://www.chevronlubricants.com/en_us/home/chevron-products-selector.html https://www.chevronlubricants.ca/en_ca/home/landing-pages/grease-newsletter.html https://fr.chevronlubricants.ca/fr_ca/home/landing-pages/grease-newsletter.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#form
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: The authored form reference decides where it posts (Salesforce CloudPages, Marketo form id, feedback form); Fields come from the form definition, not from options
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Form
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps salesforce-embed-component, marketo-v3, contact-us onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-013"
+"25","3","Story","CHV-014 Block: Search","","Pod 1 · Chevron (repository chevron) · Blocks","Block Search of the chevron repository, with the same name, authoring table and options as in the texaco repository (TXC-014; block contract). This story covers the Chevron websites: the block code, the Chevron styling in the Chevron brand file, the variants and options its pages use, its library sample pages and the import of its pages. Search (placed by authors). Complexity High. Replaces 2 AEM component(s): search-results (7 pages; Search), search-box (1 page; Search). On 8 pages of the track, websites: www.oronite.com 2, www.chevronlubricants.ca 1, www.chevronlubricants.com 1, fr.chevronlubricants.ca 1, www.chevronwithtechron.com 1, www.chevronmarineproducts.com 1, latinamerica.chevronlubricants.com 1. Variants: Search: Search box and results with paging. By authoring (no option): Placed on the search page; the header search goes to it. Options: none. Block library entries (shown in the / menu): Search. Interactions seen on the live pages: Results list for q with paging..  Example pages: https://www.chevronlubricants.com/en_us/home/search-results.html https://www.chevronlubricants.ca/en_ca/home/search-results.html https://fr.chevronlubricants.ca/fr_ca/home/search-results.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#search
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Chevron styling lives in the Chevron brand file
+- Every variant and option the Chevron pages use renders like the live pages on the Chevron looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps search-results, search-box onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-014"
+"26","3","Story","CHV-015 Block: Locator","","Pod 1 · Chevron (repository chevron) · Blocks","Block Locator of the chevron repository, with the same name, authoring table and options as in the texaco repository (TXC-015; block contract). This story covers the Chevron websites: the block code, the Chevron styling in the Chevron brand file, the variants and options its pages use, its library sample pages and the import of its pages. Locator (placed by authors). Complexity High. Replaces 8 AEM component(s): distributor (53 pages; Locator (distributors)), retailer-finder (13 pages; Locator (distributors) with the brand filter), find-a-station (6 pages; Locator (stations)), find-a-station-search (3 pages; Locator (search)), find-a-station-search-mx (1 page; Locator (search), Mexico from the page), find-a-station-mx (1 page; Locator (stations), Mexico from the page), fuelPortLocator (1 page; Locator (map) of the fuel ports), marine-distributors-map (1 page; Locator (map)). On 79 pages of the track, websites: www.chevronlubricants.com 18, latinamerica.chevronlubricants.com 17, www.chevronlubricants.ca 16, fr.chevronlubricants.ca 16, www.chevronwithtechron.com 9, www.chevroncontechron.com 2, www.chevronmarineproducts.com 1. Variants: Locator (distributors): Search near a place with radius and filters; map and list (today: distributor, retailer finder) | Locator (stations): Gas stations, trip planner, amenity filters; US and Mexico (today: find a station, find a station mx) | Locator (map): A fixed list of places on a map (today: Marine distributors map, fuel-port locator) | Locator (search): Small search box that opens the locator page (today: find a station search, US and MX). By authoring (no option): Market (US / Mexico) and language from the page; Filters such as ""ISOCLEAN certified only"" are authored rows. Options: none. Block library entries (shown in the / menu): Locator (distributors), Locator (stations), Locator (map), Locator (search). Interactions seen on the live pages: Location input (Google Places), radius 'search within N miles', ISOCLEAN Certified marketers only toggle, Search >.; Results plotted on a Google map with markers (list below).; Brand filter, location input, radius, map + list.; Find a Station and Plan a Trip modes.; Search options panel with radius and amenity filters.; Map / list views; station cards..  Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/delo.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo.html https://fr.chevronlubricants.ca/fr_ca/home-gasoline-fleets-and-oil-change-service-center.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#locator
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Chevron styling lives in the Chevron brand file
+- Every variant and option the Chevron pages use renders like the live pages on the Chevron looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps distributor, retailer-finder, find-a-station, find-a-station-search, find-a-station-search-mx, find-a-station-mx, fuelPortLocator, marine-distributors-map onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-015"
+"27","3","Story","CHV-016 Block: Product list","","Pod 1 · Chevron (repository chevron) · Blocks","Block Product list of the chevron repository, with the same name, authoring table and options as in the texaco repository (TXC-016; block contract). This story covers the Chevron websites: the block code, the Chevron styling in the Chevron brand file, the variants and options its pages use, its library sample pages and the import of its pages. Product list (placed by authors). Complexity High. Replaces 2 AEM component(s): product-list-component (435 pages; Product list; Product list (carousel) for featured products), category-listing (84 pages; Product list on the category pages). On 435 pages of the track, websites: www.chevronlubricants.com 174, fr.chevronlubricants.ca 95, www.chevronlubricants.ca 94, latinamerica.chevronlubricants.com 93, www.chevronmarineproducts.com 63. Variants: Product list: Product tiles with filters (category and brand pages) | Product list (carousel): Featured products on content pages. By authoring (no option): Category or brand authored in the block; Tiles and filters rendered in the browser from the AEM product API. Options: none. Block library entries (shown in the / menu): Product list, Product list (carousel). Interactions seen on the live pages: product name + one-line description, linking to the PDP.; Paged carousel with numbered pager and prev/next.; Brand themes via --texaco / --caltex modifiers..  Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/delo.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo.html https://fr.chevronlubricants.ca/. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#product-list
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Chevron styling lives in the Chevron brand file
+- Every variant and option the Chevron pages use renders like the live pages on the Chevron looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps product-list-component, category-listing onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-016"
+"28","3","Story","CHV-017 Block: Article list","","Pod 1 · Chevron (repository chevron) · Blocks","Block Article list of the chevron repository, with the same name, authoring table and options as in the texaco repository (TXC-017; block contract). This story covers the Chevron websites: the block code, the Chevron styling in the Chevron brand file, the variants and options its pages use, its library sample pages and the import of its pages. Article list (placed by authors). Complexity Medium. Replaces 3 AEM component(s): knowledge-center (63 pages; Article list), html-component (45 pages; Article list for the Marine blog list (most uses); the few one-off HTML pages become normal text or Embed at import), content-component (4 pages; Article list (carousel)). On 112 pages of the track, websites: www.chevronmarineproducts.com 56, latinamerica.chevronlubricants.com 18, www.chevronlubricants.ca 15, www.chevronlubricants.com 15, fr.chevronlubricants.ca 8. Variants: Article list: Articles with filter and load more (today: knowledge centre, Marine blog list) | Article list (carousel): Related articles in a slider (today: content component). By authoring (no option): Tag or filter authored in the block; Articles come from the query index. Options: none. Block library entries (shown in the / menu): Article list, Article list (carousel). Interactions seen on the live pages: click 1st of 1 expanders; video; auto-advance (6.5s, no input); click next arrow (Next); click previous arrow; click next arrow (Next slide).  Example pages: https://www.chevronlubricants.com/en_us/home/landing-pages/selecting-lubricants/white-paper.html https://www.chevronlubricants.ca/en_ca/home/landing-pages/selecting-lubricants/white-paper.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/delo/emissions-control-center/on-hwy-the-problem.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#article-list
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Chevron styling lives in the Chevron brand file
+- Every variant and option the Chevron pages use renders like the live pages on the Chevron looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps knowledge-center, html-component, content-component onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-017"
+"29","3","Story","CHV-018 Block: Link menu","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 2, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Link menu. Behaviour differences are named options, never brand checks. Link menu (placed by authors). Complexity Low. Replaces 1 AEM component(s): page-links-dropdown (302 pages; Link menu). On 302 pages of the track, websites: latinamerica.chevronlubricants.com 87, www.chevronlubricants.ca 83, fr.chevronlubricants.ca 83, www.chevronmarineproducts.com 49. Variants: Link menu: A drop-down that jumps to one of a list of pages (today: page links dropdown). By authoring (no option): The links as an authored list. Options: none. Block library entries (shown in the / menu): Link menu.  Example pages: https://www.chevronlubricants.ca/en_ca/home/products/by_brand.html https://fr.chevronlubricants.ca/fr_ca/home/products/by_brand.html https://latinamerica.chevronlubricants.com/es_mx/home/products/by_brand.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#link-menu
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: The links as an authored list
+- No options: everything comes from authoring
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Link menu
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps page-links-dropdown onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-018"
+"30","3","Story","CHV-019 Block: Table","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 2, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: Table. Behaviour differences are named options, never brand checks. Table (placed by authors). Complexity Low. Replaces 1 AEM component(s): table (2 pages; Table). On 2 pages of the track, websites: www.chevronlubricants.ca 1, fr.chevronlubricants.ca 1. Variants: Table: Data table. By authoring (no option): Rows and columns as authored; first row = header. Options: none. Block library entries (shown in the / menu): Table.  Example pages: https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo/delo-truck-tour.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/delo/delo-truck-tour.html. Background options (options sheet, no section metadata): light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#table
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Rows and columns as authored; first row = header
+- No options: everything comes from authoring
+- Every background option renders on the block and is listed in the options sheet: light-gray, delo, strong-blue, blue, black, techron-gray, blue-2, havoline, isoclean
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Table
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps table onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-019"
+"31","3","Story","CHV-020 Block: ISOCLEAN calculator","","Pod 1 · Chevron (repository chevron) · Blocks","ISOCLEAN calculator (placed by authors). Complexity Medium. Replaces 1 AEM component(s): isoclean-calculator (4 pages; ISOCLEAN calculator). On 4 pages of the track, websites: www.chevronlubricants.ca 1, www.chevronlubricants.com 1, fr.chevronlubricants.ca 1, latinamerica.chevronlubricants.com 1. Variants: ISOCLEAN calculator: Tabs and calculator. By authoring (no option): Labels and texts authored. Options: none. Block library entries (shown in the / menu): ISOCLEAN calculator. Interactions seen on the live pages: auto-advance (6.5s, no input); next/prev arrows; click next arrow (slick-next slick-arrow); click previous arrow.  Example pages: https://www.chevronlubricants.com/en_us/home/services/self-services/industrial-machinery/isoclean-calculator.html https://www.chevronlubricants.ca/en_ca/home/services/self-services/industrial-machinery/isoclean-calculator.html https://fr.chevronlubricants.ca/fr_ca/home/services/self-services/industrial-machinery/isoclean-calculator.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#isoclean-calculator
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Labels and texts authored
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: ISOCLEAN calculator
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps isoclean-calculator onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-020"
+"32","3","Story","CHV-021 Block: Training sign-in","","Pod 1 · Chevron (repository chevron) · Blocks","Training sign-in (placed by authors). Complexity High. Replaces 1 AEM component(s): training-login (2 pages; Training sign-in). On 2 pages of the track, websites: www.chevronwithtechron.com 2. Variants: Training sign-in: Techron training sign-in. By authoring (no option): Texts authored; sign-in through the edge worker. Options: none. Block library entries (shown in the / menu): Training sign-in.  Example pages: https://www.chevronwithtechron.com/en_us/home/safeload_login.html https://www.chevronwithtechron.com/en_us/home/ulsd_login.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#training-sign-in
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Texts authored; sign-in through the edge worker
+- No options: everything comes from authoring
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Training sign-in
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps training-login onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-021"
+"33","3","Story","CHV-022 Block: Receipt lookup","","Pod 1 · Chevron (repository chevron) · Blocks","Receipt lookup (placed by authors). Complexity Medium. Replaces 1 AEM component(s): receipt-lookup (1 page; Receipt lookup). On 1 pages of the track, websites: www.chevroncontechron.com 1. Variants: Receipt lookup: Receipt details input and lookup (Mexico). By authoring (no option): Texts authored. Options: none. Block library entries (shown in the / menu): Receipt lookup. Interactions seen on the live pages: Receipt details input + lookup..  Example pages: https://www.chevroncontechron.com/es_mx/home/Facturacion.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#receipt-lookup
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Texts authored
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Receipt lookup
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps receipt-lookup onto it","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-022"
+"34","3","Story","CHV-023 Automatic block: Article header","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Pod 2, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: base block. Behaviour differences are named options, never brand checks. Article header (automatic, nothing for authors to place). Complexity Low. Replaces 3 AEM component(s): banner (360 pages; Article header (author and tags from metadata)), author-bio (5 pages; Article header (author from metadata)), title-header (3 pages; Article header). On 367 pages of the track, websites: www.chevronlubricants.com 174, latinamerica.chevronlubricants.com 70, www.chevronlubricants.ca 62, fr.chevronlubricants.ca 57, www.chevronmarineproducts.com 3, www.oronite.com 2. Variants: Article header: Title, author, date and tags of an article. By authoring (no option): Nothing to place: built from the page metadata (title, author, tags). Options: none.  Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/delo/tractor-restoration-competition/trc-tips-from-pros.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo/tractor-restoration-competition/trc-tips-from-pros.html https://fr.chevronlubricants.ca/fr_ca/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment/arent-all-heavy-duty-oils-low-ash.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#article-header
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Nothing to place: built from the page metadata (title, author, tags)
+- No options: everything comes from authoring
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps banner, author-bio, title-header onto it","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-023"
+"35","3","Story","CHV-024 Automatic block: Breadcrumb","","Pod 1 · Chevron (repository chevron) · Blocks","Breadcrumb (automatic, nothing for authors to place). Complexity Low. Replaces 1 AEM component(s): breadcrumb (251 pages; Breadcrumb). On 251 pages of the track, websites: www.chevronlubricants.com 251. Variants: Breadcrumb: Path to the page. By authoring (no option): Nothing to place: built from the page address. Options: none.  Example pages: https://www.chevronlubricants.com/en_us/home/products/aries.html https://www.chevronlubricants.com/en_us/home/products/black-pearl-grease-ep-1-2.html https://www.chevronlubricants.com/en_us/home/products/black-pearl-grease-hm-1.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#breadcrumb
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 3 Page chrome","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Nothing to place: built from the page address
+- No options: everything comes from authoring
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps breadcrumb onto it","High","eds-migration lean-backlog track-1 step-3","Pod 1 · Chevron (repository chevron)","CHV-024"
+"36","3","Story","CHV-025 Automatic block: Modal","","Pod 1 · Chevron (repository chevron) · Blocks","Built in the chevron repository for the Chevron websites; also used by Tracks 2, 3, which build it in their own repositories under the same name, authoring table and options (block contract):  Pod 2: base block; Pod 3: base block. Behaviour differences are named options, never brand checks. Modal (automatic, nothing for authors to place). Complexity Low. Replaces 2 AEM component(s): contact-us-button (251 pages; A button linking to the contact form fragment, opened in the Modal), modals (5 pages; Modal with the sign-up steps fragment). On 256 pages of the track, websites: www.chevronlubricants.com 251, latinamerica.chevronlubricants.com 5. Variants: Modal: Pop-up with a fragment (forms, sign-up steps, details). By authoring (no option): Nothing to place: any link to a /modals/ fragment opens it in a pop-up. Options: none. Interactions seen on the live pages: Hosts the sign-up/login steps..  Example pages: https://www.chevronlubricants.com/en_us/home/products.html https://latinamerica.chevronlubricants.com/es_mx/home/learning/about-our-brands/delo/emissions-control-center/off-hwy-the-impact.html https://www.chevronlubricants.com/en_us/home/products/aries.html. Plan and evidence: report/chevron-delivery/tracks/chevron/block-plan.html#modal
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 3 Page chrome","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Covers the variants and options of Pod 2, 3 too (same names and options as in the other repositories); one block folder, no brand check in the JavaScript; the visual comparison passes on every brand look of this repository that uses it
+- Authoring only: Nothing to place: any link to a /modals/ fragment opens it in a pop-up
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps contact-us-button, modals onto it","High","eds-migration lean-backlog track-1 step-3","Pod 1 · Chevron (repository chevron)","CHV-025"
+"37","3","Story","CHV-026 Normal content and icons (no block)","","Pod 1 · Chevron (repository chevron) · Blocks","These AEM components become normal authored content, heading anchors, icons or the header and footer fragments, so nothing is built as a block: richtext (1,097 pages) → Normal text; colours and sizes follow the block background option and the headings; text on a colour band = one-cell Columns with the background option, divider (994 pages) → Horizontal line or section break, article-page-content (360 pages) → Normal text and images of the article, anchor-tag (130 pages) → Heading id (a link to #id jumps to the heading), social-media (39 pages) → Heading and icon links as normal content, help-buttons (16 pages) → Heading and buttons as normal content, brandblade (2 pages) → Brand list in the footer fragment, finder-buttons (1 pages) → Heading and buttons as normal content. No section metadata styles: a colour band is a block with a background option (text on a colour band = a one-cell Columns with the option).
+
+Depends on: CHV-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- The import parser turns each of these components into normal content, heading anchors, icons or the fragments; it never writes section metadata styles
+- Text that sits on a colour band today is imported as a one-cell Columns with the background option
+- Icons used (:check:, social icons) are in the icons folder of the repository","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-026"
+"38","3","Story","CHV-027 Block library and the / menu","","Pod 1 · Chevron (repository chevron) · Blocks","The block library of the chevron repository in Experience Workspace, with the Chevron entries: a sample page per block with every variant and option entry (41 entries: Columns, Columns (split-25-75), Columns (split-75-25), Columns (split-25-50-25), Columns (split-60-40), Columns (split-40-60), Columns (split-40-20-20-20), Columns (center), Columns (dividers), Columns (boxed), Columns (no-stack), Cards, Cards (center), Cards (marketing), Cards (overlay), Cards (contact), Cards (quote), Cards (timeline), Hero, Hero (center), Hero (banner), Carousel, Carousel (cards), Accordion, List, Embed, Form, Search, Locator (distributors), Locator (stations), Locator (map), Locator (search), Product list, Product list (carousel), Article list, Article list (carousel), Link menu, Table, ISOCLEAN calculator, Training sign-in, Receipt lookup), the blocks sheet, the options sheet with the class names of every block option and background option (124 rows: report/chevron-delivery/tracks/chevron/options-sheet.csv) and the icons. Authors type / and pick the entry; no option has to be typed by hand, no section metadata style exists.
+
+Depends on: CHV-006, CHV-007, CHV-008, CHV-009, CHV-010, CHV-011, CHV-012, CHV-013, CHV-014, CHV-015, CHV-016, CHV-017, CHV-018, CHV-019, CHV-020, CHV-021, CHV-022, CHV-023, CHV-024, CHV-025, CHV-026
+
+Plan: Pod 1 · Chevron (repository chevron) · step 4 Blocks","Done when:
+- Every library entry renders on the preview with real sample content from the live sites
+- Typing / in a page lists every block and variant of the repository
+- The options sheet lists every option class with its label; picking one adds the class to the block
+- Library set in the site configuration of every Pod 1 website","High","eds-migration lean-backlog track-1 step-4","Pod 1 · Chevron (repository chevron)","CHV-027"
+"39","4","Story","CHV-028 Page templates (10)","","Pod 1 · Chevron (repository chevron) · Templates","Templates of the pages the track migrates: content-page 1,117, article 779, product-detail 661, product-category 84, contact-form 64, locator 64, brand-listing 16, home 8, search-results 7, rewards 1 (the product detail page has its own story).
+
+Depends on: CHV-006, CHV-007, CHV-008, CHV-009, CHV-010, CHV-011, CHV-012, CHV-013, CHV-014, CHV-015, CHV-016, CHV-017, CHV-018, CHV-019, CHV-020, CHV-021, CHV-022, CHV-023, CHV-024, CHV-025, CHV-026, CHV-027
+
+Plan: Pod 1 · Chevron (repository chevron) · step 6 Templates","Done when:
+- One pilot page per template signed off on each brand look of the track
+- Responsive at 390, 768 and 1440 px","High","eds-migration lean-backlog track-1 step-6","Pod 1 · Chevron (repository chevron)","CHV-028"
+"40","4","Story","CHV-029 Product detail page (661 pages): automatic Product details block","","Pod 1 · Chevron (repository chevron) · Templates","The product detail template (product-detail) on 5 website(s): www.chevronlubricants.com 167, latinamerica.chevronlubricants.com 158, www.chevronlubricants.ca 146, fr.chevronlubricants.ca 142, www.chevronmarineproducts.com 48. On Edge Delivery the page is the automatic Product details block (nothing for authors to place); it replaces sticky-nav (613), pdp-header (493), themed-section (405), featured-products (176), fast-facts (167), header-detail (167), benefits-product-page (166), applications (164), service-card (16), services-support (5): product header, sticky in-page navigation, fast facts, benefits, applications, services, documents, support and related products. Product data comes from the AEM product API; the page is prerendered for search engines and LLMs (content overlay with the json2html service) with schema.org Product and BreadcrumbList JSON-LD and a short product URL (solution design and SEO alignment). Data sheets (PDS / SDS) linked from the document app. Blocks on these pages (block plan): Product details (660), Columns (408), Cards (407), Breadcrumb (167), Modal (166), Embed (17), Locator (8), Product list (3), Article list (1), Link menu (1).
+
+Depends on: CHV-028
+
+Plan: Pod 1 · Chevron (repository chevron) · step 6 Templates","Done when:
+- Every product page renders from the AEM product API on every brand look of the track, matching the live site at 390, 768 and 1440 px
+- The prerendered page has the full product content in the HTML and valid Product and BreadcrumbList JSON-LD
+- The old product addresses redirect to the short product URL
+- PDS / SDS links open the document app","High","eds-migration lean-backlog track-1 step-6","Pod 1 · Chevron (repository chevron)","CHV-029"
+"41","5","Story","CHV-030 Integration: Adobe Helix RUM","","Pod 1 · Chevron (repository chevron) · Integrations","Adobe Helix RUM on 2,802 pages the track migrates. What it is today: Real user monitoring script of Edge Delivery (already on some pages); measures page speed and clicks without cookies. Websites: www.chevronlubricants.com 835, latinamerica.chevronlubricants.com 534, www.chevronlubricants.ca 511, fr.chevronlubricants.ca 469, www.chevronmarineproducts.com 276, www.oronite.com 121 …. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/ https://latinamerica.chevronlubricants.com/. On Edge Delivery: Built into Edge Delivery (real user monitoring). Owner: Platform.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- RUM data visible for every website of the track
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-030"
+"42","5","Story","CHV-031 Integration: Google Tag Manager","","Pod 1 · Chevron (repository chevron) · Integrations","Google Tag Manager on 2,802 pages the track migrates. What it is today: Tag container loaded on every page; it fires the analytics and marketing tags. Containers in the page code: GTM-TGZ24WD (2,349 pages), GTM-5L6H7TK (276 pages), GTM-PNDJJWP (121 pages), GTM-54HL6L (56 pages). Websites: www.chevronlubricants.com 835, latinamerica.chevronlubricants.com 534, www.chevronlubricants.ca 511, fr.chevronlubricants.ca 469, www.chevronmarineproducts.com 276, www.oronite.com 121 …. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/ https://latinamerica.chevronlubricants.com/. On Edge Delivery: Loaded once, after the page (delayed phase), one container per brand; every tag through it. Owner: Analytics owner.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Container loads on every website; no tag in block code
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): GTM-TGZ24WD (2,349 pages), GTM-5L6H7TK (276 pages), GTM-PNDJJWP (121 pages), GTM-54HL6L (56 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-031"
+"43","5","Story","CHV-032 Integration: Marketo Munchkin (tracking)","","Pod 1 · Chevron (repository chevron) · Integrations","Marketo Munchkin (tracking) on 2,153 pages the track migrates. What it is today: Marketo Munchkin tracking script (munchkin.marketo.net); no Marketo form on most pages. Munchkin ids in the page code: 494-SKC-981 (2,153 pages). Websites: www.chevronlubricants.com 583, latinamerica.chevronlubricants.com 534, www.chevronlubricants.ca 511, fr.chevronlubricants.ca 469, www.chevronwithtechron.com 46, www.chevroncontechron.com 10. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/ https://latinamerica.chevronlubricants.com/. On Edge Delivery: Marketo Munchkin tracking script (munchkin.marketo.net, no Marketo form on the pages): loaded through the tag manager after marketing consent. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Munchkin loads only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 494-SKC-981 (2,153 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-032"
+"44","5","Story","CHV-033 Integration: reCAPTCHA / hCaptcha","","Pod 1 · Chevron (repository chevron) · Integrations","reCAPTCHA / hCaptcha on 1,916 pages the track migrates. What it is today: Google reCAPTCHA on the contact and lead forms (www.google.com/recaptcha); one site key per form owner. Site keys in the page code: 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (1,883 pages), 6LdhQuIUAAAAAH3lmtcC1jKY45GSEL-yNFCWm1Hu (1,881 pages), 6LeFkCclAAAAAKpJdMHnY12sldzo5Byb4L0ClFpf (23 pages), 6LforXEpAAAAANxxrch7fclnd369p7eTW4yCT3KP (1 pages). Websites: www.chevronlubricants.com 835, latinamerica.chevronlubricants.com 534, www.chevronlubricants.ca 511, www.chevronmarineproducts.com 28, www.chevronwithtechron.com 6, fr.chevronlubricants.ca 1 …. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/fr_ca/modals/varnish-detection.html https://latinamerica.chevronlubricants.com/. On Edge Delivery: Site keys valid for the new domains; loaded only on pages with a form. Owner: Marketing / IT.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Forms pass the check from the production and preview hosts
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (1,883 pages), 6LdhQuIUAAAAAH3lmtcC1jKY45GSEL-yNFCWm1Hu (1,881 pages), 6LeFkCclAAAAAKpJdMHnY12sldzo5Byb4L0ClFpf (23 pages), 6LforXEpAAAAANxxrch7fclnd369p7eTW4yCT3KP (1 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-033"
+"45","5","Story","CHV-034 Integration: Facebook Pixel","","Pod 1 · Chevron (repository chevron) · Integrations","Facebook Pixel on 1,399 pages the track migrates. What it is today: Meta pixel (connect.facebook.net) for ads measurement. Pixel ids in the page code: 532606987762999 (835 pages). Websites: www.chevronlubricants.com 835, latinamerica.chevronlubricants.com 534, www.chevronwithtechron.com 30. Example pages: https://www.chevronlubricants.com/ https://latinamerica.chevronlubricants.com/ https://www.chevronwithtechron.com/ https://www.chevronlubricants.com/en_us/home/become-distributor.html. On Edge Delivery: Through the tag manager, consent category marketing. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Fires only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 532606987762999 (835 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-034"
+"46","5","Story","CHV-035 Integration: LinkedIn Insight","","Pod 1 · Chevron (repository chevron) · Integrations","LinkedIn Insight on 1,111 pages the track migrates. What it is today: LinkedIn Insight tag (snap.licdn.com) for B2B ads measurement. Partner ids in the page code: 3672713 (835 pages), 5816866 (276 pages). Websites: www.chevronlubricants.com 835, www.chevronmarineproducts.com 276. Example pages: https://www.chevronlubricants.com/ https://www.chevronmarineproducts.com/ https://www.chevronlubricants.com/en_us/home/become-distributor.html https://www.chevronmarineproducts.com/en_mp/home/about-us.html. On Edge Delivery: Through the tag manager, marketing consent. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Fires only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 3672713 (835 pages), 5816866 (276 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-035"
+"47","5","Story","CHV-036 Integration: Salesforce (Experience/Marketing Cloud)","","Pod 1 · Chevron (repository chevron) · Integrations","Salesforce (Experience/Marketing Cloud) on 964 pages the track migrates. What it is today: Salesforce Marketing / Experience Cloud tracking and links. Websites: www.chevronlubricants.com 835, www.oronite.com 121, latinamerica.chevronlubricants.com 6, www.chevronlubricants.ca 1, fr.chevronlubricants.ca 1. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/havoline/havoline-oil-change-plus-customer-value1.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/havoline/havoline-oil-change-plus-trusted-supplier.html https://latinamerica.chevronlubricants.com/es_mx/home/learning/about-our-brands/havoline/havoline-oil-change-plus-customer-value-v2.html. On Edge Delivery: Marketing Cloud tracking / Experience Cloud links through the tag manager. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Tracking and links work from the new domains
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-036"
+"48","5","Story","CHV-037 Integration: YouTube embed","","Pod 1 · Chevron (repository chevron) · Integrations","YouTube embed on 631 pages the track migrates. What it is today: YouTube players and playlists embedded in video blocks (www.youtube.com/embed). Websites: www.chevronlubricants.com 277, latinamerica.chevronlubricants.com 111, www.chevronlubricants.ca 106, fr.chevronlubricants.ca 101, www.chevronmarineproducts.com 19, www.oronite.com 12 …. Example pages: https://www.chevronlubricants.com/en_us/home/landing-pages/delo-smart-change.html https://www.chevronlubricants.ca/en_ca/home/landing-pages/selecting-lubricants/white-paper.html https://fr.chevronlubricants.ca/ https://latinamerica.chevronlubricants.com/es_mx/home-on-highway-heavy-duty.html. On Edge Delivery: Video / embed block, lazy and consent-gated. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Videos play after consent; no player before interaction
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-037"
+"49","5","Story","CHV-038 Integration: OneTrust (consent)","","Pod 1 · Chevron (repository chevron) · Integrations","OneTrust (consent) on 284 pages the track migrates. What it is today: Cookie banner and preference centre (cdn.cookielaw.org, geolocation.onetrust.com); its categories decide which tags may run. Domain script ids in the page code: 4cbcc8f5-8ac3-4d4b-ada1-6cce78f5c098 (276 pages), a7bb1a05-043a-440c-bc55-4945e5ff25f1 (8 pages). Websites: www.chevronmarineproducts.com 276, www.chevronwithtechron.com 2, www.chevronlubricants.com 1, www.chevronlubricants.ca 1, fr.chevronlubricants.ca 1, latinamerica.chevronlubricants.com 1 …. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.ca/ https://fr.chevronlubricants.ca/ https://latinamerica.chevronlubricants.com/. On Edge Delivery: OneTrust script with the new domains in its domain list; categories drive every tag. Owner: Privacy owner.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Banner and preference centre work on every domain; tags wait for consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 4cbcc8f5-8ac3-4d4b-ada1-6cce78f5c098 (276 pages), a7bb1a05-043a-440c-bc55-4945e5ff25f1 (8 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-038"
+"50","5","Story","CHV-039 Integration: Google Analytics / GA4","","Pod 1 · Chevron (repository chevron) · Integrations","Google Analytics / GA4 on 276 pages the track migrates. What it is today: Page views and events sent to Google Analytics (GA4 measurement id, older Universal Analytics id on some pages). GA4 ids in the page code: G-XQQF3Z9BT9 (276 pages), UA-516721-61 (276 pages). Websites: www.chevronmarineproducts.com 276. Example pages: https://www.chevronmarineproducts.com/ https://www.chevronmarineproducts.com/en_mp/home/about-us.html https://www.chevronmarineproducts.com/en_mp/home/about-us/contact-us/technical-support.html https://www.chevronmarineproducts.com/en_mp/home/about-us/health-safety-environment.html. On Edge Delivery: Through the tag manager, consent category analytics. Owner: Analytics owner.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Page views and events arrive in the GA4 property
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): G-XQQF3Z9BT9 (276 pages), UA-516721-61 (276 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-039"
+"51","5","Story","CHV-040 Integration: Typekit / Adobe Fonts","","Pod 1 · Chevron (repository chevron) · Integrations","Typekit / Adobe Fonts on 252 pages the track migrates. What it is today: Adobe Fonts kit loading brand fonts. Websites: www.chevronlubricants.com 252. Example pages: https://www.chevronlubricants.com/en_us/home/products.html https://www.chevronlubricants.com/en_us/home/products/aries.html https://www.chevronlubricants.com/en_us/home/products/black-pearl-grease-ep-1-2.html https://www.chevronlubricants.com/en_us/home/products/black-pearl-grease-hm-1.html. On Edge Delivery: Self-host the brand fonts where licensed, else keep the kit. Owner: Brand / legal.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Fonts load without layout shift
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-040"
+"52","5","Story","CHV-041 Integration: Google Maps","","Pod 1 · Chevron (repository chevron) · Integrations","Google Maps on 16 pages the track migrates. What it is today: Google Maps JavaScript API with a browser key in the page (maps.googleapis.com): map, geocoding and place autocomplete of the locators. Loaders in the page code: maps.googleapis.com/maps/api/js (key in page) (16 pages). Websites: www.chevronwithtechron.com 12, www.chevroncontechron.com 3, latinamerica.chevronlubricants.com 1. Example pages: https://latinamerica.chevronlubricants.com/es_mx/home/learning/about-our-brands/industrial-products/clarity-bio-elitesyn-aw/marine-distributor-map.html https://www.chevronwithtechron.com/ https://www.chevroncontechron.com/ https://www.chevronwithtechron.com/en_us/home/coco-station-near-me.html. On Edge Delivery: Browser key restricted to the new domains (HTTP referrers). Owner: Chevron API owners.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Maps load on every locator; key refuses other domains
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): maps.googleapis.com/maps/api/js (key in page) (16 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-041"
+"53","5","Story","CHV-042 Integration: Salesforce Embedded Service (chat SDK)","","Pod 1 · Chevron (repository chevron) · Integrations","Salesforce Embedded Service (chat SDK) on 9 pages the track migrates. What it is today: Salesforce chat (embedded_svc, chevron.my.site.com ESW deployment, salesforce-scrt.com business hours). Deployments in the page code: ESWLubricantsChat1768417330090 (835 pages), salesforce-scrt.com (835 pages), embedded_svc (9 pages). Websites: latinamerica.chevronlubricants.com 6, www.chevronlubricants.com 1, www.chevronlubricants.ca 1, fr.chevronlubricants.ca 1. Example pages: https://www.chevronlubricants.com/en_us/home/where-to-buy.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/havoline/havoline-oil-change-plus-customer-value1.html https://fr.chevronlubricants.ca/fr_ca/home/learning/about-our-brands/havoline/havoline-oil-change-plus-trusted-supplier.html https://latinamerica.chevronlubricants.com/es_mx/home/learning/about-our-brands/havoline/havoline-oil-change-plus-customer-value-v2.html. On Edge Delivery: Chat loader after consent; one chat generation kept (decision). Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Chat opens on the pages that have it today
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): ESWLubricantsChat1768417330090 (835 pages), salesforce-scrt.com (835 pages), embedded_svc (9 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-042"
+"54","5","Story","CHV-043 Integration: Vimeo embed","","Pod 1 · Chevron (repository chevron) · Integrations","Vimeo embed on 3 pages the track migrates. What it is today: Vimeo players embedded in pages. Websites: www.chevronwithtechron.com 2, www.chevronlubricants.ca 1. Example pages: https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/industrial-products/greasethickeners.html https://www.chevronwithtechron.com/en_us/home/safe-work-practices/maintenance-construction.html https://www.chevronwithtechron.com/es_us/home/combustibles-de-calidad.html. On Edge Delivery: Embed block, lazy and consent-gated. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Videos play after consent
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-043"
+"55","5","Story","CHV-044 Integration: Okta / Auth0 / SSO","","Pod 1 · Chevron (repository chevron) · Integrations","Okta / Auth0 / SSO on 1 page the track migrates. What it is today: Links to portals that sign in elsewhere. Websites: www.oronite.com 1. Example pages: https://www.oronite.com/oronite-connect.html. On Edge Delivery: Links to the portal sign-in stay links (no sign-in on Edge Delivery). Owner: Portal owner.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- Portal links work
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-044"
+"56","5","Story","CHV-045 Integration: Chevron StationFinder API (apis.chevron.com)","","Pod 1 · Chevron (repository chevron) · Integrations","Station finder on chevronwithtechron.com and chevroncontechron.com. Seen live (browser requests and page code, 2026-12-06): apis.chevron.com/api/StationFinder/nearby. Example pages: https://www.chevronwithtechron.com/ https://www.chevronwithtechron.com/en_us/home/gas-station-near-me.html https://www.chevronwithtechron.com/es_us/home/mobile-apps.html https://www.chevronwithtechron.com/es_us/home.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-045"
+"57","5","Story","CHV-046 Integration: Chevron GeoIP to location API","","Pod 1 · Chevron (repository chevron) · Integrations","Default city of the station finder. Seen live (browser requests and page code, 2026-12-06): apis.chevron.com/api/GeoIPToLocation/getcity. Example pages: https://www.chevroncontechron.com/es_mx/home/contact-us.html https://www.chevronwithtechron.com/en_us/home/contact-us.html https://www.chevronwithtechron.com/es_us/home/contact-us.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-046"
+"58","5","Story","CHV-047 Integration: Chevron distributor / installer locator (JSONP)","","Pod 1 · Chevron (repository chevron) · Integrations","Distributor and installer finders. Seen live (browser requests and page code, 2026-12-06): chevrondelo.chevron.com/api/ws_marketerLocator-search.ccam.aspx. Example pages: https://latinamerica.chevronlubricants.com/es_mx/home/where-to-buy/find-a-product.html https://latinamerica.chevronlubricants.com/es_mx/home/where-to-buy/find-a-distributor.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-047"
+"59","5","Story","CHV-048 Integration: Chevron Marine ports API","","Pod 1 · Chevron (repository chevron) · Integrations","Marine fuel ports map. Not seen on the public pages read: confirm with the owner whether it is still used. Dependency: Chevron Marine allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-048"
+"60","5","Story","CHV-049 Integration: Olyslager lubricant advisor","","Pod 1 · Chevron (repository chevron) · Integrations","Product advisor iframe / script. Seen live (browser requests and page code, 2026-12-06): api.olyslager.com/data, api.olyslager.com/config, api.olyslager.com/auth/authentication/token. Seen only on addresses outside the pages this track migrates: confirm with the owner which pages of the track still use it. Dependency: Lubricants marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-049"
+"61","5","Story","CHV-050 Integration: earlweb product selector","","Pod 1 · Chevron (repository chevron) · Integrations","Product selector iframe. Seen live (browser requests and page code, 2026-12-06): chevron-latam-canada.ewp.earlweb.net, chevron-latam-usa.ewp.earlweb.net, chevron-latam-canada.ewp.earlweb.net/en_US/browse/.json. In the page code of 12 pages. Example pages: https://www.chevronlubricants.ca/en_ca/home/chevron-products-selector.html https://www.chevronlubricants.com/en_us/home/chevron-products-selector.html https://fr.chevronlubricants.ca/fr_ca/home/chevron-products-selector.html https://www.chevronlubricants.com/en_us/home/services/self-services/heavy-duty-diesel/heavy-duty-product-selector.html. Dependency: Lubricants marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-050"
+"62","5","Story","CHV-051 Integration: Delo calculator / Delo Smart Choice","","Pod 1 · Chevron (repository chevron) · Integrations","Calculator iframes. Seen live (browser requests and page code, 2026-12-06): delocalculator.com/adServingData/PROD/TMClient/8/N, delocalculator.com/benchmark, delocalculator.com/. In the page code of 1,818 pages. Example pages: https://www.chevronlubricants.ca/en_ca/home/services/self-services/heavy-duty-diesel/antifreeze-concentration-calculator.html https://fr.chevronlubricants.ca/fr_ca/home/services/self-services/heavy-duty-diesel/antifreeze-concentration-calculator.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/promotions.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/treat-rate-calculator.html. Dependency: Lubricants marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-051"
+"63","5","Story","CHV-052 Integration: Qualtrics site intercept","","Pod 1 · Chevron (repository chevron) · Integrations","Surveys (tag manager, path targeting). Seen live (browser requests and page code, 2026-12-06): siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php. Example pages: https://www.chevronlubricants.ca/ https://www.chevronlubricants.ca/en_ca/home/products/by_brand/delo.html https://www.chevronlubricants.ca/en_ca/home/lubetek.html https://www.chevronlubricants.ca/en_ca/home/contact-us.html. Dependency: Marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-052"
+"64","5","Story","CHV-053 Integration: PDS / SDS document app (cglapps.chevron.com)","","Pod 1 · Chevron (repository chevron) · Integrations","Data sheet links on product pages. Seen live (browser requests and page code, 2026-12-06): cglapps.chevron.com/sdspds/HomePage.aspx, cglapps.chevron.com/sdspds/PDSPage.aspx, cglapps.chevron.com/msdspds/PDSDetailPage.aspx. In the page code of 2,625 pages. Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/promotions.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/treat-rate-calculator.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/where-to-buy.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/techron/why-techron.html. Dependency: Chevron lubricants allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-053"
+"65","5","Story","CHV-054 Replace AEM servlet: knowledge center","","Pod 1 · Chevron (repository chevron) · Integrations","Article and video lists. Today on AEM, called as /bin/chevron/knowledgecenter. Example pages: https://www.chevronlubricants.ca/en_ca/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/isoclean/learning-for-you.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/industrial-products/learning-for-you.html https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/isoclean/learning-for-you.html. Replacement: Edge Delivery query index of the knowledge pages.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains
+- The example pages above show the same results on Edge Delivery","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-054"
+"66","5","Story","CHV-055 Replace AEM servlet: site search","","Pod 1 · Chevron (repository chevron) · Integrations","Header search and search results. Today on AEM, called as /bin/chevron/sitesearch. Example pages: https://www.chevronlubricants.com/en_us/home/products/by_brand.html https://www.chevronlubricants.com/en_us/home/products/test.html https://www.chevronlubricants.com/en_us/home/products.html https://www.chevronlubricants.com/en_us/home/products/aries.html. Replacement: Query index per site and locale.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains
+- The example pages above show the same results on Edge Delivery","High","eds-migration lean-backlog track-1 step-7","Pod 1 · Chevron (repository chevron)","CHV-055"
+"67","6","Story","CHV-056 Form integration: Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronbusiness.com)","","Pod 1 · Chevron (repository chevron) · Forms","Forms of the track that post to Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronbusiness.com) (2,348 pages the track migrates). Today: the form posts from the browser (POST) to https://cloud.northamerica.chevronbusiness.com/contact-form-processor; fields: firstname, lastname, email, phone, company, country, contact_reason, comments, optIn; required: company, contact_reason, email, firstname, lastname; hidden: CurrencyIsoCode, Landing pages, Publisher, Status, contactKey, formId, formName, formURL; reCAPTCHA: yes. Honeypot: formURL. Example pages: https://www.chevronlubricants.com/ https://www.chevronlubricants.com/en_us/home/become-distributor.html https://www.chevronlubricants.com/en_us/home/chevron-accessibility.html https://www.chevronlubricants.com/en_us/home/chevron-products-selector.html https://www.chevronlubricants.com/en_us/home/chevron-warranty.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-056"
+"68","6","Story","CHV-057 Form integration: Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronlubricants.com)","","Pod 1 · Chevron (repository chevron) · Forms","Forms of the track that post to Salesforce Marketing Cloud CloudPages (cloud.northamerica.chevronlubricants.com) (15 pages the track migrates). Today: the form posts from the browser (POST) to https://cloud.northamerica.chevronlubricants.com/contact-form-processor; fields: firstname, lastname, email, company, phone, country, industrySegment, optIn; required: company, email, firstname, lastname; hidden: CurrencyIsoCode, LeadSource, Publisher, Status, contactKey, formId, formName, formURL; reCAPTCHA: yes. Honeypot: formURL. Example pages: https://www.chevronlubricants.com/en_us/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment.html https://www.chevronlubricants.com/en_us/home/learning/from-chevron/industrial-machinery.html https://www.chevronlubricants.com/en_us/home/learning/from-chevron/personal-rec-vechicles-and-equipment.html https://www.chevronlubricants.com/en_us/modals/varnish-detection.html https://www.chevronlubricants.ca/en_ca/modals/varnish-detection.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-057"
+"69","6","Story","CHV-058 Form integration: Salesforce Web-to-Case / Web-to-Lead","","Pod 1 · Chevron (repository chevron) · Forms","Forms of the track that post to Salesforce Web-to-Case / Web-to-Lead (3 pages the track migrates). Today: the form posts from the browser (POST) to https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8; fields: —; required: checked in JavaScript; hidden: 00N1O00000Bm2Ke, 00N300000015pY9, 00N300000015pb2, 00N300000015pbC, 00N300000015pcU, 00N5Y00000Qdv0E, 00N5Y00000Qdv0q, 00N5Y00000Qdv0v; reCAPTCHA: yes. Honeypot: retURL. Example pages: https://www.chevronwithtechron.com/en_us/home/contact-us.html https://www.chevronwithtechron.com/es_us/home/contact-us.html https://www.chevronwithtechron.com/es_us/home/contact-us.html/home.html https://www.chevroncontechron.com/es_mx/home/contact-us.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same behaviour as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-058"
+"70","6","Story","CHV-059 Form integration: Formstack / Wufoo / Typeform forms","","Pod 1 · Chevron (repository chevron) · Forms","Forms of the track that post to Formstack / Wufoo / Typeform forms (2 pages the track migrates). Today: no form on the page: a link to a form hosted on Wufoo (deckel.wufoo.com, competition registration); on Edge Delivery the link stays. Example pages: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/delo/tractor-restoration-competition/enter-2022-competition.html https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/delo/tractor-restoration-competition/enter-2022-competition.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same behaviour as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-059"
+"71","6","Story","CHV-060 Form integration: Salesforce Marketing Cloud CloudPages (cloud.mail.oronite.com)","","Pod 1 · Chevron (repository chevron) · Forms","Forms of the track that post to Salesforce Marketing Cloud CloudPages (cloud.mail.oronite.com) (1 page the track migrates). Today: the form posts from the browser (POST) to https://cloud.mail.oronite.com/contact-form-processor; fields: FirstName, LastName, EmailAddress, CompanyName, Phone, Country, CurrentCustomer, ContactReason, Comment; required: CompanyName, ContactReason, Country, CurrentCustomer, EmailAddress, FirstName, LastName; hidden: CurrencyIsoCode, LeadSource, Publisher, Status, Website, contactKey, formId, formName; reCAPTCHA: yes. Honeypot: formURL, Website. Example pages: https://www.oronite.com/about/contact.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same fields, required fields and hidden fields as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-1 step-5","Pod 1 · Chevron (repository chevron)","CHV-060"
+"72","7","Story","CHV-061 Techron driver training (Safeload, ULSD): protected pages","","Pod 1 · Chevron (repository chevron) · Sign-in","Two training areas of www.chevronwithtechron.com for fuel truck drivers are behind AEM's own login (a closed user group): Driver Certification and Safe Loading training, login page https://www.chevronwithtechron.com/en_us/home/safeload_login.html, protected page /en_us/home/safeload_login/training.html; Ultra Low Sulfur Diesel driver training, login page https://www.chevronwithtechron.com/en_us/home/ulsd_login.html, protected page /en_us/home/ulsd_login/training.html. Today (checked live 2026-12-06): the login page is public and asks only for one case-sensitive password (no user name: one shared password per training) and posts to AEM j_security_check; opening the training page without it redirects to the login page (302 with ?resource=/content/cwt/en_us/home/safeload_login/training.html). Public pages around it stay public: https://www.chevronwithtechron.com/en_us/home/safeload_login/driver-certification-manual.html, https://www.chevronwithtechron.com/en_us/home/ultra-low-sulfur-diesel-driver-training-login.html, https://www.chevronwithtechron.com/en_us/home/safe-work-practices/awareness_training.html. Edge Delivery has no AEM login, so the protection does not carry over. Replacement (decision): a shared password at the CDN for /en_us/home/safeload_login/training and /en_us/home/ulsd_login/training, single sign-on, or public pages.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 8 Sign-in","Done when:
+- The decision is implemented for both training areas
+- Without the password (or sign-in) the training pages are not reachable; the login and manual pages stay public
+- The training video and the links on the training pages work after sign-in
+- No AEM j_security_check call left","High","eds-migration lean-backlog track-1 step-8","Pod 1 · Chevron (repository chevron)","CHV-061"
+"73","8","Story","CHV-062 Import tooling, URL map and pilot","","Pod 1 · Chevron (repository chevron) · Migration","Importer writing into the sites of the track (admin.da.live), URL map (old URL → new URL; other addresses of a page → its official address), pilot: chevronlubricants.com with one page per template.
+
+Depends on: CHV-003, CHV-028
+
+Plan: Pod 1 · Chevron (repository chevron) · step 9 Import and pilot","Done when:
+- Pilot pages signed off
+- URL map rules agreed
+- Import re-runs safely","High","eds-migration lean-backlog track-1 step-9","Pod 1 · Chevron (repository chevron)","CHV-062"
+"74","8","Story","CHV-063 Bulk migration of the 2,802 pages the track migrates","","Pod 1 · Chevron (repository chevron) · Migration","Per website, in wave order: www.chevronlubricants.com 835, www.chevronlubricants.ca 511, fr.chevronlubricants.ca 469, latinamerica.chevronlubricants.com 534, www.chevronmarineproducts.com 276, www.oronite.com 121, www.chevronwithtechron.com 46, www.chevroncontechron.com 10. Pages owned by another website are not imported here. Note for the team: this story is to be split into one story per website of the track (8 websites: www.chevronlubricants.com, www.chevronlubricants.ca, fr.chevronlubricants.ca, latinamerica.chevronlubricants.com, www.chevronmarineproducts.com, www.oronite.com, www.chevronwithtechron.com, www.chevroncontechron.com). The idea is to migrate one pilot page of each template first and sign it off, then run the bulk migration of the rest. It is kept as one story for now.
+
+Depends on: CHV-062
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Every page of the website's page list imported (pages/<site>.csv)
+- Import report without failures","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-063"
+"75","8","Story","CHV-064 Redirects: 18,320 list URLs that are not a page to migrate","","Pod 1 · Chevron (repository chevron) · Migration","Other addresses of a page (column of pages/<site>.csv), broken URLs, URLs ending on another website: one 301 each to the right page (or retired); per-site redirects sheet. Every list URL with its status: report/all-websites.
+
+Depends on: CHV-062
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Every URL of the lists answers 200 on its website or one 301
+- No redirect chain or loop","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-064"
+"76","9","Story","CHV-065 Quality baseline on the pilot","","Pod 1 · Chevron (repository chevron) · Quality","Accessibility (WCAG 2.2 AA), Core Web Vitals, SEO (canonical, hreflang between the sites of a brand, sitemap, robots), cross-browser, visual regression per brand.
+
+Depends on: CHV-062
+
+Plan: Pod 1 · Chevron (repository chevron) · step 10 Quality","Done when:
+- Baseline reports pass on the pilot
+- Visual regression runs on every pull request on every brand look of the chevron repository","High","eds-migration lean-backlog track-1 step-10","Pod 1 · Chevron (repository chevron)","CHV-065"
+"77","10","Story","CHV-066 Production readiness: CDN, domains and cut-over","","Pod 1 · Chevron (repository chevron) · Readiness","Production CDN routes each domain of the track to its site; push invalidation; robots and sitemap per domain; cut-over and rollback rehearsed on the pilot domain; authors trained.
+
+Depends on: PRG-002
+
+Plan: Pod 1 · Chevron (repository chevron) · step 11 Production readiness","Done when:
+- Cut-over and rollback rehearsed
+- Authors of each website trained","High","eds-migration lean-backlog track-1 step-11","Pod 1 · Chevron (repository chevron)","CHV-066"
+"78","11","Story","CHV-067 Launch wave 1.0 Pilot: www.chevronlubricants.com","","Pod 1 · Chevron (repository chevron) · Launch","US English, the main Chevron lubricants website with every Chevron lubricants template (product detail, knowledge centre, landing pages, contact): proves blocks, import and every gate of the track, then launches first. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.chevronlubricants.com 835.
+
+Depends on: PRG-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-067"
+"79","11","Story","CHV-068 Launch wave 1.1 Chevron lubricants Canada and Latin America: www.chevronlubricants.ca, fr.chevronlubricants.ca, latinamerica.chevronlubricants.com","","Pod 1 · Chevron (repository chevron) · Launch","Same look and templates as the pilot in English and French (Canada) and Spanish (Latin America): translation QA per locale. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.chevronlubricants.ca 511, fr.chevronlubricants.ca 469, latinamerica.chevronlubricants.com 534.
+
+Depends on: PRG-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-068"
+"80","11","Story","CHV-069 Launch wave 1.2 Marine and Oronite: www.chevronmarineproducts.com, www.oronite.com","","Pod 1 · Chevron (repository chevron) · Launch","Variants of the Chevron brand file; ports map, portal links. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.chevronmarineproducts.com 276, www.oronite.com 121.
+
+Depends on: PRG-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-069"
+"81","11","Story","CHV-070 Launch wave 1.3 Chevron with Techron: www.chevronwithtechron.com, www.chevroncontechron.com","","Pod 1 · Chevron (repository chevron) · Launch","Fuels header, station finder (StationFinder API), password-protected driver training. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.chevronwithtechron.com 46, www.chevroncontechron.com 10.
+
+Depends on: PRG-005
+
+Plan: Pod 1 · Chevron (repository chevron) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-1 step-12","Pod 1 · Chevron (repository chevron)","CHV-070"

@@ -1,0 +1,373 @@
+"Issue ID","Parent ID","Issue Type","Summary","Epic Name","Epic Link","Description","Acceptance Criteria","Priority","Labels","Fix Version","External Key"
+"1","","Epic","Pod 3 · Rewards (repository rewards) · Set-up","Pod 3 · Rewards (repository rewards) · Set-up","","Pod 3 · Rewards (repository rewards) · Set-up (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-SET-UP"
+"2","","Epic","Pod 3 · Rewards (repository rewards) · Foundations","Pod 3 · Rewards (repository rewards) · Foundations","","Pod 3 · Rewards (repository rewards) · Foundations (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-FOUNDATIONS"
+"3","","Epic","Pod 3 · Rewards (repository rewards) · Blocks","Pod 3 · Rewards (repository rewards) · Blocks","","Pod 3 · Rewards (repository rewards) · Blocks (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-BLOCKS"
+"4","","Epic","Pod 3 · Rewards (repository rewards) · Templates","Pod 3 · Rewards (repository rewards) · Templates","","Pod 3 · Rewards (repository rewards) · Templates (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-TEMPLATES"
+"5","","Epic","Pod 3 · Rewards (repository rewards) · Integrations","Pod 3 · Rewards (repository rewards) · Integrations","","Pod 3 · Rewards (repository rewards) · Integrations (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-INTEGRATIONS"
+"6","","Epic","Pod 3 · Rewards (repository rewards) · Forms","Pod 3 · Rewards (repository rewards) · Forms","","Pod 3 · Rewards (repository rewards) · Forms (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-FORMS"
+"7","","Epic","Pod 3 · Rewards (repository rewards) · Sign-in","Pod 3 · Rewards (repository rewards) · Sign-in","","Pod 3 · Rewards (repository rewards) · Sign-in (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-SIGN-IN"
+"8","","Epic","Pod 3 · Rewards (repository rewards) · Migration","Pod 3 · Rewards (repository rewards) · Migration","","Pod 3 · Rewards (repository rewards) · Migration (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-MIGRATION"
+"9","","Epic","Pod 3 · Rewards (repository rewards) · Quality","Pod 3 · Rewards (repository rewards) · Quality","","Pod 3 · Rewards (repository rewards) · Quality (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-QUALITY"
+"10","","Epic","Pod 3 · Rewards (repository rewards) · Readiness","Pod 3 · Rewards (repository rewards) · Readiness","","Pod 3 · Rewards (repository rewards) · Readiness (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-READINESS"
+"11","","Epic","Pod 3 · Rewards (repository rewards) · Launch","Pod 3 · Rewards (repository rewards) · Launch","","Pod 3 · Rewards (repository rewards) · Launch (report/chevron-delivery).","","High","eds-migration lean-backlog","","RWD-LAUNCH"
+"12","1","Story","RWD-001 Team, access and board of Pod 3","","Pod 3 · Rewards (repository rewards) · Set-up","The Pod 3 · Rewards team staffed and with access to GitHub rewards, aem.live, da.live, Jira and the live sites; it works in its own repository, with no code shared with the other tracks.
+
+Depends on: PRG-001
+
+Plan: Pod 3 · Rewards (repository rewards) · step 0 Mobilise","Done when:
+- Roles staffed: delivery lead, product owner, tech lead, developers, migration, QA
+- Every member signs in to GitHub, da.live and the preview","High","eds-migration lean-backlog track-3 step-0","Pod 3 · Rewards (repository rewards)","RWD-001"
+"13","1","Story","RWD-002 Repository rewards from aem-boilerplate, Code Sync and CI","","Pod 3 · Rewards (repository rewards) · Set-up","github.com/{org}/rewards; AEM Code Sync; code-only canonical site rewards; branch protection, code owners, lint and PSI checks, pull requests with the branch preview link. The repository serves only the Rewards websites: this track owns all of it (scripts/, styles/tokens.css, blocks, brand files, integrations and import tooling), and a merge to main goes live only on this track's websites. The block contract (PRG-003) applies from the first pull request: the same block names, authoring tables, option class names and theme variable names as the other repositories.
+
+Depends on: RWD-001, PRG-003
+
+Plan: Pod 3 · Rewards (repository rewards) · step 1 Repository and sites","Done when:
+- A pull request shows its branch preview and passes the checks
+- https://main--rewards--{org}.aem.page answers
+- The visual comparison of every pull request covers every brand look of the repository (Rewards, ExtraMile)
+- A merge to main changes only the Rewards websites of this track","High","eds-migration lean-backlog track-3 step-1","Pod 3 · Rewards (repository rewards)","RWD-002"
+"14","1","Story","RWD-003 Create the 2 websites with the Admin APIs (one site per domain)","","Pod 3 · Rewards (repository rewards) · Set-up","From the site manifest: each site in Experience Workspace (admin.da.live: site, locale folder, nav, footer, metadata, redirects) and in the configuration service (admin.hlx.page: code = rewards, content = content.da.live, profile rewards, access). Sites: extramile.chevrontexacorewards.com, www.chevrontexacorewards.com
+
+Depends on: RWD-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 1 Repository and sites","Done when:
+- Every site previews a page from da.live on https://main--{site}--{org}.aem.page
+- Authors and publishers set per site
+- The set-up script runs twice without change","High","eds-migration lean-backlog track-3 step-1","Pod 3 · Rewards (repository rewards)","RWD-003"
+"15","2","Story","RWD-004 Theme: 2 brand files on the shared theme variable names of chevron (rewards.css, extramile.css)","","Pod 3 · Rewards (repository rewards) · Foundations","Shared tokens: Breakpoints: 576 px, 768 px, 992 px, 1200 px (Bootstrap 5) plus the station finder breakpoints 581 and 900 px (as Chevron with Techron); Content width: 1200 px, some sections 1280 px; Gutters: 25 px at desktop, 24 px on mobile (48 px at tablet on the newer sections); Body text: Open Sans 16 / 19.2 px, gray #6d6d6d; Text scale p1 to p8: p1 32 px desktop, 24 px tablet, 18 px mobile (the Rewards scale shrinks; the Chevron one does not). One colour palette (strong-blue #0c2e72, blue #0066b2, dark-blue #0b2d71, extramile-red #d31818, blue-2 #017da4, rewards-gray #eeeeee …). Brand files: rewards.css for www.chevrontexacorewards.com (Base brand file of the repository (English, Spanish and the kiosk pages)); extramile.css for extramile.chevrontexacorewards.com (Variant of rewards.css: logo, red accents, rounded 8 px buttons). Background colours are block option classes in the options sheet, never section metadata styles. Values, evidence and screenshots: report/chevron-delivery/tracks/rewards/brands.html
+
+Depends on: RWD-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 2 Theme","Done when:
+- Every website renders its fonts, colours, type scale, buttons and links like the live site at 390, 768 and 1440 px
+- Font web licences confirmed before the fonts are self-hosted: Gotham and Interstate are commercial fonts (see Pod 1); Open Sans is open source. Confirm the web licence for the Rewards domains with Chevron brand / legal.
+- Every button and link has a visible keyboard focus ring
+- The decisions proposed on December 6, 2026 are applied: Focus; Button hover; Rewards link colour; Heading scale; Gutters; Kiosk pages; Icons and fonts; Backgrounds
+- Every background option of the options sheet renders on every brand file (dark colours switch the text to white)
+- A token change is checked on every brand file of the repository
+- No change to styles/tokens.css or another track's brand files; a new theme variable is requested from Pod 1","High","eds-migration lean-backlog track-3 step-2","Pod 3 · Rewards (repository rewards)","RWD-004"
+"16","2","Story","RWD-005 Header and footer variants on the shared header and footer blocks","","Pod 3 · Rewards (repository rewards) · Foundations","The header and footer blocks of chevron are owned by Pod 1; this story adds the Rewards variants as named options set in site metadata (no brand check in the block JavaScript) and the Rewards brand-file styling. Header and navigation from a fragment per site, footer from a fragment per site, utility bar, country / language selector, share, cookie banner hook, 404 page. Measured on the live sites: Open Sans look (rewards.css): Utility bar 49 px light gray #eeeeee (32 px blue on the kiosk pages); header 100 px at every width; Chevron Texaco Rewards logo 150 × 38 px (199 × 50 px on the home page) Transparent, three link columns (about 613 px desktop); Open Sans look (extramile.css): No utility bar; header 100 px; ExtraMile logo 100 × 60 px Transparent, three link columns, red links (about 536 px desktop). Screenshots: report/chevron-delivery/tracks/rewards/brands.html
+
+Depends on: RWD-004
+
+Plan: Pod 3 · Rewards (repository rewards) · step 3 Page chrome","Done when:
+- Header and footer match the live site on every Pod 3 website at 390, 768 and 1440 px, menus open and closed
+- Navigation and footer authored per site in da.live
+- The header fits the longest menu labels of every language of the track
+- Keyboard: the menu opens, moves and closes with the keyboard; focus is visible","High","eds-migration lean-backlog track-3 step-3","Pod 3 · Rewards (repository rewards)","RWD-005"
+"17","3","Story","RWD-006 Block: Columns","","Pod 3 · Rewards (repository rewards) · Blocks","Block Columns of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-006; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Columns (placed by authors). Complexity Medium. Replaces 1 AEM component(s): multi-column (21 pages; Columns; Cards when the items are shadow cards (2 pages)). On 21 pages of the track, websites: www.chevrontexacorewards.com 14, extramile.chevrontexacorewards.com 7. Variants: Columns: Text, images, buttons side by side. By authoring (no option): Columns per row = cells in the row (1 to 6); Image left or right = the cell it is authored in; Equal widths by default; Stacks on mobile by default. Options (only where authoring cannot express it): split-25-50-25 = Wide middle column (6 pages); split-60-40 = Wider first column (2 pages); center = Centre text and buttons (4 pages); dividers = A line between the columns (4 pages). Block library entries (shown in the / menu): Columns, Columns (split-25-50-25), Columns (split-60-40), Columns (center), Columns (dividers).  Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#columns
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps multi-column onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-006"
+"18","3","Story","RWD-007 Block: Cards","","Pod 3 · Rewards (repository rewards) · Blocks","Block Cards of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-007; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Cards (placed by authors). Complexity Medium. Replaces 1 AEM component(s): multi-column (21 pages; Columns; Cards when the items are shadow cards (2 pages)). On 21 pages of the track, websites: www.chevrontexacorewards.com 14, extramile.chevrontexacorewards.com 7. Variants: Cards: Image, text and button in a shadow card. By authoring (no option): Cards per row = cells in the row (1 to 6); Image, text and button order = authored order. Options: none. Block library entries (shown in the / menu): Cards.  Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#cards
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps multi-column onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-007"
+"19","3","Story","RWD-008 Block: App links","","Pod 3 · Rewards (repository rewards) · Blocks","App links (placed by authors). Complexity Low. Replaces 1 AEM component(s): get-the-app (5 pages; App links). On 5 pages of the track, websites: www.chevrontexacorewards.com 3, extramile.chevrontexacorewards.com 2. Variants: App links: Text with the App Store and Google Play badges; the badge of the visitor's device first (today: get the app). By authoring (no option): Heading, text and the two store links as authored; The device decides which badge shows first. Options: none. Block library entries (shown in the / menu): App links. Interactions seen on the live pages: App Store / Google Play links..  Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#app-links
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Heading, text and the two store links as authored; The device decides which badge shows first
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: App links
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps get-the-app onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-008"
+"20","3","Story","RWD-009 Block: Carousel","","Pod 3 · Rewards (repository rewards) · Blocks","Block Carousel of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-009; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Carousel (placed by authors). Complexity Medium. Replaces 4 AEM component(s): square-carousel (2 pages; Carousel (cards)), carousel (1 page; Carousel), hero-carousel (1 page; Carousel), rewards-carousel (1 page; Carousel (offers) from the Rewards API layer). On 4 pages of the track, websites: extramile.chevrontexacorewards.com 3, www.chevrontexacorewards.com 2. Variants: Carousel: One slide at a time (today: hero carousel, carousel) | Carousel (cards): Pages of cards with arrows and a pager (today: square carousel) | Carousel (offers): The member's current offers from the Rewards offers service (today: rewards carousel). By authoring (no option): Each row = one slide or one page of cards; Offers: nothing to author but the heading; offers come from the Rewards API layer. Options: none. Block library entries (shown in the / menu): Carousel, Carousel (cards), Carousel (offers). Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (arrow-next gtm-square-carousel); click previous arrow; click 2nd of 5 tabs; click next arrow (item square center); click next arrow (Next).  Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/es_us/home.html https://extramile.chevrontexacorewards.com/en_us/home/delete-user-account.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#carousel
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps square-carousel, carousel, hero-carousel, rewards-carousel onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-009"
+"21","3","Story","RWD-010 Block: Accordion","","Pod 3 · Rewards (repository rewards) · Blocks","Block Accordion of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-010; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Accordion (placed by authors). Complexity Low. Replaces 1 AEM component(s): accordion-text (7 pages; Accordion). On 7 pages of the track, websites: www.chevrontexacorewards.com 6, extramile.chevrontexacorewards.com 1. Variants: Accordion: Title and content per row (today: accordion text, 7 pages). By authoring (no option): Each row = title | content. Options: none. Block library entries (shown in the / menu): Accordion. Interactions seen on the live pages: click 2nd of 2 tabs.  Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/en_us/home/how-chevron-texaco-rewards-works.html https://www.chevrontexacorewards.com/en_us/home/mobile-app-faqs.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#accordion
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps accordion-text onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-010"
+"22","3","Story","RWD-011 Block: Tabs","","Pod 3 · Rewards (repository rewards) · Blocks","Tabs (placed by authors). Complexity Low. Replaces 1 AEM component(s): tabPanel (1 page; Tabs). On 1 pages of the track, websites: www.chevrontexacorewards.com 1. Variants: Tabs: Tab labels and panels (today: tab panel, 1 page). By authoring (no option): Each row = tab label | panel content. Options: none. Block library entries (shown in the / menu): Tabs. Interactions seen on the live pages: click 2nd of 25 tabs.  Example pages: https://www.chevrontexacorewards.com/en_us/home/mobile-app-faqs.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#tabs
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Each row = tab label | panel content
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every background option renders on the block and is listed in the options sheet: light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Tabs
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps tabPanel onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-011"
+"23","3","Story","RWD-012 Block: Embed","","Pod 3 · Rewards (repository rewards) · Blocks","Block Embed of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-012; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Embed (placed by authors). Complexity Low. Replaces 2 AEM component(s): html-component (5 pages; Split at import: iframes → Embed (3), the rest normal text (30)), video (2 pages; Embed). On 7 pages of the track, websites: www.chevrontexacorewards.com 5, extramile.chevrontexacorewards.com 2. Variants: Embed: Video player or embedded tool (today: video on 2 pages, iframes in HTML components on 3). By authoring (no option): The link decides: video links play, any other link is embedded. Options: none. Block library entries (shown in the / menu): Embed. Interactions seen on the live pages: auto-advance (6.5s, no input); click next arrow (Next); click previous arrow.  Example pages: https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/mobile-apps.html. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#embed
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps html-component, video onto it","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-012"
+"24","3","Story","RWD-013 Block: Form","","Pod 3 · Rewards (repository rewards) · Blocks","Block Form of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-013; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Form (placed by authors). Complexity High. Replaces 1 AEM component(s): salesforce-embed-component (3 pages; Form (Salesforce CloudPages reference)). On 3 pages of the track, websites: www.chevrontexacorewards.com 2, extramile.chevrontexacorewards.com 1. Variants: Form: Sign-up and contact forms (today: Salesforce CloudPages embeds, 3 pages). By authoring (no option): The authored form reference decides where it posts. Options: none. Block library entries (shown in the / menu): Form. Interactions seen on the live pages: Form fields and validation as configured in SFMC.; Posts to the SFMC CloudPages processor..  Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/es_us/home/loyalty-contact-us.html. Background options (options sheet, no section metadata): light-gray, strong-blue, havoline, blue, delo, isoclean, black, blue-2, rewards-gray. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#form
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps salesforce-embed-component onto it","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-013"
+"25","3","Story","RWD-014 Block: Search","","Pod 3 · Rewards (repository rewards) · Blocks","Block Search of the rewards repository, with the same name, authoring table and options as in the texaco repository (TXC-014; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Search (placed by authors). Complexity High. Replaces 1 AEM component(s): search-box (3 pages; Search). On 3 pages of the track, websites: www.chevrontexacorewards.com 2, extramile.chevrontexacorewards.com 1. Variants: Search: Search box (3 pages). By authoring (no option): Placed where authored; results from the query index. Options: none. Block library entries (shown in the / menu): Search.  Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/es_us/home/loyalty-station-locator.html. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#search
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps search-box onto it","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-014"
+"26","3","Story","RWD-015 Block: Locator","","Pod 3 · Rewards (repository rewards) · Blocks","Block Locator of the rewards repository, with the same name, authoring table and options as in the texaco repository (TXC-015; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Locator (placed by authors). Complexity High. Replaces 1 AEM component(s): find-a-station (3 pages; Locator (stations)). On 3 pages of the track, websites: www.chevrontexacorewards.com 2, extramile.chevrontexacorewards.com 1. Variants: Locator (stations): Stations that take part in the programme (today: find a station, 3 pages). By authoring (no option): Programme filter from the page. Options: none. Block library entries (shown in the / menu): Locator (stations). Interactions seen on the live pages: Find a Station and Plan a Trip modes.; Search options panel with radius and amenity filters.; Map / list views; station cards..  Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/es_us/home/loyalty-station-locator.html. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#locator
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps find-a-station onto it","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-015"
+"27","3","Story","RWD-016 Block: Sign-in","","Pod 3 · Rewards (repository rewards) · Blocks","Sign-in (placed by authors). Complexity High. Replaces 1 AEM component(s): request-otp (2 pages; Sign-in). On 2 pages of the track, websites: www.chevrontexacorewards.com 1, extramile.chevrontexacorewards.com 1. Variants: Sign-in: Phone number and SMS one-time code (today: request OTP) | Sign-in (account): Account, points, offers, vouchers and transactions after sign-in, through the Rewards API layer. By authoring (no option): Texts and links authored; the code request, session and account data come from the Rewards API layer. Options: none. Block library entries (shown in the / menu): Sign-in, Sign-in (account). Interactions seen on the live pages: Phone step with consent text; validation 'phone required' for short numbers (verified).; 6 digits (pattern \d{6}).; Profile step for new members.; Signed-in state hides sign-up entry points (hideOnAuth)..  Example pages: https://extramile.chevrontexacorewards.com/en_us/kiosk.html https://www.chevrontexacorewards.com/en_us/kiosk.html. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#sign-in
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 8 Sign-in","Done when:
+- One block folder in the chevron repository; variants and options are block option classes, no separate block per variant
+- Authoring only: Texts and links authored; the code request, session and account data come from the Rewards API layer
+- No options: everything comes from authoring
+- The interactions work like the live pages (keyboard and touch included), without layout shift
+- Every library entry has a sample page with real content and appears in the / menu of Experience Workspace: Sign-in, Sign-in (account)
+- Matches the style baseline on every brand look that uses it, at 390, 768 and 1440 px
+- The import parser maps request-otp onto it","High","eds-migration lean-backlog track-3 step-8","Pod 3 · Rewards (repository rewards)","RWD-016"
+"28","3","Story","RWD-017 Block: Modal","","Pod 3 · Rewards (repository rewards) · Blocks","Block Modal of the rewards repository, with the same name, authoring table and options as in the chevron repository (CHV-025; block contract). This story covers the Rewards websites: the block code, the Rewards styling in the Rewards brand file, the variants and options its pages use, its library sample pages and the import of its pages. Modal (automatic, nothing for authors to place). Complexity Low. Replaces 1 AEM component(s): modals (3 pages; Modal with the sign-up steps fragment). On 3 pages of the track, websites: extramile.chevrontexacorewards.com 2, www.chevrontexacorewards.com 1. Variants: Modal: Pop-up with a fragment (sign-up steps). By authoring (no option): Nothing to place: any link to a /modals/ fragment opens it in a pop-up. Options: none. Interactions seen on the live pages: Hosts the sign-up/login steps..  Example pages: https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/mobile-apps.html https://extramile.chevrontexacorewards.com/en_us/home/mobile-apps.html. Plan and evidence: report/chevron-delivery/tracks/rewards/block-plan.html#modal
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 3 Page chrome","Done when:
+- Block name, authoring table and option names match the block contract; the Rewards styling lives in the Rewards brand file
+- Every variant and option the Rewards pages use renders like the live pages on the Rewards looks at 390, 768 and 1440 px
+- A behaviour the block lacks is added as a new option and recorded in the decision log so the other repositories can follow
+- The import parser maps modals onto it","High","eds-migration lean-backlog track-3 step-3","Pod 3 · Rewards (repository rewards)","RWD-017"
+"29","3","Story","RWD-018 Normal content and icons (no block)","","Pod 3 · Rewards (repository rewards) · Blocks","These AEM components become normal authored content, heading anchors, icons or the header and footer fragments, so nothing is built as a block: richtext (31 pages) → Normal text; colours and sizes follow the block background option and the headings, divider (15 pages) → Horizontal line, anchor-tag (6 pages) → Heading id (a link to #id jumps to the heading), html-component (5 pages) → Split at import: iframes → Embed (3), the rest normal text (30). No section metadata styles: a colour band is a block with a background option (text on a colour band = a one-cell Columns with the option).
+
+Depends on: RWD-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- The import parser turns each of these components into normal content, heading anchors, icons or the fragments; it never writes section metadata styles
+- Text that sits on a colour band today is imported as a one-cell Columns with the background option
+- Icons used (:check:, social icons) are in the icons folder of the repository","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-018"
+"30","3","Story","RWD-019 Block library and the / menu","","Pod 3 · Rewards (repository rewards) · Blocks","The Rewards entries of the block library of the rewards repository in Experience Workspace: a sample page per block with every variant and option entry (18 entries: Columns, Columns (split-25-50-25), Columns (split-60-40), Columns (center), Columns (dividers), Cards, App links, Carousel, Carousel (cards), Carousel (offers), Accordion, Tabs, Embed, Form, Search, Locator (stations), Sign-in, Sign-in (account)), the blocks sheet, the options sheet with the class names of every block option and background option (71 rows: report/chevron-delivery/tracks/rewards/options-sheet.csv) and the icons. Authors type / and pick the entry; no option has to be typed by hand, no section metadata style exists.
+
+Depends on: RWD-006, RWD-007, RWD-008, RWD-009, RWD-010, RWD-011, RWD-012, RWD-013, RWD-014, RWD-015, RWD-016, RWD-017, RWD-018
+
+Plan: Pod 3 · Rewards (repository rewards) · step 4 Blocks","Done when:
+- Every library entry renders on the preview with real sample content from the live sites
+- Typing / in a page lists every block and variant of the repository
+- The options sheet lists every option class with its label; picking one adds the class to the block
+- Library set in the site configuration of every Pod 3 website","High","eds-migration lean-backlog track-3 step-4","Pod 3 · Rewards (repository rewards)","RWD-019"
+"31","4","Story","RWD-020 Page templates (5)","","Pod 3 · Rewards (repository rewards) · Templates","Templates of the pages the track migrates: content-page 16, contact-form 5, rewards 5, locator 3, home 2.
+
+Depends on: RWD-006, RWD-007, RWD-008, RWD-009, RWD-010, RWD-011, RWD-012, RWD-013, RWD-014, RWD-015, RWD-016, RWD-017, RWD-018, RWD-019
+
+Plan: Pod 3 · Rewards (repository rewards) · step 6 Templates","Done when:
+- One pilot page per template signed off on each brand look of the track
+- Responsive at 390, 768 and 1440 px","High","eds-migration lean-backlog track-3 step-6","Pod 3 · Rewards (repository rewards)","RWD-020"
+"32","5","Story","RWD-021 Integration: Adobe Helix RUM","","Pod 3 · Rewards (repository rewards) · Integrations","Adobe Helix RUM on 32 pages the track migrates. What it is today: Real user monitoring script of Edge Delivery (already on some pages); measures page speed and clicks without cookies. Websites: www.chevrontexacorewards.com 19, extramile.chevrontexacorewards.com 13. Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/how-chevron-texaco-rewards-works.html. On Edge Delivery: Built into Edge Delivery (real user monitoring). Owner: Platform.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- RUM data visible for every website of the track
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-021"
+"33","5","Story","RWD-022 Integration: Google Tag Manager","","Pod 3 · Rewards (repository rewards) · Integrations","Google Tag Manager on 32 pages the track migrates. What it is today: Tag container loaded on every page; it fires the analytics and marketing tags. Containers in the page code: GTM-5MK7C43 (32 pages). Websites: www.chevrontexacorewards.com 19, extramile.chevrontexacorewards.com 13. Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/how-chevron-texaco-rewards-works.html. On Edge Delivery: Loaded once, after the page (delayed phase), one container per brand; every tag through it. Owner: Analytics owner.
+
+Depends on: PRG-004
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Container loads on every website; no tag in block code
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): GTM-5MK7C43 (32 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-022"
+"34","5","Story","RWD-023 Integration: Marketo Munchkin (tracking)","","Pod 3 · Rewards (repository rewards) · Integrations","Marketo Munchkin (tracking) on 32 pages the track migrates. What it is today: Marketo Munchkin tracking script (munchkin.marketo.net); no Marketo form on most pages. Munchkin ids in the page code: 494-SKC-981 (32 pages). Websites: www.chevrontexacorewards.com 19, extramile.chevrontexacorewards.com 13. Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/how-chevron-texaco-rewards-works.html. On Edge Delivery: Marketo Munchkin tracking script (munchkin.marketo.net, no Marketo form on the pages): loaded through the tag manager after marketing consent. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Munchkin loads only with marketing consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 494-SKC-981 (32 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-023"
+"35","5","Story","RWD-024 Integration: OneTrust (consent)","","Pod 3 · Rewards (repository rewards) · Integrations","OneTrust (consent) on 31 pages the track migrates. What it is today: Cookie banner and preference centre (cdn.cookielaw.org, geolocation.onetrust.com); its categories decide which tags may run. Domain script ids in the page code: a7bb1a05-043a-440c-bc55-4945e5ff25f1 (2 pages), 87a0b576-6a6e-4a96-8c8d-8e6441d042e5 (1 pages). Websites: www.chevrontexacorewards.com 18, extramile.chevrontexacorewards.com 13. Example pages: https://extramile.chevrontexacorewards.com/ https://www.chevrontexacorewards.com/ https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/how-chevron-texaco-rewards-works.html. On Edge Delivery: OneTrust script with the new domains in its domain list; categories drive every tag. Owner: Privacy owner.
+
+Depends on: PRG-004
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Banner and preference centre work on every domain; tags wait for consent
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): a7bb1a05-043a-440c-bc55-4945e5ff25f1 (2 pages), 87a0b576-6a6e-4a96-8c8d-8e6441d042e5 (1 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-024"
+"36","5","Story","RWD-025 Integration: reCAPTCHA / hCaptcha","","Pod 3 · Rewards (repository rewards) · Integrations","reCAPTCHA / hCaptcha on 3 pages the track migrates. What it is today: Google reCAPTCHA on the contact and lead forms (www.google.com/recaptcha); one site key per form owner. Site keys in the page code: 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (3 pages). Websites: www.chevrontexacorewards.com 2, extramile.chevrontexacorewards.com 1. Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/es_us/home/loyalty-contact-us.html. On Edge Delivery: Site keys valid for the new domains; loaded only on pages with a form. Owner: Marketing / IT.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Forms pass the check from the production and preview hosts
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): 6Les1rAfAAAAAEEfW17BAfzytMbKSs0TUR4A7ASv (3 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-025"
+"37","5","Story","RWD-026 Integration: Google Maps","","Pod 3 · Rewards (repository rewards) · Integrations","Google Maps on 3 pages the track migrates. What it is today: Google Maps JavaScript API with a browser key in the page (maps.googleapis.com): map, geocoding and place autocomplete of the locators. Loaders in the page code: maps.googleapis.com/maps/api/js (key in page) (3 pages). Websites: www.chevrontexacorewards.com 2, extramile.chevrontexacorewards.com 1. Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/es_us/home/loyalty-station-locator.html. On Edge Delivery: Browser key restricted to the new domains (HTTP referrers). Owner: Chevron API owners.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Maps load on every locator; key refuses other domains
+- Works on the production and preview hosts of the track
+- The same ids are used (or their replacements are recorded): maps.googleapis.com/maps/api/js (key in page) (3 pages)
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-026"
+"38","5","Story","RWD-027 Integration: YouTube embed","","Pod 3 · Rewards (repository rewards) · Integrations","YouTube embed on 3 pages the track migrates. What it is today: YouTube players and playlists embedded in video blocks (www.youtube.com/embed). Websites: extramile.chevrontexacorewards.com 2, www.chevrontexacorewards.com 1. Example pages: https://extramile.chevrontexacorewards.com/en_us/home/car-play.html https://www.chevrontexacorewards.com/en_us/home/mobile-apps.html https://extramile.chevrontexacorewards.com/en_us/home/mobile-apps.html. On Edge Delivery: Video / embed block, lazy and consent-gated. Owner: Marketing.
+
+Depends on: PRG-004
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- Videos play after consent; no player before interaction
+- Works on the production and preview hosts of the track
+- Checked on the example pages above","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-027"
+"39","5","Story","RWD-028 Integration: Chevron StationFinder API (apis.chevron.com)","","Pod 3 · Rewards (repository rewards) · Integrations","Loyalty station locator. Seen live (browser requests and page code, 2026-12-06): apis.chevron.com/api/StationFinder/nearby. Example pages: https://www.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://extramile.chevrontexacorewards.com/en_us/home/loyalty-station-locator.html https://www.chevrontexacorewards.com/es_us/home/loyalty-station-locator.html. Dependency: Chevron API owners allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox
+- Checked on the example pages above, same results as today","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-028"
+"40","5","Story","RWD-029 Integration: Albertsons account linking (OAuth)","","Pod 3 · Rewards (repository rewards) · Integrations","Link a Rewards account to Albertsons. Behind the sign-in: not visible on public pages; to be checked with a test member account. Dependency: Chevron loyalty owner allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-029"
+"41","5","Story","RWD-030 Integration: Qualtrics site intercept","","Pod 3 · Rewards (repository rewards) · Integrations","Surveys (tag manager). Seen live (browser requests and page code, 2026-12-06): siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php. Seen only on addresses outside the pages this track migrates: confirm with the owner which pages of the track still use it. Dependency: Marketing allows the new domains and the preview hosts (CORS, keys or referrers, vendor allow-list).
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Answers from the production and preview hosts of the track
+- The block that uses it passes its checks against the real service or its sandbox","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-030"
+"42","5","Story","RWD-031 Replace Rewards API layer (26 AEM servlets /bin/chevron/rewards/*)","","Pod 3 · Rewards (repository rewards) · Integrations","Sign-in, account, points, offers, vouchers, transactions, Albertsons linking. Today on AEM, called as /bin/chevron/rewards/carousel, /bin/chevron/rewards/rewardoffers. Example pages: https://extramile.chevrontexacorewards.com/. Replacement: Layer on the site's own domain: AEM behind the CDN, App Builder or edge worker (decision).
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains
+- The example pages above show the same results on Edge Delivery","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-031"
+"43","5","Story","RWD-032 Replace AEM servlet: rewards offers / carousel","","Pod 3 · Rewards (repository rewards) · Integrations","Offers carousel. Today on AEM, called as /bin/chevron/rewards/carousel, /bin/chevron/rewards/rewardoffers. Example pages: https://extramile.chevrontexacorewards.com/. Replacement: Rewards API layer or an authored offers sheet (decision).
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains
+- The example pages above show the same results on Edge Delivery","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-032"
+"44","5","Story","RWD-033 Replace AEM servlet: site search","","Pod 3 · Rewards (repository rewards) · Integrations","Search. Today on AEM (not seen on the public pages read). Replacement: Query index.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 7 Integrations","Done when:
+- No call to it left on any page of the track
+- The replacement works from the new domains","High","eds-migration lean-backlog track-3 step-7","Pod 3 · Rewards (repository rewards)","RWD-033"
+"45","6","Story","RWD-034 Form integration: Salesforce Web-to-Case / Web-to-Lead","","Pod 3 · Rewards (repository rewards) · Forms","Forms of the track that post to Salesforce Web-to-Case / Web-to-Lead (3 pages the track migrates). Today: the form posts from the browser (POST) to https://webto.salesforce.com/servlet/servlet.WebToCase; fields (* required): 00N300000015pb2*, 00N300000015pbC*, 00N300000015pY9*, 00N300000015pcU, 00N5Y00000Qdv0E*, 00N5Y00000Qdv1D*, description; captcha: reCAPTCHA v2; client validation: Please enter a valid email; reCAPTCHA must be solved first. Honeypot: retURL. Example pages: https://extramile.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/en_us/home/loyalty-contact-us.html https://www.chevrontexacorewards.com/es_us/home/loyalty-contact-us.html. On Edge Delivery: the form block posts to the same endpoint from the new domains (or to its replacement). Dependency: the form owner confirms the receiving system, the field contract, the reCAPTCHA key for the new domains and a test mode; consent and validation texts per language stay as today.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks","Done when:
+- Each form posts to it from the new domains
+- Each form proven once in test mode and found in the receiving system
+- Same behaviour as today
+- Consent text and validation messages as today","High","eds-migration lean-backlog track-3 step-5","Pod 3 · Rewards (repository rewards)","RWD-034"
+"46","7","Story","RWD-035 Rewards and ExtraMile sign-in and account pages","","Pod 3 · Rewards (repository rewards) · Sign-in","SMS one-time-code sign-in, account, points, offers, vouchers, transactions and Albertsons linking through the Rewards API layer; same account for both programmes.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 8 Sign-in","Done when:
+- A test member signs in and sees the account on both sites
+- Session cookies are first-party, HttpOnly and Secure
+- SMS-code requests are rate limited","High","eds-migration lean-backlog track-3 step-8","Pod 3 · Rewards (repository rewards)","RWD-035"
+"47","8","Story","RWD-036 Import tooling, URL map and pilot","","Pod 3 · Rewards (repository rewards) · Migration","Importer writing into the sites of the track (admin.da.live), URL map (old URL → new URL; other addresses of a page → its official address), pilot: extramile.chevrontexacorewards.com with one page per template.
+
+Depends on: RWD-003, RWD-020
+
+Plan: Pod 3 · Rewards (repository rewards) · step 9 Import and pilot","Done when:
+- Pilot pages signed off
+- URL map rules agreed
+- Import re-runs safely","High","eds-migration lean-backlog track-3 step-9","Pod 3 · Rewards (repository rewards)","RWD-036"
+"48","8","Story","RWD-037 Bulk migration of the 32 pages the track migrates","","Pod 3 · Rewards (repository rewards) · Migration","Per website, in wave order: extramile.chevrontexacorewards.com 13, www.chevrontexacorewards.com 19. Pages owned by another website are not imported here. Note for the team: this story is to be split into one story per website of the track (2 websites: extramile.chevrontexacorewards.com, www.chevrontexacorewards.com). The idea is to migrate one pilot page of each template first and sign it off, then run the bulk migration of the rest. It is kept as one story for now.
+
+Depends on: RWD-036
+
+Plan: Pod 3 · Rewards (repository rewards) · step 12 Launch","Done when:
+- Every page of the website's page list imported (pages/<site>.csv)
+- Import report without failures","High","eds-migration lean-backlog track-3 step-12","Pod 3 · Rewards (repository rewards)","RWD-037"
+"49","8","Story","RWD-038 Redirects: 8,617 list URLs that are not a page to migrate","","Pod 3 · Rewards (repository rewards) · Migration","Other addresses of a page (column of pages/<site>.csv), broken URLs, URLs ending on another website: one 301 each to the right page (or retired); per-site redirects sheet. Every list URL with its status: report/all-websites.
+
+Depends on: RWD-036
+
+Plan: Pod 3 · Rewards (repository rewards) · step 12 Launch","Done when:
+- Every URL of the lists answers 200 on its website or one 301
+- No redirect chain or loop","High","eds-migration lean-backlog track-3 step-12","Pod 3 · Rewards (repository rewards)","RWD-038"
+"50","9","Story","RWD-039 Quality baseline on the pilot","","Pod 3 · Rewards (repository rewards) · Quality","Accessibility (WCAG 2.2 AA), Core Web Vitals, SEO (canonical, hreflang between the sites of a brand, sitemap, robots), cross-browser, visual regression per brand.
+
+Depends on: RWD-036
+
+Plan: Pod 3 · Rewards (repository rewards) · step 10 Quality","Done when:
+- Baseline reports pass on the pilot
+- Visual regression runs on every pull request on every brand look of the chevron repository","High","eds-migration lean-backlog track-3 step-10","Pod 3 · Rewards (repository rewards)","RWD-039"
+"51","10","Story","RWD-040 Production readiness: CDN, domains and cut-over","","Pod 3 · Rewards (repository rewards) · Readiness","Production CDN routes each domain of the track to its site; push invalidation; robots and sitemap per domain; cut-over and rollback rehearsed on the pilot domain; authors trained.
+
+Depends on: PRG-002
+
+Plan: Pod 3 · Rewards (repository rewards) · step 11 Production readiness","Done when:
+- Cut-over and rollback rehearsed
+- Authors of each website trained","High","eds-migration lean-backlog track-3 step-11","Pod 3 · Rewards (repository rewards)","RWD-040"
+"52","11","Story","RWD-041 Launch wave 3.0 Pilot: extramile.chevrontexacorewards.com","","Pod 3 · Rewards (repository rewards) · Launch","Smaller of the two programmes: proves the Rewards API layer, sign-in and the account pages. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: extramile.chevrontexacorewards.com 13.
+
+Depends on: PRG-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-3 step-12","Pod 3 · Rewards (repository rewards)","RWD-041"
+"53","11","Story","RWD-042 Launch wave 3.1 Chevron Texaco Rewards: www.chevrontexacorewards.com","","Pod 3 · Rewards (repository rewards) · Launch","Same account and API layer, Spanish pages and kiosk. Per website: page list, import, redirects, QA and UAT, go / no-go, DNS cut-over, 14 days of hypercare. Pages: www.chevrontexacorewards.com 19.
+
+Depends on: PRG-005
+
+Plan: Pod 3 · Rewards (repository rewards) · step 12 Launch","Done when:
+- Go / no-go signed for each website
+- Hypercare exit signed","High","eds-migration lean-backlog track-3 step-12","Pod 3 · Rewards (repository rewards)","RWD-042"
