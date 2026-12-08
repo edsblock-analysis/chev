@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chevron Texaco Rewards (stage) - Logged-in Journey Analysis</title>
+<style>
+  :root { --blue:#0b4f9c; --bg:#f5f7fa; --line:#d8dee6; --ink:#1c2733; --ok:#1b7a3d; --warn:#b36200; --bad:#b3261e; --mut:#5b6876; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header.top { position:sticky; top:0; z-index:5; background:#0b2d71; color:#fff; padding:10px 24px; }
+  main { max-width:1400px; margin:0 auto; padding:20px 24px 60px; }
+  h1 { font-size:23px; margin:6px 0; }
+  .lead { color:#52514e; max-width:1000px; margin:0 0 8px; }
+  nav.sec { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+  nav.sec a { border-radius:5px; padding:4px 9px; font-size:13px; text-decoration:none; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px 24px; margin-bottom:20px; }
+  h2 { margin:0 0 12px; font-size:18px; color:var(--blue); }
+  h3 { margin:18px 0 8px; font-size:15px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 4px; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef3f9; }
+  code { background:#eef1f5; padding:1px 5px; border-radius:4px; font-size:12.5px; word-break:break-all; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11.5px; font-weight:600; color:#fff; }
+  .obs { background:var(--ok); } .inf { background:var(--warn); } .unv { background:var(--mut); } .risk { background:var(--bad); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px; background:#fafcff; }
+  .card b { display:block; font-size:20px; color:var(--blue); }
+  .note { border-left:4px solid var(--warn); background:#fff8ec; padding:8px 12px; margin:10px 0; }
+  .bad { border-left-color:var(--bad); background:#fdf0ee; }
+  ul { margin:6px 0 6px 20px; padding:0; }
+  .mut { color:var(--mut); }
+</style>
+<style id="nav-redesign">
+header.top{background:linear-gradient(90deg,#0b2d71,#14439b);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 8px rgba(11,45,113,.25)}
+header.top b{font-weight:650;letter-spacing:.02em}
+nav.sec.sec-main{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 14px;padding:5px;background:#fff;border:1px solid #e2e1dd;border-radius:12px;box-shadow:0 1px 3px rgba(11,45,113,.07)}
+nav.sec.sec-main>a,nav.sec.sec-main summary{display:block;padding:7px 11px;border-radius:8px;background:transparent;color:#33322f;font-size:13.5px;font-weight:600;line-height:1.3;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;user-select:none}
+nav.sec.sec-main summary::-webkit-details-marker{display:none}
+nav.sec.sec-main summary::after{content:"";display:inline-block;position:relative;top:-2px;width:6px;height:6px;margin-left:9px;vertical-align:middle;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .15s}
+nav.sec.sec-main details[open]>summary::after{transform:rotate(225deg);top:2px}
+nav.sec.sec-main>a:hover,nav.sec.sec-main summary:hover,nav.sec.sec-main details[open]>summary{background:#eef3fb;color:#0b2d71}
+nav.sec.sec-main summary:focus-visible,nav.sec.sec-main a:focus-visible{outline:2px solid #1f6fd1;outline-offset:1px}
+nav.sec.sec-main details.on>summary{color:#0b2d71;background:#eef3fb;box-shadow:inset 0 -2px 0 #0b2d71}
+nav.sec.sec-main>a[aria-current="page"]{background:#0b2d71;color:#fff}
+nav.sec.sec-main details{position:relative;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+nav.sec.sec-main .panel{position:absolute;top:100%;left:0;z-index:30;min-width:240px;margin-top:6px;padding:6px;display:flex;flex-direction:column;gap:1px;background:#fff;border:1px solid #dfe6f4;border-radius:12px;box-shadow:0 14px 32px rgba(11,45,113,.2)}
+nav.sec.sec-main .panel::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+nav.sec.sec-main .panel a{display:flex;align-items:center;padding:8px 12px;border-radius:8px;background:transparent;color:#222;font-size:13.5px;font-weight:550;line-height:1.3;text-decoration:none}
+nav.sec.sec-main .panel a:hover{background:#eef3fb;color:#0b2d71}
+nav.sec.sec-main .panel a.on{background:#eef3fb;color:#0b2d71;font-weight:650}
+nav.sec.sec-main .panel a[aria-current="page"]{background:#0b2d71;color:#fff;font-weight:650}
+nav.sec.sec-main .panel a.pod::before{content:"";flex:none;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--pod,#0b2d71)}
+nav.sec.sec-main .panel a.p1{--pod:#1f6fd1}nav.sec.sec-main .panel a.p2{--pod:#d8232a}nav.sec.sec-main .panel a.p3{--pod:#2e8b57}nav.sec.sec-main .panel a.p4{--pod:#f28c00}
+nav.sec.sec-sub{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:6px 0 20px;padding:4px;background:#eef3fb;border-radius:12px}
+nav.sec.sec-sub a{padding:7px 15px;border-radius:9px;background:transparent;color:#0b2d71;font-size:13.5px;font-weight:600;line-height:1.3;text-decoration:none;white-space:nowrap}
+nav.sec.sec-sub a:hover{background:rgba(255,255,255,.75)}
+nav.sec.sec-sub a.on,nav.sec.sec-sub a[aria-current="page"]{background:#fff;box-shadow:0 1px 3px rgba(11,45,113,.2)}
+.crumb{margin:4px 2px 2px;font-size:12.5px;color:#76756f}.crumb a{color:#0b2d71;text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb b{color:#0b2d71;font-size:13.5px}
+@media(max-width:720px){nav.sec.sec-main details[open]{flex-basis:100%}nav.sec.sec-main .panel{position:static;min-width:0;margin:2px 0 4px;box-shadow:none;border:0;border-left:3px solid #dfe6f4;border-radius:0 8px 8px 0;background:#f8f9fc}nav.sec.sec-main .panel::before{display:none}nav.sec.sec-sub{width:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Chevron · Texaco · Caltex — consolidated delivery folder</b>
+</header>
+<main>
+<nav class="sec sec-main"><a href="../chevron-delivery/index.html">Overview</a ><a href="../chevron-delivery/websites.html">Websites &amp; pages</a ><a href="../chevron-delivery/callouts.html">Callouts</a ><a href="../chevron-delivery/dependencies.html">Dependencies</a ><details class="grp"><summary>Pods</summary><div class="panel"><a href="../chevron-delivery/repositories.html">Tracks</a ><a class="pod p1" href="../chevron-delivery/tracks/chevron/index.html">Pod 1 · chevron</a ><a class="pod p2" href="../chevron-delivery/tracks/texaco/index.html">Pod 2 · texaco</a ><a class="pod p3" href="../chevron-delivery/tracks/rewards/index.html">Pod 3 · rewards</a ><a class="pod p4" href="../chevron-delivery/tracks/caltex/index.html">Pod 4 · caltex</a ></div></details><a href="../chevron-delivery/poc.html">POC stories</a ><a href="../chevron-delivery/stories.html">Stories</a ><a href="../chevron-delivery/poc-api-inventory.html">API inventory</a ><a href="../chevron-delivery/seo-alignment.html">SEO alignment</a ><a aria-current="page" href="logged-in-journey-report.html">Logged-in Journey Report</a ><a href="../chevron-delivery/plan.html">Plan</a></nav>
+<h1>Chevron Texaco Rewards (US) - Logged-in Journey Analysis</h1>
+<p class="lead">Stage environment: <code>stage.chevrontexacorewards.com</code> | Captured 2026-12-05 with Playwright (headless Chromium) | Stage domain, not a public site</p>
+<nav class="sec sec-sub" aria-label="On this page">
+  <a href="#summary">Summary</a
+    ><a href="#login">Login</a
+    ><a href="#session">Session &amp; cookies</a
+    ><a href="#logout">Logout</a
+    ><a href="#interactions">Interactions</a
+    ><a href="#api">First-party APIs</a
+    ><a href="#thirdparty">Third parties</a
+    ><a href="#findings">Findings</a
+    ><a href="#open">Unverified</a>
+</nav>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p>
+    <span class="tag obs">Observed</span> = seen directly in the browser run.
+    <span class="tag inf">Inferred</span> = reasonable reading of the evidence, not confirmed.
+    <span class="tag unv">Unverified</span> = not exercised or not visible from the browser.
+    <span class="tag risk">Risk</span> = finding to review.
+  </p>
+  <div class="cards">
+    <div class="card"><b>Phone + SMS OTP</b>Passwordless login in a modal on the home page</div>
+    <div class="card"><b>4 token cookies</b>Set by <code>POST /bin/chevron/rewards/auth</code></div>
+    <div class="card"><b>9+ first-party APIs</b>Form-encoded POSTs under <code>/bin/chevron/rewards/</code></div>
+    <div class="card"><b>15+ third-party hosts</b>Analytics, ads, personalization, maps, consent</div>
+    <div class="card"><b>Logout: client + server call</b>Cookies and local cache cleared; token not revoked (see Findings)</div>
+  </div>
+  <div class="note bad"><b>Key finding.</b> After logout, replaying the pre-logout <code>ctr_accessToken</code> and <code>ctr_refreshToken</code> cookies in a clean browser still returned a logged-in page and a 200 response with the same data as a valid session. Logout appears to clear browser state but not invalidate the token server-side. Details and limits of this test are in <a href="#logout">Logout</a>.</div>
+</section>
+
+<section id="scope">
+  <h2>Scope and method</h2>
+  <ul>
+    <li><b>Entry URL:</b> <code>https://stage.chevrontexacorewards.com/</code> returns 200. <code>/en_us/</code> returns a branded 404 page. <span class="tag obs">Observed</span></li>
+    <li><b>Account:</b> the supplied stage test account. The phone number and OTP are intentionally not recorded here; the OTP is a static value for this test account.</li>
+    <li><b>Coverage:</b> desktop viewport 1366x900 for the full walk; mobile viewport 390x844 for the navigation structure only.</li>
+    <li><b>Read-only:</b> nothing was redeemed, activated, linked, unlinked, saved or submitted.</li>
+    <li><b>Data handling:</b> cookie values, tokens and request bodies were not stored; only names, attributes, lengths and key shapes. Raw artifacts are in a temp folder outside the repository.</li>
+    <li><b>Scripts:</b> <code>report/chevron-stage-login/login.cjs</code>, <code>walk.cjs</code>, <code>logout.cjs</code> (credentials supplied through environment variables).</li>
+  </ul>
+</section>
+
+<section id="login">
+  <h2>How login works</h2>
+  <p>The login is a modal on the same page, not a separate login page. <span class="tag obs">Observed</span></p>
+  <table>
+    <tr><th>#</th><th>User action</th><th>Browser call</th><th>Result</th></tr>
+    <tr><td>1</td><td>Click "Sign Up or Log in" in the header</td><td>none</td><td>Modal "Start with your phone number" opens (field <code>rewards-phone</code>, consent text, "Agree and Continue")</td></tr>
+    <tr><td>2</td><td>Type phone number, click "Agree and Continue"</td><td><code>POST /bin/chevron/rewards/requestOTP</code> (200)</td><td>Number is formatted as (XXX) XXX-XXXX; OTP step appears: "Enter the code we sent to (***) ***-NNNN" with "Resend code". A DoubleClick conversion call fires at this step.</td></tr>
+    <tr><td>3</td><td>Enter 6-digit code (field <code>confCode</code>, <code>maxlength=6</code>, <code>autocomplete=one-time-code</code>)</td><td><code>POST /bin/chevron/rewards/auth</code> (200)</td><td>Response sets <code>ctr_accessToken</code>, <code>ctr_refreshToken</code>, <code>ctr_tokenExpiry</code>, <code>ctr_hasToken</code></td></tr>
+    <tr><td>4</td><td>(automatic)</td><td><code>getprofile</code>, <code>userrewarddata</code>, <code>setlatlng</code>, <code>config</code>, <code>rewardoffers</code>, <code>welcomeofferprogress</code></td><td>Redirect to <code>/en_us/home/after-login.html</code>; header shows "Hello, test!" and Wallet</td></tr>
+  </table>
+  <h3>Behaviours worth knowing</h3>
+  <ul>
+    <li>The OTP is requested only after the phone field receives real key input. Programmatic value-setting (Playwright <code>fill()</code>) did not trigger <code>requestOTP</code>; typing key by key did. This matters for any automated test. <span class="tag obs">Observed</span></li>
+    <li>The same modal also contains new-member fields (<code>profile__firstName</code>, <code>profile__lastName</code>, <code>profile__emailAddress</code>, <code>profile__zipCode</code>, <code>profile__dateOfBirth</code>, terms checkbox), so sign-up and login share one flow: new numbers appear to proceed to profile creation. <span class="tag inf">Inferred</span> (new-user path was not run)</li>
+    <li>Requests are <code>application/x-www-form-urlencoded</code> with <code>X-Requested-With: XMLHttpRequest</code>; no CSRF-style header or token was seen. <span class="tag obs">Observed</span></li>
+    <li>The SMS provider and OTP rate limiting or lockout rules are not visible from the browser. <span class="tag unv">Unverified</span></li>
+  </ul>
+</section>
+
+<section id="session">
+  <h2>Session, cookies and where state is stored</h2>
+  <h3>Cookies (host <code>stage.chevrontexacorewards.com</code>, path <code>/</code>)</h3>
+  <table>
+    <tr><th>Name</th><th>Set by</th><th>HttpOnly</th><th>Secure</th><th>SameSite</th><th>Lifetime</th><th>Purpose</th></tr>
+    <tr><td><code>ctr_accessToken</code></td><td><code>/auth</code></td><td>Yes</td><td>Yes</td><td>Lax</td><td>Session</td><td>Access token (about 1.2 KB). Not readable by page script.</td></tr>
+    <tr><td><code>ctr_refreshToken</code></td><td><code>/auth</code></td><td>Yes</td><td>Yes</td><td>Lax</td><td>Session</td><td>Refresh token. Not readable by page script.</td></tr>
+    <tr><td><code>ctr_tokenExpiry</code></td><td><code>/auth</code></td><td>No</td><td>Yes</td><td>Lax</td><td>Session</td><td>Expiry timestamp for the UI. <span class="tag inf">Inferred</span></td></tr>
+    <tr><td><code>ctr_hasToken</code></td><td><code>/auth</code></td><td>No</td><td>Yes</td><td>Lax</td><td>Session</td><td>Flag (length 1) so page script can tell whether a session exists. <span class="tag inf">Inferred</span></td></tr>
+    <tr><td><code>AWSALB</code>, <code>AWSALBCORS</code></td><td>Load balancer, every response</td><td>No</td><td>ALBCORS only</td><td>Lax / None</td><td>7 days</td><td>AWS load-balancer stickiness</td></tr>
+    <tr><td><code>_gcl_au</code></td><td>Google tag</td><td>No</td><td>No</td><td>Lax</td><td>About 3 months</td><td>Google Ads attribution (domain <code>.chevrontexacorewards.com</code>)</td></tr>
+    <tr><td><code>test_cookie</code></td><td>DoubleClick</td><td>Yes</td><td>Yes</td><td>None</td><td>Short</td><td>Third-party cookie capability test (domain <code>.doubleclick.net</code>)</td></tr>
+    <tr><td><code>_GRECAPTCHA</code></td><td>Google reCAPTCHA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Appears on the Contact us page</td></tr>
+  </table>
+  <p class="mut">All cookie attributes were read from the browser cookie jar. Cookies are stored in the browser profile's cookie store; they are not stored in the website repository.</p>
+
+  <h3>Browser storage</h3>
+  <table>
+    <tr><th>Store</th><th>Keys</th><th>Cleared on logout?</th></tr>
+    <tr><td>localStorage</td><td><code>ctr_userRewardData</code>, <code>ctr_rewardOffers</code>, <code>ctr_header</code>, <code>ctr_walletLinkStatus</code>, <code>_gcl_ls</code></td><td>Yes for <code>ctr_*</code>; <code>_gcl_ls</code> (Google) remains</td></tr>
+    <tr><td>sessionStorage</td><td><code>tt_sessionId</code>, <code>tt_pixel_session_index</code>, <code>tt_appInfo</code> (TikTok pixel), <code>History.store</code></td><td>No - unchanged after logout</td></tr>
+  </table>
+  <p>localStorage caches profile-derived rewards data, which contains personal information and is readable by any script on the page, including the third-party tags listed below. <span class="tag obs">Observed</span> keys, <span class="tag unv">Unverified</span> contents (values were not captured).</p>
+
+  <h3>Session behaviour</h3>
+  <ul>
+    <li>Hard reload keeps the user logged in. <span class="tag obs">Observed</span></li>
+    <li>Navigating between logged-in pages and switching to Spanish (<code>/es_us/home/after-login.html</code>) keeps the session. <span class="tag obs">Observed</span></li>
+    <li>The tokens are session cookies (no expiry), so closing the browser ends the session. Server-side token lifetime and refresh behaviour were not tested. <span class="tag unv">Unverified</span></li>
+  </ul>
+</section>
+
+<section id="logout">
+  <h2>How logout works</h2>
+  <p>Logout is the "Logout" item in the profile dropdown ("Hello, test!"). On desktop it is an anchor with no <code>href</code> (class <code>navigation__logout</code>), so the behaviour is script-driven. <span class="tag obs">Observed</span></p>
+  <table>
+    <tr><th>#</th><th>What happened</th></tr>
+    <tr><td>1</td><td>Browser calls <code>POST /bin/chevron/rewards/logout</code> (200).</td></tr>
+    <tr><td>2</td><td>The response expires <code>ctr_accessToken</code>, <code>ctr_refreshToken</code>, <code>ctr_tokenExpiry</code>, <code>ctr_hasToken</code>, <code>ctr_lat</code> and <code>ctr_lng</code> (<code>Max-Age=0</code>, epoch expiry; the two tokens keep <code>HttpOnly</code>). The last two were not present in the captured session, so logout appears to clear them defensively.</td></tr>
+    <tr><td>3</td><td>Page script clears the <code>ctr_*</code> localStorage keys.</td></tr>
+    <tr><td>4</td><td>Browser navigates to <code>/</code> (home), which shows "Sign Up or Log in" again.</td></tr>
+    <tr><td>5</td><td>Revisiting <code>/en_us/home/after-login.html</code> after logout lands on <code>/</code> logged out.</td></tr>
+  </table>
+
+  <div class="note bad">
+    <span class="tag risk">Risk</span> <b>Token not revoked server-side (stage).</b>
+    <ul>
+      <li>Test: log in, copy the four <code>ctr_*</code> cookies, log out normally, then load those old cookies into a clean browser context.</li>
+      <li>Result: the logged-in header was shown and an in-page <code>userrewarddata</code> call returned 200 with the same response shape as the valid-session control.</li>
+      <li>Reading: the access token remains valid after logout; only the browser copy is removed. This is consistent with a stateless token with no revocation list <span class="tag inf">Inferred</span>, but the backend is not visible from the browser.</li>
+      <li>Limits: one run, stage only, access-token behaviour only; the refresh token was not tested separately; a short time window. The finding should be re-confirmed by the backend team and re-checked on production.</li>
+    </ul>
+  </div>
+  <p><span class="tag unv">Unverified</span> Mobile logout (Logout sits under the mobile "Profile" entry); the script's selector did not match there, so it was not exercised. Inactivity timeout and token expiry were not tested.</p>
+</section>
+
+<section id="interactions">
+  <h2>Post-login interactions (desktop)</h2>
+  <table>
+    <tr><th>#</th><th>Interaction</th><th>Result</th><th>Status</th></tr>
+    <tr><td>1</td><td>Load <code>/en_us/home/after-login.html</code> with saved session</td><td>"Hello, test!", Wallet, "Total Fuel Savings" (25&cent;/gal Everyday fuel offer, 250 pts), offers carousel</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>2</td><td>Open profile dropdown</td><td>About me, More Offers &amp; Promos (both link to <code>loyalty-profile-page.html</code>), Logout</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>3</td><td>Open wallet dropdown</td><td>History, Manage Chevron Cards (<code>#managechevroncards</code>), Payment Methods (<code>#paymentMethods</code>), forU Rewards</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>4</td><td>"Get The App" button</td><td>Modal <code>#rewardsModal</code>: QR code to download the app</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>5</td><td>Click an offers carousel slide</td><td>No dialog or visible change was captured. Offer detail and activation behaviour not determined.</td><td><span class="tag unv">Unverified</span></td></tr>
+    <tr><td>6</td><td>"Go to My Rewards"</td><td><code>/en_us/home/after-login/rewards-center.html</code>: My Rewards, 250 pts, combined discounts (25&cent;/gal)</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>7</td><td>Nav: Station Finder</td><td><code>/en_us/home/loyalty-station-locator.html</code>; Google Maps loads; <code>GET apis.chevron.com/api/StationFinder/nearby</code>; logged-in header preserved</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>8</td><td>Nav: Help &amp; FAQs</td><td><code>/en_us/home/mobile-app-faqs.html</code>; logged-in header preserved</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>9</td><td>Nav: Contact us</td><td><code>/en_us/home/loyalty-contact-us.html</code>; Google reCAPTCHA loads (<code>_GRECAPTCHA</code>); form not submitted</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>10</td><td>Switch to Spanish</td><td><code>/es_us/home/after-login.html</code>; still logged in</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>11</td><td>Hard reload</td><td>Still logged in; <code>carousel</code> API re-fetched</td><td><span class="tag obs">Observed</span></td></tr>
+    <tr><td>12</td><td>Profile page (<code>loyalty-profile-page.html</code>)</td><td><code>getprofile</code>; editable: first name, last name, zip, date of birth; read-only: email, phone; Communication Preferences (SMS notifications, print receipts, email). Save not exercised.</td><td><span class="tag obs">Observed</span> / <span class="tag unv">Save</span></td></tr>
+    <tr><td>13</td><td>Wallet page (<code>loyalty-wallet-page.html</code>)</td><td><code>userpaymentmethods</code> and <code>transactions</code>; History table with From/To filters (Date, Address, Payment Type, Redeemed, Earned, Total sale, Receipt); "Techron Advantage Card" with "Link or Create Account" button; unlink and confirmation dialogs exist in the markup. Linking and unlinking not exercised.</td><td><span class="tag obs">Observed</span> / <span class="tag unv">Link, unlink</span></td></tr>
+    <tr><td>14</td><td>Wallet <code>#managechevroncards</code> and <code>#paymentMethods</code></td><td>Same page, same content; the hash does not change visible content in the headless run, and no additional API calls fired.</td><td><span class="tag obs">Observed</span></td></tr>
+  </table>
+  <h3>Mobile (390px)</h3>
+  <ul>
+    <li>The header collapses into a hamburger (<code>a.mobile-nav__button</code>) that opens a drawer: Station Finder, Help &amp; FAQs, Contact us, Profile, Wallet, Get The App, Policies, ESPA&Ntilde;OL. <span class="tag obs">Observed</span></li>
+    <li>Profile and Wallet expand in place; Logout is inside Profile. <span class="tag obs">Observed</span></li>
+    <li>The full desktop interaction set was not re-run on mobile. <span class="tag unv">Unverified</span></li>
+  </ul>
+  <h3>Intentionally not exercised</h3>
+  <p>Offer activation or redemption, linking or unlinking cards, saving profile changes, communication-preference changes, contact form submission and the new-member sign-up path, because they change data or could trigger messages.</p>
+</section>
+
+<section id="api">
+  <h2>First-party API inventory</h2>
+  <p>All under <code>https://stage.chevrontexacorewards.com/bin/chevron/rewards/</code>, <code>POST</code>, form-encoded, authenticated by the cookies above. Every response also refreshes the AWS load-balancer cookies. The <code>/bin/</code> path suggests Adobe Experience Manager servlets <span class="tag inf">Inferred</span>.</p>
+  <table>
+    <tr><th>Endpoint</th><th>When it fires</th><th>Purpose (from name and page behaviour)</th></tr>
+    <tr><td><code>requestOTP</code></td><td>Phone submit</td><td>Send SMS one-time code</td></tr>
+    <tr><td><code>auth</code></td><td>OTP entered</td><td>Verify code; sets session cookies</td></tr>
+    <tr><td><code>logout</code></td><td>Logout click</td><td>Clears session cookies (does not revoke token)</td></tr>
+    <tr><td><code>getprofile</code></td><td>After login; profile page</td><td>Member profile</td></tr>
+    <tr><td><code>userrewarddata</code></td><td>Every logged-in page</td><td>Points and discount balance (cached in localStorage)</td></tr>
+    <tr><td><code>rewardoffers</code></td><td>Logged-in pages</td><td>Offers list (cached in localStorage)</td></tr>
+    <tr><td><code>carousel</code></td><td>Reload of home</td><td>Offers carousel content</td></tr>
+    <tr><td><code>welcomeofferprogress</code></td><td>Logged-in pages</td><td>New-member offer progress</td></tr>
+    <tr><td><code>activevouchers</code></td><td>Seen during the walk</td><td>Active vouchers</td></tr>
+    <tr><td><code>config</code></td><td>Every page</td><td>Front-end configuration</td></tr>
+    <tr><td><code>setlatlng</code></td><td>Every page</td><td>Stores location (sets <code>ctr_lat</code>/<code>ctr_lng</code> server-side; cleared at logout)</td></tr>
+    <tr><td><code>transactions</code></td><td>Wallet page</td><td>Purchase and points history</td></tr>
+    <tr><td><code>userpaymentmethods</code></td><td>Wallet page</td><td>Linked cards and payment methods</td></tr>
+  </table>
+  <p class="mut">Purposes are read from endpoint names and the pages that trigger them; response bodies were not inspected or stored.</p>
+</section>
+
+<section id="thirdparty">
+  <h2>Third-party integrations and dependencies</h2>
+  <table>
+    <tr><th>Service</th><th>Hosts</th><th>Where seen</th><th>Notes</th></tr>
+    <tr><td>OneTrust (consent)</td><td><code>cdn.cookielaw.org</code>, <code>geolocation.onetrust.com</code></td><td>All pages</td><td>Consent banner and geolocation lookup</td></tr>
+    <tr><td>Adobe Target / Experience Cloud</td><td><code>mboxedge41.tt.omtrdc.net</code>, <code>chevronlubricants.tt.omtrdc.net</code>, <code>dpm.demdex.net</code></td><td>All pages</td><td>Personalization and visitor ID. Note: a <code>chevronlubricants</code> Target tenant is used by this site. <span class="tag obs">Observed</span></td></tr>
+    <tr><td>Google Tag Manager</td><td><code>www.googletagmanager.com</code></td><td>All pages</td><td>Loads and controls other tags. Which tags it loads was not inspected. <span class="tag unv">Unverified</span></td></tr>
+    <tr><td>Google Ads / DoubleClick</td><td><code>15287305.fls.doubleclick.net</code>, <code>ad.doubleclick.net</code>, <code>adservice.google.com</code>, <code>www.google.com</code> (conversion)</td><td>Phone submit, Get The App</td><td>Conversion events fired at login and app-download steps</td></tr>
+    <tr><td>TikTok pixel</td><td><code>analytics.tiktok.com</code>, <code>analytics-ipv6.tiktokw.us</code></td><td>All logged-in steps</td><td>Writes <code>tt_*</code> in sessionStorage; not cleared on logout</td></tr>
+    <tr><td>Marketo</td><td><code>munchkin.marketo.net</code>, <code>494-skc-981.mktoresp.com</code></td><td>All pages</td><td>Marketing tracking (Munchkin)</td></tr>
+    <tr><td>Ad-tech pixel</td><td><code>cdn-akamai.mookie1.com</code></td><td>All pages</td><td>Owner not confirmed from the browser. <span class="tag unv">Unverified</span></td></tr>
+    <tr><td>Chevron-hosted (unidentified purpose)</td><td><code>northstar-cvx-edge-lab.azure.chevron.com</code></td><td>All pages</td><td>Chevron-owned by domain name; purpose not determined. The "lab" name on a stage site should be confirmed with the team. <span class="tag unv">Unverified</span></td></tr>
+    <tr><td>Chevron station API</td><td><code>apis.chevron.com</code> (<code>/api/StationFinder/nearby</code>)</td><td>Station Finder</td><td>Separate Chevron API host; authentication or keys for it were not inspected. <span class="tag unv">Unverified</span></td></tr>
+    <tr><td>Google Maps JS API</td><td><code>maps.googleapis.com</code>, <code>maps.gstatic.com</code></td><td>Station Finder</td><td>Map and viewport calls</td></tr>
+    <tr><td>Google reCAPTCHA</td><td><code>www.google.com</code>, <code>www.gstatic.com</code></td><td>Contact us</td><td>Sets <code>_GRECAPTCHA</code></td></tr>
+    <tr><td>Google Fonts</td><td><code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code></td><td>Contact us / some pages</td><td>Web fonts</td></tr>
+    <tr><td>Helix RUM</td><td><code>rum.hlx.page</code></td><td>All pages</td><td>Adobe Edge Delivery real-user monitoring, which suggests parts of the site already run on EDS. <span class="tag inf">Inferred</span></td></tr>
+    <tr><td>SMS delivery</td><td>not visible</td><td>Login</td><td>Sent by the backend; provider not observable. <span class="tag unv">Unverified</span></td></tr>
+  </table>
+  <h3>Platform</h3>
+  <ul>
+    <li>Apache server behind an AWS load balancer (<code>AWSALB*</code> cookies, <code>Server: Apache</code> header). <span class="tag obs">Observed</span></li>
+    <li>Backend endpoints under <code>/bin/chevron/rewards/</code> are likely AEM servlets. <span class="tag inf">Inferred</span></li>
+    <li>Page paths follow the AEM pattern <code>/en_us/home/...html</code> and <code>/es_us/home/...html</code>.</li>
+  </ul>
+</section>
+
+<section id="findings">
+  <h2>Findings and risks</h2>
+  <table>
+    <tr><th>#</th><th>Finding</th><th>Evidence</th><th>Suggested follow-up</th></tr>
+    <tr><td>1</td><td><span class="tag risk">Risk</span> Logout does not appear to revoke the access token server-side</td><td>Replay of pre-logout cookies returned 200 and logged-in data after logout</td><td>Backend team to confirm; re-test on production; if confirmed, add server-side revocation or short token lifetime</td></tr>
+    <tr><td>2</td><td><span class="tag risk">Risk</span> Personal data cached in localStorage and exposed to third-party scripts on the page</td><td><code>ctr_userRewardData</code>, <code>ctr_rewardOffers</code>, <code>ctr_header</code></td><td>Review what fields are cached; confirm third-party tags cannot read them</td></tr>
+    <tr><td>3</td><td><span class="tag risk">Risk</span> Tracking calls fired before any consent choice</td><td>No OneTrust choice was made, yet TikTok, DoubleClick, Marketo and Target calls fired. This was a headless run from one location; OneTrust rules can depend on geography.</td><td>Confirm consent configuration per region; re-test with consent rejected</td></tr>
+    <tr><td>4</td><td>No CSRF token or header on state-changing POSTs</td><td>Form-encoded POSTs with <code>X-Requested-With</code> only; session cookies are <code>SameSite=Lax</code>, which blocks most cross-site POSTs</td><td>Confirm server-side CSRF protection for profile save and card link/unlink</td></tr>
+    <tr><td>5</td><td>Tracking state survives logout</td><td><code>tt_*</code> sessionStorage and <code>_gcl_ls</code> localStorage remain</td><td>Decide whether logout should also reset these</td></tr>
+    <tr><td>6</td><td>Unidentified hosts present on every page</td><td><code>northstar-cvx-edge-lab.azure.chevron.com</code>, <code>cdn-akamai.mookie1.com</code></td><td>Confirm owner, purpose, and whether the "lab" host belongs on a production path</td></tr>
+    <tr><td>7</td><td>Home route quirk</td><td><code>/</code> is the home page; <code>/en_us/</code> returns 404</td><td>Decide the canonical URL and redirects for migration</td></tr>
+    <tr><td>8</td><td>Automation note: OTP is requested only on real key input</td><td><code>fill()</code> does not trigger <code>requestOTP</code></td><td>Use key-by-key typing in tests</td></tr>
+  </table>
+</section>
+
+<section id="open">
+  <h2>Unverified items and open questions</h2>
+  <ul>
+    <li>Offer activation, redemption and offer detail behaviour (clicking a slide showed no visible result in the headless run).</li>
+    <li>Card link and unlink, payment-method management, and any payment or card-vault provider behind them (no iframe was seen on the wallet page).</li>
+    <li>Profile save, communication-preference changes, contact form submission, and the new-member sign-up path.</li>
+    <li>Mobile logout and the full desktop interaction set on mobile.</li>
+    <li>Token lifetime, refresh behaviour, inactivity timeout, concurrent sessions, OTP rate limiting and lockout.</li>
+    <li>Contents of the localStorage values and API response bodies (values were deliberately not captured).</li>
+    <li>What Google Tag Manager loads, and the owner of the unidentified hosts.</li>
+    <li>Whether production behaves the same as this stage environment.</li>
+  </ul>
+</section>
+
+</main><script id="nav-js">(function(){var n=document.querySelector("nav.sec-main");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function closeAll(x){ds.forEach(function(d){if(d!==x)d.removeAttribute("open")})}
+var hov=window.matchMedia&&matchMedia("(hover:hover) and (min-width:721px)");
+ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)closeAll(d)});
+d.querySelector("summary").addEventListener("click",function(e){if(hov&&hov.matches&&e.detail>0){e.preventDefault();d.setAttribute("open","");closeAll(d)}});
+d.addEventListener("mouseenter",function(){if(hov&&hov.matches){d.setAttribute("open","");closeAll(d)}});
+d.addEventListener("mouseleave",function(){if(hov&&hov.matches)d.removeAttribute("open")})});
+document.addEventListener("click",function(e){if(!n.contains(e.target))closeAll()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()})})();</script></body>
+</html>

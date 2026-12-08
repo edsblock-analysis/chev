@@ -1,0 +1,970 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Product listing / featured products carousel — Phase 1 · chevron-platform (Track A)</title><style>body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}header.top{background:#0b2d5b;color:#fff;padding:10px 24px}header.top a{color:#cfe0ff;margin-left:14px}
+main{max-width:1400px;margin:0 auto;padding:18px 24px 60px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid #d8dde6;padding-bottom:4px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 12px;font-size:13px}th,td{border:1px solid #e1e5ec;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef1f6;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:15px;color:#33405a;max-width:1100px}.muted{color:#6b7588}.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.tile{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:10px 14px;min-width:150px}.tile .v{font-size:22px;font-weight:600}.tile .l{color:#5b6680;font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#e8eef9;color:#1d3f7a;margin:1px 2px}.tag.h{background:#fde8e8;color:#8a1f1f}.tag.m{background:#fff4dc;color:#7a5200}.tag.l{background:#e4f5e9;color:#1f6b3a}.tag.g{background:#eceff3;color:#4a5466}
+.box{background:#fff;border-left:4px solid #3a6fd8;padding:10px 14px;margin:10px 0}.box.warn{border-color:#d88a1a}.shots{display:flex;flex-wrap:wrap;gap:12px}.shot{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:6px;width:330px;font-size:12px}
+.shot img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid #eef0f3;display:block}.thumb{width:110px;max-height:70px;object-fit:cover;object-position:top;border:1px solid #e1e5ec}
+details{background:#fff;border:1px solid #e1e5ec;border-radius:4px;margin:4px 0;padding:4px 8px}details pre{white-space:pre-wrap;font-size:12px;background:#f8f9fb;padding:8px;margin:6px 0}summary{cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.filters input,.filters select{padding:5px 8px;border:1px solid #c9d0db;border-radius:4px}.mx td{text-align:center;font-size:12px}.mx td.z{color:#ccc}.mx th.r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500}</style></head><body><header class=top><b>Blocks and templates · Phase 1 and Phase 2</b><a href='../index.html'>overview</a><a href='../phase-1.html'>Phase 1</a><a href='../phase-2.html'>Phase 2</a><a href='../stories-phase-1.html'>Phase 1 stories</a><a href='../stories-phase-2.html'>Phase 2 stories</a></header><main><p class=muted><a href='../phase-1.html'>Phase 1 · chevron-platform (Track A)</a> › blocks</p>
+<h1>Product listing / featured products carousel</h1>
+<table><tr><th style='width:220px'>Block name (stories)</th><td><b>Product listing / featured products carousel</b></td></tr><tr><th>AEM component it replaces</th><td><code>product-list-component</code></td></tr>
+<tr><th>Edge Delivery block (proposed)</th><td>product-list</td></tr><tr><th>Kind</th><td>Block</td></tr>
+<tr><th>Repositories (four tracks)</th><td>chevron, texaco — each of these repositories builds its own</td></tr>
+<tr><th>Pattern</th><td>Product</td></tr><tr><th>Complexity</th><td><span class='tag m'>Medium</span> On 1,114 unique pages / 19 sites: &#x27;Featured Products&#x27; list of product cards (name, short description, link to PDP) with numbered paging (&lt; 1 2 3 4 5 &gt;), brand modifiers (--texaco, --caltex). Server-rendered (no data API observed); in EDS it should read a product query index.</td></tr>
+<tr><th>What it is</th><td>Product list: filterable product listing with paging<br><i>As a B2B customer, I want to filter and page through a brand&#x27;s product list, so that I can narrow down to the products that fit my application.</i></td></tr>
+<tr><th>Used on</th><td><b>5,752</b> working pages (5,669 in your lists, 83 found beyond them) on <b>21</b> websites, 8 templates</td></tr></table>
+<h2>What changes to support the websites and themes</h2><ul><li>Used on 4 brand looks (Texaco Lubricants, Chevron Lubricants, Chevron Marine Products, Chevron Texaco Rewards / ExtraMile): one block, the look comes from the brand file tokens (colour, type, spacing, radius). Compare each look with its screenshot below.</li><li>4 variations: authored as block options (e.g. multiple-slides+product-list, default, product-list, pll).</li><li>Theme options seen on the live pages (become block variants or section styles): brand:texaco (957), brand:caltex (145)</li><li>Site-specific variations: pll only on chevronlubricants-com</li><li>Variations: default (with filter panel), product-list, pll (full product line listing)</li><li>Brands: Chevron, Texaco lubricants, Caltex modifier; RTL locales (Arabic)</li></ul>
+<h2>Screenshots per brand look (live site, desktop)</h2><div class=shots><div class=shot><a href='../shots/p1-product-list-component-chevron-default.jpg' target=_blank><img loading=lazy src='../shots/p1-product-list-component-chevron-default.jpg' alt='Product listing / featured products carousel on Chevron Lubricants'></a><b>Chevron Lubricants</b> · default<br>chevronlubricants-ca · <a href='https://www.chevronlubricants.ca/en_ca/home/products/by_brand/industrial_products.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-product-list-component-chevron-multiple-slides-product-list.jpg' target=_blank><img loading=lazy src='../shots/p1-product-list-component-chevron-multiple-slides-product-list.jpg' alt='Product listing / featured products carousel on Chevron Lubricants'></a><b>Chevron Lubricants</b> · multiple-slides+product-list<br>chevronlubricants-ca · <a href='https://www.chevronlubricants.ca/en_ca/home/products/by_brand/industrial_products.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-product-list-component-texaco-lubricants-multiple-slides-product-list.jpg' target=_blank><img loading=lazy src='../shots/p1-product-list-component-texaco-lubricants-multiple-slides-product-list.jpg' alt='Product listing / featured products carousel on Texaco Lubricants'></a><b>Texaco Lubricants</b> · multiple-slides+product-list<br>bg-texacolubricants-com · <a href='https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/hdax.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-product-list-component-texaco-lubricants-default.jpg' target=_blank><img loading=lazy src='../shots/p1-product-list-component-texaco-lubricants-default.jpg' alt='Product listing / featured products carousel on Texaco Lubricants'></a><b>Texaco Lubricants</b> · default<br>bg-texacolubricants-com · <a href='https://bg.texacolubricants.com/bg_bg/home/products/by_brand/techron.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-product-list-component-marine-default.jpg' target=_blank><img loading=lazy src='../shots/p1-product-list-component-marine-default.jpg' alt='Product listing / featured products carousel on Chevron Marine Products'></a><b>Chevron Marine Products</b> · default<br>chevronmarineproducts-com · <a href='https://www.chevronmarineproducts.com/en_mp/home/products/lubricant_products/product_category.html' target=_blank rel=noopener>live page</a></div></div>
+<h2>Development stories</h2><table class=''><tr><th>Key</th><th>Story</th><th>Plan step</th><th>Wave</th></tr><tr><td><b>CP-E05-002</b></td><td>Product list: filterable product listing with paging</td><td>4 · Content and product blocks</td><td>1 Platform (before the first launch)</td></tr><tr><td><b>CP-E11-019</b></td><td>Bulk migration: remaining Article / news pages (Lubricants B2B)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr><tr><td><b>CP-E11-023</b></td><td>Bulk migration: remaining Contact / lead form pages (Lubricants B2B)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr><tr><td><b>CP-E11-029</b></td><td>Bulk migration: remaining Find us (locator) pages (Lubricants B2B)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr><tr><td><b>CP-E11-035</b></td><td>Bulk migration: remaining Product detail (pdp-header layout) pages (Lu</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr></table><details><summary><b>CP-E05-002</b> Product list: filterable product listing with paging <span class=muted>· step 4 · 1 Platform (before the first launch) · High</span></summary><p><i>As a B2B customer, I want to filter and page through a brand&#x27;s product list, so that I can narrow down to the products that fit my application.</i></p><pre>As a B2B customer, I want to filter and page through a brand&#x27;s product list, so that I can narrow down to the products that fit my application.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* Variations: default (with filter panel), product-list, pll (full product line listing)
+* Brands: Chevron, Texaco lubricants, Caltex modifier; RTL locales (Arabic)
+* Storybook: Chevron platform/Blocks/product-list-component
+
+*Notes*
+* Filter panel (&#x27;Sort by&#x27; / &#x27;Filtrovat podle&#x27;, localised) starts expanded (aria-expanded=true); clicking its header collapses it (live: 351px to 215px)
+* Products come from the product query index keyed by brand, category and locale
+* pll variation renders the full product line (hundreds of cards) and has no hover style change
+
+*Depends on:* CP-E02 (brand tokens), CP-E11 (product query index)
+
+h3. Acceptance criteria
+{noformat}
+Feature: Product list: filterable product listing with paging
+  As a B2B customer, I want to filter and page through a brand&#x27;s product list, so that I can narrow down to the products that fit my application.
+
+  Scenario Outline: Author adds a product listing
+    Given an author adds a Product List (&lt;option&gt;) block with brand, category and locale filters
+    When the page is previewed
+    Then product cards from the product index are shown with name, image with alt text and one-line description
+    And every card links to its product detail page
+    And &lt;extra&gt;
+    Examples:
+      | option       | extra                                                                      |
+      | default      | a collapsible filter panel is shown above the list                         |
+      | product-list | a numbered pager is shown when there are more products than one page holds |
+      | pll          | the full product line is listed                                            |
+
+  Scenario Outline: Visitor collapses and expands the filter panel
+    Given a product listing with a filter panel on the &lt;brand&gt; theme at &lt;viewport&gt;
+    When the visitor selects the filter panel header &quot;&lt;label&gt;&quot;
+    Then the filter panel collapses and the block becomes shorter
+    And the header reports itself as collapsed to assistive technology
+    And selecting the header again expands the panel
+    Examples:
+      | brand                     | viewport | label           |
+      | Chevron (Arabic)          | 1440px   | الفرز حسب       |
+      | Chevron (Arabic)          | 390px    | الفرز حسب       |
+      | Texaco lubricants (Czech) | 1440px   | Filtrovat podle |
+
+  Scenario: Listing links resolve
+    Given a migrated product listing in any variation
+    When QA follows every card and pager link
+    Then every link resolves to a migrated page without a 404
+
+  Scenario: Same products as the live page
+    Given a migrated product listing and its live counterpart for the same brand, category and locale
+    When QA compares the products page by page
+    Then each page shows the same products in the same order
+
+  Scenario: Listing on mobile
+    Given a product listing opened at 390px
+    When the page loads
+    Then the block fits the 390px viewport without page-level horizontal scrolling
+    And the cards sit in a row that scrolls horizontally
+
+  Scenario: Filter header and pager are keyboard operable
+    Given a product listing with a filter panel and pager
+    When the visitor tabs to the filter header and the page numbers and presses Enter
+    Then each control receives a visible focus indicator
+    And Enter toggles the filter panel or moves to the chosen page
+
+  Scenario: Full product line cards have no hover effect
+    Given a Product List (pll) block
+    When the visitor hovers a product card
+    Then the card&#x27;s appearance does not change
+
+  Scenario: No matching products
+    Given a product listing whose filters match no products in the index
+    When the page is opened
+    Then the block shows no empty cards or pager
+    And the rest of the page renders normally
+{noformat}
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 4 Content and product blocks · 1 Platform (before the first launch)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.ca/en_ca/home/products/by_brand/industrial_products.html
+- https://www.chevronlubricants.com/content/chevron-lubricants/en_sa/home/products/equipment_type/mining-quarrying-and-construction/mining_quarrying_and_construction1.html
+- https://www.chevronlubricants.com/en_us/home/services/pro-services/personal-rec-vehicles/havoline-xpress-lube-discover-the-chevron-family.html
+- https://www.chevronlubricants.com/en_us/home/products/product_category/engine_oils.html
+- https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/hdax.html
+- https://cz.texacolubricants.com/cs_cz/home/learning/about-our-brands/hdax.html
+- https://bg.texacolubricants.com/bg_bg/home/products/by_brand/techron.html
+- https://cz.texacolubricants.com/cs_cz/home/products/by_brand/techron.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E05-002__1.jpg — product-list-component default on chevronlubricants-ca (desktop)
+- CP-E05-002__2.jpg — product-list-component default on chevronlubricants-com (desktop)
+- CP-E05-002__3.jpg — product-list-component multiple-slides+product-list on chevronlubricants-ca (desktop)</pre><pre>Feature: Product list: filterable product listing with paging
+  As a B2B customer, I want to filter and page through a brand&#x27;s product list, so that I can narrow down to the products that fit my application.
+
+  Scenario Outline: Author adds a product listing
+    Given an author adds a Product List (&lt;option&gt;) block with brand, category and locale filters
+    When the page is previewed
+    Then product cards from the product index are shown with name, image with alt text and one-line description
+    And every card links to its product detail page
+    And &lt;extra&gt;
+    Examples:
+      | option       | extra                                                                      |
+      | default      | a collapsible filter panel is shown above the list                         |
+      | product-list | a numbered pager is shown when there are more products than one page holds |
+      | pll          | the full product line is listed                                            |
+
+  Scenario Outline: Visitor collapses and expands the filter panel
+    Given a product listing with a filter panel on the &lt;brand&gt; theme at &lt;viewport&gt;
+    When the visitor selects the filter panel header &quot;&lt;label&gt;&quot;
+    Then the filter panel collapses and the block becomes shorter
+    And the header reports itself as collapsed to assistive technology
+    And selecting the header again expands the panel
+    Examples:
+      | brand                     | viewport | label           |
+      | Chevron (Arabic)          | 1440px   | الفرز حسب       |
+      | Chevron (Arabic)          | 390px    | الفرز حسب       |
+      | Texaco lubricants (Czech) | 1440px   | Filtrovat podle |
+
+  Scenario: Listing links resolve
+    Given a migrated product listing in any variation
+    When QA follows every card and pager link
+    Then every link resolves to a migrated page without a 404
+
+  Scenario: Same products as the live page
+    Given a migrated product listing and its live counterpart for the same brand, category and locale
+    When QA compares the products page by page
+    Then each page shows the same products in the same order
+
+  Scenario: Listing on mobile
+    Given a product listing opened at 390px
+    When the page loads
+    Then the block fits the 390px viewport without page-level horizontal scrolling
+    And the cards sit in a row that scrolls horizontally
+
+  Scenario: Filter header and pager are keyboard operable
+    Given a product listing with a filter panel and pager
+    When the visitor tabs to the filter header and the page numbers and presses Enter
+    Then each control receives a visible focus indicator
+    And Enter toggles the filter panel or moves to the chosen page
+
+  Scenario: Full product line cards have no hover effect
+    Given a Product List (pll) block
+    When the visitor hovers a product card
+    Then the card&#x27;s appearance does not change
+
+  Scenario: No matching products
+    Given a product listing whose filters match no products in the index
+    When the page is opened
+    Then the block shows no empty cards or pager
+    And the rest of the page renders normally
+</pre></details><details><summary><b>CP-E11-019</b> Bulk migration: remaining Article / news pages (Lubricants B2B) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 3,239 Article / news pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Article / news content before launch.</i></p><pre>As a content lead, I want the remaining 3,239 Article / news pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Article / news content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 3,239 working pages (2,687 in your lists + 552 found beyond them) on 18 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-article.html
+* Pilot: https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo.html
+* Blocks not on the pilot: article-page-content, banner, video, promo, knowledge-center, panel-with-button, social-media, carousel, timeline, drawer, check-list, product-list-component …
+* Not imported: 13 identical copies (same content under another URL); they redirect to the migrated page
+
+*Depends on:* CP-E11-018, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Article / news pages (Lubricants B2B)
+  As a content lead, I want the remaining 3,239 Article / news pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Article / news content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | texacolubricants-com               | 764   |
+      | chevronlubricants-com              | 751   |
+      | chevronlubricants-ca               | 648   |
+      | latinamerica-chevronlubricants-com | 216   |
+      | fr-chevronlubricants-ca            | 167   |
+      | it-texacolubricants-com            | 70    |
+      | ro-texacolubricants-com            | 62    |
+      | nl-texacolubricants-com            | 61    |
+      | ru-texacolubricants-com            | 60    |
+      | se-texacolubricants-com            | 59    |
+      | de-texacolubricants-com            | 57    |
+      | pt-texacolubricants-com            | 56    |
+      | fr-texacolubricants-com            | 50    |
+      | pl-texacolubricants-com            | 48    |
+      | cz-texacolubricants-com            | 47    |
+      | gr-texacolubricants-com            | 43    |
+      | hu-texacolubricants-com            | 41    |
+      | bg-texacolubricants-com            | 39    |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example article-page-content, banner, video, promo)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 201   | 20     |
+      | chevronlubricants-com              | 182   | 18     |
+      | fr-chevronlubricants-ca            | 106   | 11     |
+      | latinamerica-chevronlubricants-com | 99    | 10     |
+      | texacolubricants-com               | 79    | 8      |
+      | ro-texacolubricants-com            | 30    | 5      |
+      | ru-texacolubricants-com            | 29    | 5      |
+      | se-texacolubricants-com            | 28    | 5      |
+      | pt-texacolubricants-com            | 27    | 5      |
+      | de-texacolubricants-com            | 25    | 5      |
+      | nl-texacolubricants-com            | 24    | 5      |
+      | cz-texacolubricants-com            | 21    | 5      |
+      | fr-texacolubricants-com            | 21    | 5      |
+      | gr-texacolubricants-com            | 21    | 5      |
+      | it-texacolubricants-com            | 21    | 5      |
+      | pl-texacolubricants-com            | 21    | 5      |
+      | hu-texacolubricants-com            | 20    | 5      |
+      | bg-texacolubricants-com            | 19    | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example from-chevron.html → from-chevron.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                    | copies |
+      | chevronlubricants-ca    | 9      |
+      | de-texacolubricants-com | 1      |
+      | fr-texacolubricants-com | 1      |
+      | nl-texacolubricants-com | 1      |
+      | texacolubricants-com    | 1      |
+{noformat}
+
+*Four repositories: this story covers the 799 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.texacolubricants.com/en_uk/home/learning/about-our-brands/delo.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-019__1.jpg — page www.texacolubricants.com/en_uk/home/learning/about-our-brand</pre><pre>Feature: Bulk migration: remaining Article / news pages (Lubricants B2B)
+  As a content lead, I want the remaining 3,239 Article / news pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Article / news content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | texacolubricants-com               | 764   |
+      | chevronlubricants-com              | 751   |
+      | chevronlubricants-ca               | 648   |
+      | latinamerica-chevronlubricants-com | 216   |
+      | fr-chevronlubricants-ca            | 167   |
+      | it-texacolubricants-com            | 70    |
+      | ro-texacolubricants-com            | 62    |
+      | nl-texacolubricants-com            | 61    |
+      | ru-texacolubricants-com            | 60    |
+      | se-texacolubricants-com            | 59    |
+      | de-texacolubricants-com            | 57    |
+      | pt-texacolubricants-com            | 56    |
+      | fr-texacolubricants-com            | 50    |
+      | pl-texacolubricants-com            | 48    |
+      | cz-texacolubricants-com            | 47    |
+      | gr-texacolubricants-com            | 43    |
+      | hu-texacolubricants-com            | 41    |
+      | bg-texacolubricants-com            | 39    |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example article-page-content, banner, video, promo)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 201   | 20     |
+      | chevronlubricants-com              | 182   | 18     |
+      | fr-chevronlubricants-ca            | 106   | 11     |
+      | latinamerica-chevronlubricants-com | 99    | 10     |
+      | texacolubricants-com               | 79    | 8      |
+      | ro-texacolubricants-com            | 30    | 5      |
+      | ru-texacolubricants-com            | 29    | 5      |
+      | se-texacolubricants-com            | 28    | 5      |
+      | pt-texacolubricants-com            | 27    | 5      |
+      | de-texacolubricants-com            | 25    | 5      |
+      | nl-texacolubricants-com            | 24    | 5      |
+      | cz-texacolubricants-com            | 21    | 5      |
+      | fr-texacolubricants-com            | 21    | 5      |
+      | gr-texacolubricants-com            | 21    | 5      |
+      | it-texacolubricants-com            | 21    | 5      |
+      | pl-texacolubricants-com            | 21    | 5      |
+      | hu-texacolubricants-com            | 20    | 5      |
+      | bg-texacolubricants-com            | 19    | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example from-chevron.html → from-chevron.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                    | copies |
+      | chevronlubricants-ca    | 9      |
+      | de-texacolubricants-com | 1      |
+      | fr-texacolubricants-com | 1      |
+      | nl-texacolubricants-com | 1      |
+      | texacolubricants-com    | 1      |
+</pre></details><details><summary><b>CP-E11-023</b> Bulk migration: remaining Contact / lead form pages (Lubricants B2B) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 189 Contact / lead form pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Contact / lead form content before launch.</i></p><pre>As a content lead, I want the remaining 189 Contact / lead form pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Contact / lead form content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 189 working pages (150 in your lists + 39 found beyond them) on 20 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-contact-form.html
+* Pilot: https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/havoline/havoline-pitpack.html
+* Blocks not on the pilot: contact-tiles, panel-with-button, html-component, help-buttons, accordion-text, knowledge-center, premium-tiles, modals, product-list-component, content-component, featured-products
+* Not imported: 4 identical copies (same content under another URL); they redirect to the migrated page
+
+*Depends on:* CP-E11-022, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Contact / lead form pages (Lubricants B2B)
+  As a content lead, I want the remaining 189 Contact / lead form pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Contact / lead form content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 67    |
+      | chevronlubricants-ca               | 37    |
+      | texacolubricants-com               | 36    |
+      | chevronmarineproducts-com          | 14    |
+      | fr-chevronlubricants-ca            | 7     |
+      | latinamerica-chevronlubricants-com | 5     |
+      | ru-texacolubricants-com            | 5     |
+      | de-texacolubricants-com            | 3     |
+      | it-texacolubricants-com            | 2     |
+      | nl-texacolubricants-com            | 2     |
+      | oronite-com                        | 2     |
+      | bg-texacolubricants-com            | 1     |
+      | cz-texacolubricants-com            | 1     |
+      | fr-texacolubricants-com            | 1     |
+      | gr-texacolubricants-com            | 1     |
+      | hu-texacolubricants-com            | 1     |
+      | pl-texacolubricants-com            | 1     |
+      | pt-texacolubricants-com            | 1     |
+      | ro-texacolubricants-com            | 1     |
+      | se-texacolubricants-com            | 1     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example contact-tiles, panel-with-button, html-component, help-buttons)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 21    | 5      |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 4     | 4      |
+      | latinamerica-chevronlubricants-com | 2     | 2      |
+      | texacolubricants-com               | 2     | 2      |
+      | bg-texacolubricants-com            | 1     | 1      |
+      | chevronmarineproducts-com          | 1     | 1      |
+      | cz-texacolubricants-com            | 1     | 1      |
+      | de-texacolubricants-com            | 1     | 1      |
+      | fr-texacolubricants-com            | 1     | 1      |
+      | gr-texacolubricants-com            | 1     | 1      |
+      | hu-texacolubricants-com            | 1     | 1      |
+      | it-texacolubricants-com            | 1     | 1      |
+      | nl-texacolubricants-com            | 1     | 1      |
+      | oronite-com                        | 1     | 1      |
+      | pl-texacolubricants-com            | 1     | 1      |
+      | pt-texacolubricants-com            | 1     | 1      |
+      | ro-texacolubricants-com            | 1     | 1      |
+      | ru-texacolubricants-com            | 1     | 1      |
+      | se-texacolubricants-com            | 1     | 1      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example 5-top-tips-for-mining-procurement-managers.html → 5-top-tips-for-mining-procurement-managers.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                 | copies |
+      | chevronlubricants-ca | 4      |
+{noformat}
+
+*Four repositories: this story covers the 58 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.com/en_us/home/learning/about-our-brands/havoline/havoline-pitpack.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-023__1.jpg — page www.chevronlubricants.com/en_us/home/learning/about-our-bran</pre><pre>Feature: Bulk migration: remaining Contact / lead form pages (Lubricants B2B)
+  As a content lead, I want the remaining 189 Contact / lead form pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Contact / lead form content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 67    |
+      | chevronlubricants-ca               | 37    |
+      | texacolubricants-com               | 36    |
+      | chevronmarineproducts-com          | 14    |
+      | fr-chevronlubricants-ca            | 7     |
+      | latinamerica-chevronlubricants-com | 5     |
+      | ru-texacolubricants-com            | 5     |
+      | de-texacolubricants-com            | 3     |
+      | it-texacolubricants-com            | 2     |
+      | nl-texacolubricants-com            | 2     |
+      | oronite-com                        | 2     |
+      | bg-texacolubricants-com            | 1     |
+      | cz-texacolubricants-com            | 1     |
+      | fr-texacolubricants-com            | 1     |
+      | gr-texacolubricants-com            | 1     |
+      | hu-texacolubricants-com            | 1     |
+      | pl-texacolubricants-com            | 1     |
+      | pt-texacolubricants-com            | 1     |
+      | ro-texacolubricants-com            | 1     |
+      | se-texacolubricants-com            | 1     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example contact-tiles, panel-with-button, html-component, help-buttons)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 21    | 5      |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 4     | 4      |
+      | latinamerica-chevronlubricants-com | 2     | 2      |
+      | texacolubricants-com               | 2     | 2      |
+      | bg-texacolubricants-com            | 1     | 1      |
+      | chevronmarineproducts-com          | 1     | 1      |
+      | cz-texacolubricants-com            | 1     | 1      |
+      | de-texacolubricants-com            | 1     | 1      |
+      | fr-texacolubricants-com            | 1     | 1      |
+      | gr-texacolubricants-com            | 1     | 1      |
+      | hu-texacolubricants-com            | 1     | 1      |
+      | it-texacolubricants-com            | 1     | 1      |
+      | nl-texacolubricants-com            | 1     | 1      |
+      | oronite-com                        | 1     | 1      |
+      | pl-texacolubricants-com            | 1     | 1      |
+      | pt-texacolubricants-com            | 1     | 1      |
+      | ro-texacolubricants-com            | 1     | 1      |
+      | ru-texacolubricants-com            | 1     | 1      |
+      | se-texacolubricants-com            | 1     | 1      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example 5-top-tips-for-mining-procurement-managers.html → 5-top-tips-for-mining-procurement-managers.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                 | copies |
+      | chevronlubricants-ca | 4      |
+</pre></details><details><summary><b>CP-E11-029</b> Bulk migration: remaining Find us (locator) pages (Lubricants B2B) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.</i></p><pre>As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 210 working pages (192 in your lists + 18 found beyond them) on 18 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-locator.html
+* Pilot: https://www.chevronlubricants.com/en_us/home/services/pro-services/industrial-machinery/isoclean-program.html
+* Blocks not on the pilot: retailer-finder, contact-tiles, product-list-component, knowledge-center, social-media, cards-carousel-component, isoclean-calculator, image-carousel, accordion-text, overlay-panel-component
+* Not imported: 1 identical copies (same content under another URL); they redirect to the migrated page
+
+*Depends on:* CP-E11-028, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Find us (locator) pages (Lubricants B2B)
+  As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 47    |
+      | chevronlubricants-ca               | 42    |
+      | texacolubricants-com               | 31    |
+      | latinamerica-chevronlubricants-com | 20    |
+      | fr-chevronlubricants-ca            | 19    |
+      | nl-texacolubricants-com            | 5     |
+      | bg-texacolubricants-com            | 4     |
+      | cz-texacolubricants-com            | 4     |
+      | de-texacolubricants-com            | 4     |
+      | fr-texacolubricants-com            | 4     |
+      | gr-texacolubricants-com            | 4     |
+      | it-texacolubricants-com            | 4     |
+      | pl-texacolubricants-com            | 4     |
+      | ro-texacolubricants-com            | 4     |
+      | ru-texacolubricants-com            | 4     |
+      | se-texacolubricants-com            | 4     |
+      | hu-texacolubricants-com            | 3     |
+      | pt-texacolubricants-com            | 3     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example retailer-finder, contact-tiles, product-list-component, knowledge-center)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 12    | 5      |
+      | chevronlubricants-ca               | 10    | 5      |
+      | latinamerica-chevronlubricants-com | 10    | 5      |
+      | bg-texacolubricants-com            | 3     | 3      |
+      | cz-texacolubricants-com            | 3     | 3      |
+      | de-texacolubricants-com            | 3     | 3      |
+      | fr-texacolubricants-com            | 3     | 3      |
+      | gr-texacolubricants-com            | 3     | 3      |
+      | hu-texacolubricants-com            | 3     | 3      |
+      | it-texacolubricants-com            | 3     | 3      |
+      | nl-texacolubricants-com            | 3     | 3      |
+      | pl-texacolubricants-com            | 3     | 3      |
+      | pt-texacolubricants-com            | 3     | 3      |
+      | ro-texacolubricants-com            | 3     | 3      |
+      | ru-texacolubricants-com            | 3     | 3      |
+      | se-texacolubricants-com            | 3     | 3      |
+      | texacolubricants-com               | 3     | 3      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example best-in-class-assessment.html → best-in-class-assessment.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                               | copies |
+      | latinamerica-chevronlubricants-com | 1      |
+{noformat}
+
+*Four repositories: this story covers the 58 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.com/en_us/home/services/pro-services/industrial-machinery/isoclean-program.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-029__1.jpg — page www.chevronlubricants.com/en_us/home/services/pro-services/i</pre><pre>Feature: Bulk migration: remaining Find us (locator) pages (Lubricants B2B)
+  As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 47    |
+      | chevronlubricants-ca               | 42    |
+      | texacolubricants-com               | 31    |
+      | latinamerica-chevronlubricants-com | 20    |
+      | fr-chevronlubricants-ca            | 19    |
+      | nl-texacolubricants-com            | 5     |
+      | bg-texacolubricants-com            | 4     |
+      | cz-texacolubricants-com            | 4     |
+      | de-texacolubricants-com            | 4     |
+      | fr-texacolubricants-com            | 4     |
+      | gr-texacolubricants-com            | 4     |
+      | it-texacolubricants-com            | 4     |
+      | pl-texacolubricants-com            | 4     |
+      | ro-texacolubricants-com            | 4     |
+      | ru-texacolubricants-com            | 4     |
+      | se-texacolubricants-com            | 4     |
+      | hu-texacolubricants-com            | 3     |
+      | pt-texacolubricants-com            | 3     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example retailer-finder, contact-tiles, product-list-component, knowledge-center)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 12    | 5      |
+      | chevronlubricants-ca               | 10    | 5      |
+      | latinamerica-chevronlubricants-com | 10    | 5      |
+      | bg-texacolubricants-com            | 3     | 3      |
+      | cz-texacolubricants-com            | 3     | 3      |
+      | de-texacolubricants-com            | 3     | 3      |
+      | fr-texacolubricants-com            | 3     | 3      |
+      | gr-texacolubricants-com            | 3     | 3      |
+      | hu-texacolubricants-com            | 3     | 3      |
+      | it-texacolubricants-com            | 3     | 3      |
+      | nl-texacolubricants-com            | 3     | 3      |
+      | pl-texacolubricants-com            | 3     | 3      |
+      | pt-texacolubricants-com            | 3     | 3      |
+      | ro-texacolubricants-com            | 3     | 3      |
+      | ru-texacolubricants-com            | 3     | 3      |
+      | se-texacolubricants-com            | 3     | 3      |
+      | texacolubricants-com               | 3     | 3      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example best-in-class-assessment.html → best-in-class-assessment.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                               | copies |
+      | latinamerica-chevronlubricants-com | 1      |
+</pre></details><details><summary><b>CP-E11-035</b> Bulk migration: remaining Product detail (pdp-header layout) pages (Lu <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 627 Product detail (pdp-header layout) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Product detail (pdp-header layout) content before launch.</i></p><pre>As a content lead, I want the remaining 627 Product detail (pdp-header layout) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Product detail (pdp-header layout) content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 627 working pages (626 in your lists + 1 found beyond them) on 6 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-product-detail.html
+* Pilot: https://www.texacolubricants.com/en_uk/home/products/clarity-elitesyn-aw.html
+* Blocks not on the pilot: divider, richtext, video, distributor, html-component, salesforce-embed-component, product-list-component
+
+*Depends on:* CP-E11-034, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Product detail (pdp-header layout) pages (Lu
+  As a content lead, I want the remaining 627 Product detail (pdp-header layout) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Product detail (pdp-header layout) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-ca               | 212   |
+      | latinamerica-chevronlubricants-com | 159   |
+      | fr-chevronlubricants-ca            | 143   |
+      | chevronmarineproducts-com          | 62    |
+      | texacolubricants-com               | 41    |
+      | chevronlubricants-com              | 10    |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example divider, richtext, video, distributor)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | texacolubricants-com               | 210   | 21     |
+      | gr-texacolubricants-com            | 198   | 20     |
+      | cz-texacolubricants-com            | 191   | 19     |
+      | de-texacolubricants-com            | 191   | 19     |
+      | se-texacolubricants-com            | 189   | 19     |
+      | fr-texacolubricants-com            | 185   | 18     |
+      | nl-texacolubricants-com            | 185   | 18     |
+      | bg-texacolubricants-com            | 176   | 18     |
+      | pl-texacolubricants-com            | 173   | 17     |
+      | it-texacolubricants-com            | 172   | 17     |
+      | ru-texacolubricants-com            | 172   | 17     |
+      | latinamerica-chevronlubricants-com | 157   | 16     |
+      | chevronlubricants-ca               | 152   | 15     |
+      | pt-texacolubricants-com            | 152   | 15     |
+      | hu-texacolubricants-com            | 143   | 14     |
+      | fr-chevronlubricants-ca            | 142   | 14     |
+      | ro-texacolubricants-com            | 137   | 14     |
+      | chevronmarineproducts-com          | 47    | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+{noformat}
+
+*Four repositories: this story covers the 493 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.ca/
+- https://bg.texacolubricants.com/
+- https://www.chevronmarineproducts.com/
+- http://www.oronite.com/
+- https://www.chevroncontechron.com/
+- https://www.texaco.com/
+- https://www.chevrontexacorewards.com/
+- https://www.texacolubricants.com/en_uk/home/products/clarity-elitesyn-aw.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-035__1.jpg — header of chevronlubricants-ca (desktop)
+- CP-E11-035__2.jpg — header of chevronlubricants-ca (menu open)
+- CP-E11-035__3.jpg — header of bg-texacolubricants-com (desktop)
+- CP-E11-035__4.jpg — header of bg-texacolubricants-com (menu open)</pre><pre>Feature: Bulk migration: remaining Product detail (pdp-header layout) pages (Lu
+  As a content lead, I want the remaining 627 Product detail (pdp-header layout) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Product detail (pdp-header layout) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-ca               | 212   |
+      | latinamerica-chevronlubricants-com | 159   |
+      | fr-chevronlubricants-ca            | 143   |
+      | chevronmarineproducts-com          | 62    |
+      | texacolubricants-com               | 41    |
+      | chevronlubricants-com              | 10    |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example divider, richtext, video, distributor)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | texacolubricants-com               | 210   | 21     |
+      | gr-texacolubricants-com            | 198   | 20     |
+      | cz-texacolubricants-com            | 191   | 19     |
+      | de-texacolubricants-com            | 191   | 19     |
+      | se-texacolubricants-com            | 189   | 19     |
+      | fr-texacolubricants-com            | 185   | 18     |
+      | nl-texacolubricants-com            | 185   | 18     |
+      | bg-texacolubricants-com            | 176   | 18     |
+      | pl-texacolubricants-com            | 173   | 17     |
+      | it-texacolubricants-com            | 172   | 17     |
+      | ru-texacolubricants-com            | 172   | 17     |
+      | latinamerica-chevronlubricants-com | 157   | 16     |
+      | chevronlubricants-ca               | 152   | 15     |
+      | pt-texacolubricants-com            | 152   | 15     |
+      | hu-texacolubricants-com            | 143   | 14     |
+      | fr-chevronlubricants-ca            | 142   | 14     |
+      | ro-texacolubricants-com            | 137   | 14     |
+      | chevronmarineproducts-com          | 47    | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+</pre></details>
+<h2>Where it is used (websites)</h2><table class=''><tr><th>Website (list)</th><th>Brand look</th><th>Brand file</th><th>Wave</th><th class=n>Pages in your list</th><th class=n>Pages beyond the list</th><th>Evidence</th></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-ca.html'>chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>1,069</td><td class=n>2</td><td><a href='https://www.chevronlubricants.ca/content/chevron-lubricants/ar_me/home/products/by_brand.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-com.html'>chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.0 Pilot</td><td class=n>1,051</td><td class=n>0</td><td><a href='https://www.chevronlubricants.com/content/chevron-lubricants/ar_me/home/products/by_brand.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/texacolubricants-com.html'>texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.1 Texaco lubricants hub</td><td class=n>1,042</td><td class=n>0</td><td><a href='https://www.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevrontexacorewards-com.html'>chevrontexacorewards.com</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.1 Chevron Texaco Rewards</td><td class=n>997</td><td class=n>0</td><td><a href='https://www.chevrontexacorewards.com/content/chevron-lubricants/ar_me/home/products/by_brand.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/fr-chevronlubricants-ca.html'>fr.chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>184</td><td class=n>1</td><td><a href='https://fr.chevronlubricants.ca/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/latinamerica-chevronlubricants-com.html'>latinamerica.chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>174</td><td class=n>4</td><td><a href='https://latinamerica.chevronlubricants.com/content/chevron-lubricants/es_mx/home/products/by_brand/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/it-texacolubricants-com.html'>it.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>110</td><td class=n>2</td><td><a href='https://it.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronmarineproducts-com.html'>chevronmarineproducts.com</a></td><td>Chevron Marine Products</td><td>Chevron</td><td>1.2 Marine and Oronite</td><td class=n>32</td><td class=n>53</td><td><a href='https://www.chevronmarineproducts.com/content/chevron-lubricants/en_mp/home/products/lubricant_products/product_category.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/de-texacolubricants-com.html'>de.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>82</td><td class=n>3</td><td><a href='https://de.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/pl-texacolubricants-com.html'>pl.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>81</td><td class=n>3</td><td><a href='https://pl.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/extramile-chevrontexacorewards-com.html'>extramile.chevrontexacorewards.com</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.0 Pilot</td><td class=n>83</td><td class=n>0</td><td><a href='https://extramile.chevrontexacorewards.com/content/chevron-lubricants/en_us/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/fr-texacolubricants-com.html'>fr.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>3</td><td><a href='https://fr.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/gr-texacolubricants-com.html'>gr.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>79</td><td class=n>0</td><td><a href='https://gr.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/pt-texacolubricants-com.html'>pt.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>79</td><td class=n>0</td><td><a href='https://pt.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/cz-texacolubricants-com.html'>cz.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>2</td><td><a href='https://cz.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/nl-texacolubricants-com.html'>nl.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>2</td><td><a href='https://nl.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/ro-texacolubricants-com.html'>ro.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>2</td><td><a href='https://ro.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/ru-texacolubricants-com.html'>ru.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>2</td><td><a href='https://ru.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/se-texacolubricants-com.html'>se.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>76</td><td class=n>2</td><td><a href='https://se.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/bg-texacolubricants-com.html'>bg.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>75</td><td class=n>1</td><td><a href='https://bg.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/hu-texacolubricants-com.html'>hu.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>75</td><td class=n>1</td><td><a href='https://hu.texacolubricants.com/' target=_blank rel=noopener>example</a></td></tr></table>
+<h2>Templates that use it</h2><table class=''><tr><th>Template</th><th class=n>Pages</th></tr><tr><td><a href='../templates/p1-content-page.html'>content-page</a></td><td class=n>4,465</td></tr><tr><td><a href='../templates/p1-brand-listing.html'>brand-listing</a></td><td class=n>590</td></tr><tr><td><a href='../templates/p1-product-category.html'>product-category</a></td><td class=n>475</td></tr><tr><td><a href='../templates/p1-article.html'>article</a></td><td class=n>98</td></tr><tr><td><a href='../templates/p1-home.html'>home</a></td><td class=n>78</td></tr><tr><td><a href='../templates/p1-locator.html'>locator</a></td><td class=n>37</td></tr><tr><td><a href='../templates/p1-product-detail.html'>product-detail</a></td><td class=n>6</td></tr><tr><td><a href='../templates/p1-contact-form.html'>contact-form</a></td><td class=n>2</td></tr><tr><td>redirect-alias</td><td class=n>1</td></tr></table>
+<h2>Variations (block analysis)</h2><table class=''><tr><th>Variation</th><th class=n>Pages</th><th>Theme options</th><th>Looks captured</th><th>Top websites</th></tr><tr><td>multiple-slides+product-list</td><td class=n>153</td><td>brand:texaco 93, brand:caltex 20</td><td>texaco-lubricants, chevron</td><td>chevronlubricants-ca 37, fr-chevronlubricants-ca 15, chevronlubricants-com 9, hu-texacolubricants-com 9, bg-texacolubricants-com 8</td></tr><tr><td>default</td><td class=n>969</td><td>brand:caltex 99, brand:texaco 600</td><td>texaco-lubricants, chevron</td><td>chevronlubricants-ca 258, latinamerica-chevronlubricants-com 88, fr-chevronlubricants-ca 84, texacolubricants-com 41, de-texacolubricants-com 40</td></tr><tr><td>product-list</td><td class=n>558</td><td>brand:texaco 264, brand:caltex 26</td><td>chevron</td><td>chevronlubricants-ca 113, chevronlubricants-com 74, latinamerica-chevronlubricants-com 69, fr-chevronlubricants-ca 66, cz-texacolubricants-com 20</td></tr><tr><td>pll</td><td class=n>83</td><td></td><td>chevron</td><td>chevronlubricants-com 83</td></tr></table></main></body></html>

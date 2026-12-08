@@ -1,0 +1,329 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Rewards sign-up / login (SMS OTP) — Phase 1 · chevron-platform (Track A)</title><style>body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}header.top{background:#0b2d5b;color:#fff;padding:10px 24px}header.top a{color:#cfe0ff;margin-left:14px}
+main{max-width:1400px;margin:0 auto;padding:18px 24px 60px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid #d8dde6;padding-bottom:4px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 12px;font-size:13px}th,td{border:1px solid #e1e5ec;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef1f6;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:15px;color:#33405a;max-width:1100px}.muted{color:#6b7588}.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.tile{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:10px 14px;min-width:150px}.tile .v{font-size:22px;font-weight:600}.tile .l{color:#5b6680;font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#e8eef9;color:#1d3f7a;margin:1px 2px}.tag.h{background:#fde8e8;color:#8a1f1f}.tag.m{background:#fff4dc;color:#7a5200}.tag.l{background:#e4f5e9;color:#1f6b3a}.tag.g{background:#eceff3;color:#4a5466}
+.box{background:#fff;border-left:4px solid #3a6fd8;padding:10px 14px;margin:10px 0}.box.warn{border-color:#d88a1a}.shots{display:flex;flex-wrap:wrap;gap:12px}.shot{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:6px;width:330px;font-size:12px}
+.shot img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid #eef0f3;display:block}.thumb{width:110px;max-height:70px;object-fit:cover;object-position:top;border:1px solid #e1e5ec}
+details{background:#fff;border:1px solid #e1e5ec;border-radius:4px;margin:4px 0;padding:4px 8px}details pre{white-space:pre-wrap;font-size:12px;background:#f8f9fb;padding:8px;margin:6px 0}summary{cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.filters input,.filters select{padding:5px 8px;border:1px solid #c9d0db;border-radius:4px}.mx td{text-align:center;font-size:12px}.mx td.z{color:#ccc}.mx th.r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500}</style></head><body><header class=top><b>Blocks and templates · Phase 1 and Phase 2</b><a href='../index.html'>overview</a><a href='../phase-1.html'>Phase 1</a><a href='../phase-2.html'>Phase 2</a><a href='../stories-phase-1.html'>Phase 1 stories</a><a href='../stories-phase-2.html'>Phase 2 stories</a></header><main><p class=muted><a href='../phase-1.html'>Phase 1 · chevron-platform (Track A)</a> › blocks</p>
+<h1>Rewards sign-up / login (SMS OTP)</h1>
+<table><tr><th style='width:220px'>Block name (stories)</th><td><b>Rewards sign-up / login (SMS OTP)</b></td></tr><tr><th>AEM component it replaces</th><td><code>request-otp</code></td></tr>
+<tr><th>Edge Delivery block (proposed)</th><td>rewards-auth</td></tr><tr><th>Kind</th><td>Block</td></tr>
+<tr><th>Repositories (four tracks)</th><td>rewards</td></tr>
+<tr><th>Pattern</th><td>Forms and search</td></tr><tr><th>Complexity</th><td><span class='tag h'>High</span> Modal flow: phone number (masked (xxx) xxx-xxxx) + consent to autodialed texts → &#x27;Agree and Continue&#x27; sends an SMS code → 6-digit confirmation code → profile (first, last, email, ZIP, date of birth, T&amp;C) for new members; nav items marked hideOnAuth switch for signed-in members. Backend not exercised (would send an SMS).</td></tr>
+<tr><th>What it is</th><td>Rewards sign-up / login: SMS one-time code modal<br><i>As a rewards member, I want to sign up or log in with my phone number and a texted code, so that I can access my Chevron Texaco Rewards account without a password.</i></td></tr>
+<tr><th>Used on</th><td><b>2</b> working pages (2 in your lists, 0 found beyond them) on <b>2</b> websites, 1 templates</td></tr></table>
+<h2>What changes to support the websites and themes</h2><ul><li>Used on one brand look only (Chevron Texaco Rewards / ExtraMile).</li><li>Variations: rewardsModal</li><li>Brands: Rewards/ExtraMile (incl. en-us kiosk pages)</li><li>Open question: Chevron to provide a test phone number and non-production rewards API endpoint (A-CHV-03) before the valid-flow scenarios can be tested.</li></ul>
+<h2>Screenshots per brand look (live site, desktop)</h2><div class=shots><div class=shot><a href='../shots/p1-request-otp-rewards-rewardsmodal.jpg' target=_blank><img loading=lazy src='../shots/p1-request-otp-rewards-rewardsmodal.jpg' alt='Rewards sign-up / login (SMS OTP) on Chevron Texaco Rewards and ExtraMile'></a><b>Chevron Texaco Rewards and ExtraMile</b> · rewardsModal<br>chevrontexacorewards-com-en-us-kiosk · <a href='https://www.chevrontexacorewards.com/en_us/kiosk.html' target=_blank rel=noopener>live page</a></div></div>
+<h2>Development stories</h2><table class=''><tr><th>Key</th><th>Story</th><th>Plan step</th><th>Wave</th></tr><tr><td><b>CP-E07-004</b></td><td>Rewards sign-up / login: SMS one-time code modal</td><td>5 · Interactive blocks: forms, locators, search, loyalty</td><td>3 Platform (before the first launch)</td></tr><tr><td><b>CP-E11-015</b></td><td>Bulk migration: remaining Rewards / app pages (Fuels &amp; Rewards)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr></table><details><summary><b>CP-E07-004</b> Rewards sign-up / login: SMS one-time code modal <span class=muted>· step 5 · 3 Platform (before the first launch) · High</span></summary><p><i>As a rewards member, I want to sign up or log in with my phone number and a texted code, so that I can access my Chevron Texaco Rewards account without a password.</i></p><pre>As a rewards member, I want to sign up or log in with my phone number and a texted code, so that I can access my Chevron Texaco Rewards account without a password.
+
+*Family:* Fuels &amp; Rewards
+
+*Scope*
+* Variations: rewardsModal
+* Brands: Rewards/ExtraMile (incl. en-us kiosk pages)
+* Storybook: Chevron platform/Blocks/request-otp
+
+*Notes*
+* Steps: phone ((xxx) xxx-xxxx mask + autodialed-text consent) -&gt; &#x27;Agree and Continue&#x27; sends SMS -&gt; 6-digit code (pattern \d{6}) -&gt; profile for new members (first, last, email, ZIP, date of birth, T&amp;C)
+* Validation verified live: &#x27;123&#x27; shows &#x27;phone required&#x27; and no request is sent
+* Nav items flagged hideOnAuth are hidden once the member is signed in
+* Backend calls send a real SMS; end-to-end testing needs the Chevron test number (A-CHV-03)
+
+*Depends on:* CP-E10 (rewards authentication API), CP-E03 (header/navigation)
+
+*Open questions*
+* Chevron to provide a test phone number and non-production rewards API endpoint (A-CHV-03) before the valid-flow scenarios can be tested.
+
+h3. Acceptance criteria
+{noformat}
+Feature: Rewards sign-up / login: SMS one-time code modal
+  As a rewards member, I want to sign up or log in with my phone number and a texted code, so that I can access my Chevron Texaco Rewards account without a password.
+
+  Scenario Outline: Visitor opens the sign-up / login modal
+    Given a visitor on a Rewards page at &lt;viewport&gt;
+    When they select &lt;entry&gt;
+    Then a modal opens with the heading &#x27;Enter your phone number&#x27; (h1)
+    And a phone field masked as (xxx) xxx-xxxx and the autodialed-text consent text are shown
+    And an &#x27;Agree and Continue&#x27; button and the terms and privacy links are shown
+    And focus moves into the modal
+    Examples:
+      | viewport | entry   |
+      | 1440px   | Sign Up |
+      | 1440px   | Log in  |
+      | 390px    | Sign Up |
+
+  Scenario Outline: Short or invalid phone number is rejected
+    Given the sign-up modal is open
+    When the visitor enters &#x27;&lt;phone&gt;&#x27; and selects &#x27;Agree and Continue&#x27;
+    Then the message &#x27;phone required&#x27; is shown next to the phone field
+    And no SMS request is sent
+    Examples:
+      | phone   |
+      | 123     |
+      | 555123  |
+      | (empty) |
+
+  Scenario: Valid number receives a code
+    Given the sign-up modal is open
+    And QA uses the Chevron-provided test number
+    When the visitor enters the test number and selects &#x27;Agree and Continue&#x27;
+    Then one SMS code request is sent to the rewards API
+    And the modal moves to a code step that accepts exactly 6 digits
+
+  Scenario Outline: Code entry is validated
+    Given the modal is on the code step
+    When the visitor enters &#x27;&lt;code&gt;&#x27; and submits
+    Then &lt;result&gt;
+    Examples:
+      | code                      | result                                                   |
+      | 12345                     | the code is rejected as not 6 digits and nothing is sent |
+      | 12a456                    | the code is rejected as not 6 digits and nothing is sent |
+      | the 6-digit code received | the code is verified                                     |
+
+  Scenario: New member completes the profile
+    Given a new member has verified their code
+    When the profile step is shown
+    Then first name, last name, email, ZIP, date of birth and terms acceptance are requested
+    And the account is created only when all required fields are valid and the terms are accepted
+    And a returning member skips the profile step and is signed in
+
+  Scenario: Signed-in state hides sign-up entry points
+    Given a member has signed in through the modal
+    When any Rewards page is loaded
+    Then navigation items flagged hideOnAuth (Sign Up, Log in) are not shown
+    And member-only items are shown instead
+
+  Scenario: Modal on mobile
+    Given the sign-up modal opened at 390px
+    When the visitor fills in each step
+    Then the modal is 342px wide and fits the viewport without horizontal page scrolling
+    And the phone field opens a numeric keypad
+
+  Scenario: Modal is keyboard and screen-reader accessible
+    Given the sign-up modal is open
+    When the visitor uses only the keyboard
+    Then focus stays inside the modal while it is open
+    And Escape closes the modal and returns focus to the entry point
+    And validation messages are announced to screen readers
+    And links show visual feedback on hover and focus
+
+  Scenario: Modal links resolve
+    Given the sign-up modal is open
+    When QA follows the terms and privacy links
+    Then both links resolve to migrated pages without a 404
+{noformat}
+
+*Plan:* Pod 3 · Rewards (repository rewards) · step 5 Interactive blocks: forms, locators, search, loyalty · 3 Platform (before the first launch)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevrontexacorewards.com/en_us/kiosk.html
+- https://extramile.chevrontexacorewards.com/en_us/kiosk.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E07-004__1.jpg — request-otp rewardsModal on chevrontexacorewards-com-en-us-kiosk (desktop)
+- CP-E07-004__2.jpg — request-otp rewardsModal on extramile-chevrontexacorewards-com-en-us-kiosk (desktop)</pre><pre>Feature: Rewards sign-up / login: SMS one-time code modal
+  As a rewards member, I want to sign up or log in with my phone number and a texted code, so that I can access my Chevron Texaco Rewards account without a password.
+
+  Scenario Outline: Visitor opens the sign-up / login modal
+    Given a visitor on a Rewards page at &lt;viewport&gt;
+    When they select &lt;entry&gt;
+    Then a modal opens with the heading &#x27;Enter your phone number&#x27; (h1)
+    And a phone field masked as (xxx) xxx-xxxx and the autodialed-text consent text are shown
+    And an &#x27;Agree and Continue&#x27; button and the terms and privacy links are shown
+    And focus moves into the modal
+    Examples:
+      | viewport | entry   |
+      | 1440px   | Sign Up |
+      | 1440px   | Log in  |
+      | 390px    | Sign Up |
+
+  Scenario Outline: Short or invalid phone number is rejected
+    Given the sign-up modal is open
+    When the visitor enters &#x27;&lt;phone&gt;&#x27; and selects &#x27;Agree and Continue&#x27;
+    Then the message &#x27;phone required&#x27; is shown next to the phone field
+    And no SMS request is sent
+    Examples:
+      | phone   |
+      | 123     |
+      | 555123  |
+      | (empty) |
+
+  Scenario: Valid number receives a code
+    Given the sign-up modal is open
+    And QA uses the Chevron-provided test number
+    When the visitor enters the test number and selects &#x27;Agree and Continue&#x27;
+    Then one SMS code request is sent to the rewards API
+    And the modal moves to a code step that accepts exactly 6 digits
+
+  Scenario Outline: Code entry is validated
+    Given the modal is on the code step
+    When the visitor enters &#x27;&lt;code&gt;&#x27; and submits
+    Then &lt;result&gt;
+    Examples:
+      | code                      | result                                                   |
+      | 12345                     | the code is rejected as not 6 digits and nothing is sent |
+      | 12a456                    | the code is rejected as not 6 digits and nothing is sent |
+      | the 6-digit code received | the code is verified                                     |
+
+  Scenario: New member completes the profile
+    Given a new member has verified their code
+    When the profile step is shown
+    Then first name, last name, email, ZIP, date of birth and terms acceptance are requested
+    And the account is created only when all required fields are valid and the terms are accepted
+    And a returning member skips the profile step and is signed in
+
+  Scenario: Signed-in state hides sign-up entry points
+    Given a member has signed in through the modal
+    When any Rewards page is loaded
+    Then navigation items flagged hideOnAuth (Sign Up, Log in) are not shown
+    And member-only items are shown instead
+
+  Scenario: Modal on mobile
+    Given the sign-up modal opened at 390px
+    When the visitor fills in each step
+    Then the modal is 342px wide and fits the viewport without horizontal page scrolling
+    And the phone field opens a numeric keypad
+
+  Scenario: Modal is keyboard and screen-reader accessible
+    Given the sign-up modal is open
+    When the visitor uses only the keyboard
+    Then focus stays inside the modal while it is open
+    And Escape closes the modal and returns focus to the entry point
+    And validation messages are announced to screen readers
+    And links show visual feedback on hover and focus
+
+  Scenario: Modal links resolve
+    Given the sign-up modal is open
+    When QA follows the terms and privacy links
+    Then both links resolve to migrated pages without a 404
+</pre></details><details><summary><b>CP-E11-015</b> Bulk migration: remaining Rewards / app pages (Fuels &amp; Rewards) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 25 Rewards / app pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Rewards / app content before launch.</i></p><pre>As a content lead, I want the remaining 25 Rewards / app pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Rewards / app content before launch.
+
+*Family:* Fuels &amp; Rewards
+
+*Scope*
+* [final list] 25 working pages (25 in your lists + 0 found beyond them) on 5 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-rewards.html
+* Pilot: https://www.chevrontexacorewards.com/en_us/home/mobile-apps.html
+* Blocks not on the pilot: request-otp, receipt-lookup, video
+
+*Depends on:* CP-E11-014, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Rewards / app pages (Fuels &amp; Rewards)
+  As a content lead, I want the remaining 25 Rewards / app pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Rewards / app content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                                           | pages |
+      | chevrontexacorewards-com                       | 14    |
+      | extramile-chevrontexacorewards-com             | 8     |
+      | chevroncontechron-com                          | 1     |
+      | chevrontexacorewards-com-en-us-kiosk           | 1     |
+      | extramile-chevrontexacorewards-com-en-us-kiosk | 1     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example request-otp, receipt-lookup, video)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevrontexacorewards-com           | 2     | 2      |
+      | extramile-chevrontexacorewards-com | 2     | 2      |
+      | chevroncontechron-com              | 1     | 1      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+{noformat}
+
+*Four repositories: this story covers the 1 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevrontexacorewards.com/en_us/home/mobile-apps.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-015__1.jpg — page www.chevrontexacorewards.com/en_us/home/mobile-apps.html</pre><pre>Feature: Bulk migration: remaining Rewards / app pages (Fuels &amp; Rewards)
+  As a content lead, I want the remaining 25 Rewards / app pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Rewards / app content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                                           | pages |
+      | chevrontexacorewards-com                       | 14    |
+      | extramile-chevrontexacorewards-com             | 8     |
+      | chevroncontechron-com                          | 1     |
+      | chevrontexacorewards-com-en-us-kiosk           | 1     |
+      | extramile-chevrontexacorewards-com-en-us-kiosk | 1     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example request-otp, receipt-lookup, video)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevrontexacorewards-com           | 2     | 2      |
+      | extramile-chevrontexacorewards-com | 2     | 2      |
+      | chevroncontechron-com              | 1     | 1      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+</pre></details>
+<h2>Where it is used (websites)</h2><table class=''><tr><th>Website (list)</th><th>Brand look</th><th>Brand file</th><th>Wave</th><th class=n>Pages in your list</th><th class=n>Pages beyond the list</th><th>Evidence</th></tr><tr><td><a href='../../all-websites/sites/chevrontexacorewards-com-en-us-kiosk.html'>chevrontexacorewards.com_en_us_kiosk</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.1 Chevron Texaco Rewards</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.chevrontexacorewards.com/en_us/kiosk.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/extramile-chevrontexacorewards-com-en-us-kiosk.html'>extramile.chevrontexacorewards.com_en_us_kiosk</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.0 Pilot</td><td class=n>1</td><td class=n>0</td><td><a href='https://extramile.chevrontexacorewards.com/en_us/kiosk.html' target=_blank rel=noopener>example</a></td></tr></table>
+<h2>Templates that use it</h2><table class=''><tr><th>Template</th><th class=n>Pages</th></tr><tr><td><a href='../templates/p1-rewards.html'>rewards</a></td><td class=n>2</td></tr></table>
+<h2>Variations (block analysis)</h2><table class=''><tr><th>Variation</th><th class=n>Pages</th><th>Theme options</th><th>Looks captured</th><th>Top websites</th></tr><tr><td>rewardsModal</td><td class=n>2</td><td></td><td>rewards</td><td>chevrontexacorewards-com-en-us-kiosk 1, extramile-chevrontexacorewards-com-en-us-kiosk 1</td></tr></table></main></body></html>

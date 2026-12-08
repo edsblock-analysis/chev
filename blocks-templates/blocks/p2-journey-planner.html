@@ -1,0 +1,210 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Journey planner (fleet) — Phase 2 · caltex (Track B)</title><style>body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}header.top{background:#0b2d5b;color:#fff;padding:10px 24px}header.top a{color:#cfe0ff;margin-left:14px}
+main{max-width:1400px;margin:0 auto;padding:18px 24px 60px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid #d8dde6;padding-bottom:4px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 12px;font-size:13px}th,td{border:1px solid #e1e5ec;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef1f6;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:15px;color:#33405a;max-width:1100px}.muted{color:#6b7588}.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.tile{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:10px 14px;min-width:150px}.tile .v{font-size:22px;font-weight:600}.tile .l{color:#5b6680;font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#e8eef9;color:#1d3f7a;margin:1px 2px}.tag.h{background:#fde8e8;color:#8a1f1f}.tag.m{background:#fff4dc;color:#7a5200}.tag.l{background:#e4f5e9;color:#1f6b3a}.tag.g{background:#eceff3;color:#4a5466}
+.box{background:#fff;border-left:4px solid #3a6fd8;padding:10px 14px;margin:10px 0}.box.warn{border-color:#d88a1a}.shots{display:flex;flex-wrap:wrap;gap:12px}.shot{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:6px;width:330px;font-size:12px}
+.shot img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid #eef0f3;display:block}.thumb{width:110px;max-height:70px;object-fit:cover;object-position:top;border:1px solid #e1e5ec}
+details{background:#fff;border:1px solid #e1e5ec;border-radius:4px;margin:4px 0;padding:4px 8px}details pre{white-space:pre-wrap;font-size:12px;background:#f8f9fb;padding:8px;margin:6px 0}summary{cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.filters input,.filters select{padding:5px 8px;border:1px solid #c9d0db;border-radius:4px}.mx td{text-align:center;font-size:12px}.mx td.z{color:#ccc}.mx th.r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500}</style></head><body><header class=top><b>Blocks and templates · Phase 1 and Phase 2</b><a href='../index.html'>overview</a><a href='../phase-1.html'>Phase 1</a><a href='../phase-2.html'>Phase 2</a><a href='../stories-phase-1.html'>Phase 1 stories</a><a href='../stories-phase-2.html'>Phase 2 stories</a></header><main><p class=muted><a href='../phase-2.html'>Phase 2 · caltex (Track B)</a> › blocks</p>
+<h1>Journey planner (fleet)</h1>
+<table><tr><th style='width:220px'>Block name (stories)</th><td><b>Journey planner (fleet)</b></td></tr><tr><th>AEM component it replaces</th><td><code>journey-planner</code></td></tr>
+<tr><th>Edge Delivery block (proposed)</th><td>map tool</td></tr><tr><th>Kind</th><td>Block</td></tr>
+<tr><th>Repositories (four tracks)</th><td>caltex</td></tr>
+<tr><th>Pattern</th><td>—</td></tr><tr><th>Complexity</th><td><span class='tag h'>High</span> Fleet route planner on a Google Map (Map/Satellite, fullscreen) with a Begin your journey flow and expandable controls; plans routes with Caltex stations.</td></tr>
+<tr><th>What it is</th><td>Journey Planner: fleet route planning with Caltex stations on a map<br><i>As a site visitor, I want to plan a route and see Caltex stations along it, so that I can plan fuel stops for my fleet journey.</i></td></tr>
+<tr><th>Used on</th><td><b>15</b> working pages (15 in your lists, 0 found beyond them) on <b>6</b> websites, 1 templates</td></tr></table>
+<h2>What changes to support the websites and themes</h2><ul><li>Used on 2 brand looks (Caltex redesign, Caltex legacy): one block, the look comes from the brand file tokens (colour, type, spacing, radius). Compare each look with its screenshot below.</li><li>Variations: default</li><li>Brands: Caltex redesign (HK, MY, PH, SG)</li><li>Open question: Which routing and station API does the live planner call, and does it need a server-side proxy? Not observable from the anonymous probe.</li><li>Open question: Capture STATE1 recorded aria-expanded=&quot;false&quot; after expanding the camera controls while LIVE1 recorded false to true; confirm on live.</li></ul>
+<h2>Screenshots per brand look (live site, desktop)</h2><div class=shots><div class=shot><a href='../shots/p2-journey-planner-caltex-redesign-default.jpg' target=_blank><img loading=lazy src='../shots/p2-journey-planner-caltex-redesign-default.jpg' alt='Journey planner (fleet) on Caltex redesign'></a><b>Caltex redesign</b> · default<br>caltex-com-hk-en · <a href='https://www.caltex.com/hk/en/business/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>live page</a></div></div>
+<h2>Development stories</h2><table class=''><tr><th>Key</th><th>Story</th><th>Plan step</th><th>Wave</th></tr><tr><td><b>CX-E06-011</b></td><td>Journey Planner: fleet route planning with Caltex stations on a map</td><td>5 · Interactive blocks: forms, locators, search, loyalty</td><td>4 Platform (before the first launch)</td></tr></table><details><summary><b>CX-E06-011</b> Journey Planner: fleet route planning with Caltex stations on a map <span class=muted>· step 5 · 4 Platform (before the first launch) · High</span></summary><p><i>As a site visitor, I want to plan a route and see Caltex stations along it, so that I can plan fuel stops for my fleet journey.</i></p><pre>As a site visitor, I want to plan a route and see Caltex stations along it, so that I can plan fuel stops for my fleet journey.
+
+*Family:* Caltex redesign, Caltex legacy CPL
+
+*Scope*
+* Variations: default
+* Brands: Caltex redesign (HK, MY, PH, SG)
+* Storybook: Caltex/Blocks/journey-planner
+* Templates: journey-planner
+
+*Notes*
+* Google Maps JavaScript API: Map/Satellite toggle, fullscreen and map camera controls are native map controls
+* The Maps API key must be restricted to the new EDS domains (aem.page, aem.live and production hosts)
+* Station data is shared with the station locator; the live &quot;Map&quot; control is a map-type toggle, not a dialog
+* Three links in the block open in a new tab
+
+*Depends on:* CX-E06-006, CX-E09 (Google Maps key and consent)
+
+*Open questions*
+* Which routing and station API does the live planner call, and does it need a server-side proxy? Not observable from the anonymous probe.
+* Capture STATE1 recorded aria-expanded=&quot;false&quot; after expanding the camera controls while LIVE1 recorded false to true; confirm on live.
+
+h3. Acceptance criteria
+{noformat}
+Feature: Journey Planner: fleet route planning with Caltex stations on a map
+  As a site visitor, I want to plan a route and see Caltex stations along it, so that I can plan fuel stops for my fleet journey.
+
+  Scenario: Author places the journey planner
+    Given an author adds a Journey Planner block to a page on the journey-planner template
+    When the page is previewed
+    Then the page heading &quot;JOURNEY PLANNER&quot; renders as the h1
+    And a &quot;BEGIN YOUR JOURNEY&quot; control renders
+    And a Google Map renders with Map, Satellite and &quot;Toggle fullscreen view&quot; controls
+
+  Scenario Outline: Visitor plans a route on &lt;country&gt;
+    Given the &lt;country&gt; Journey Planner page
+    When the visitor selects &quot;BEGIN YOUR JOURNEY&quot;, enters a start and a destination and confirms
+    Then the route is drawn on the map
+    And Caltex stations along the route are shown as markers
+    And the planning steps match the live &lt;country&gt; planner
+    Examples:
+      | country      |
+      | HK (English) |
+      | HK (Chinese) |
+      | MY           |
+      | PH           |
+      | SG           |
+
+  Scenario Outline: Visitor switches map type at &lt;viewport&gt;
+    Given a Journey Planner page
+    And the browser viewport is &lt;viewport&gt; wide
+    When the visitor selects &quot;Satellite&quot; and then &quot;Map&quot;
+    Then the map shows satellite imagery after &quot;Satellite&quot;
+    And the map returns to the road map after &quot;Map&quot;
+    And no dialog opens
+    Examples:
+      | viewport |
+      | 1440px   |
+      | 390px    |
+
+  Scenario Outline: Visitor expands the map camera controls at &lt;viewport&gt;
+    Given a Journey Planner page
+    And the browser viewport is &lt;viewport&gt; wide
+    When the visitor selects the &quot;Map camera controls&quot; expander
+    Then the camera controls expand and the expander reports aria-expanded=&quot;true&quot;
+    And the map keeps its height (&lt;height&gt;)
+    Examples:
+      | viewport | height |
+      | 1440px   | 900px  |
+      | 390px    | 670px  |
+
+  Scenario: Visitor opens the map full screen
+    Given a Journey Planner page
+    When the visitor selects &quot;Toggle fullscreen view&quot;
+    Then the map fills the screen
+    And selecting the control again restores the inline map
+
+  Scenario: Mobile visitor plans a route
+    Given a Journey Planner page
+    And the browser viewport is 390px wide
+    When the visitor begins a journey
+    Then the route inputs and map fit the 390px viewport with no horizontal scrolling
+    And the map remains pannable by touch
+
+  Scenario: Maps key is locked to the new domains
+    Given the Journey Planner is deployed on EDS
+    When the map is requested from an approved EDS host and from an unlisted host
+    Then the map loads on the approved host
+    And the Maps API rejects the request from the unlisted host
+
+  Scenario: Keyboard user plans a route
+    Given a Journey Planner page
+    When the visitor uses only the keyboard
+    Then &quot;BEGIN YOUR JOURNEY&quot;, route inputs, Map/Satellite and fullscreen controls are reachable with Tab
+    And each control has an accessible name
+    And the route can be submitted with Enter
+
+  Scenario: Journey Planner links and imagery after migration
+    Given the migrated Journey Planner page
+    When the page is previewed
+    Then every link in the block resolves
+    And the 3 links that opened in a new tab on live still open in a new tab
+    And non-map images (icons, markers) have alt text
+{noformat}
+
+*Plan:* Pod 4 · Caltex (repository caltex) · step 5 Interactive blocks: forms, locators, search, loyalty · 4 Platform (before the first launch)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.caltex.com/hk/en/business/fleet-cards/caltex-journey-planner.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CX-E06-011__1.jpg — journey-planner default (caltex-redesign, desktop)</pre><pre>Feature: Journey Planner: fleet route planning with Caltex stations on a map
+  As a site visitor, I want to plan a route and see Caltex stations along it, so that I can plan fuel stops for my fleet journey.
+
+  Scenario: Author places the journey planner
+    Given an author adds a Journey Planner block to a page on the journey-planner template
+    When the page is previewed
+    Then the page heading &quot;JOURNEY PLANNER&quot; renders as the h1
+    And a &quot;BEGIN YOUR JOURNEY&quot; control renders
+    And a Google Map renders with Map, Satellite and &quot;Toggle fullscreen view&quot; controls
+
+  Scenario Outline: Visitor plans a route on &lt;country&gt;
+    Given the &lt;country&gt; Journey Planner page
+    When the visitor selects &quot;BEGIN YOUR JOURNEY&quot;, enters a start and a destination and confirms
+    Then the route is drawn on the map
+    And Caltex stations along the route are shown as markers
+    And the planning steps match the live &lt;country&gt; planner
+    Examples:
+      | country      |
+      | HK (English) |
+      | HK (Chinese) |
+      | MY           |
+      | PH           |
+      | SG           |
+
+  Scenario Outline: Visitor switches map type at &lt;viewport&gt;
+    Given a Journey Planner page
+    And the browser viewport is &lt;viewport&gt; wide
+    When the visitor selects &quot;Satellite&quot; and then &quot;Map&quot;
+    Then the map shows satellite imagery after &quot;Satellite&quot;
+    And the map returns to the road map after &quot;Map&quot;
+    And no dialog opens
+    Examples:
+      | viewport |
+      | 1440px   |
+      | 390px    |
+
+  Scenario Outline: Visitor expands the map camera controls at &lt;viewport&gt;
+    Given a Journey Planner page
+    And the browser viewport is &lt;viewport&gt; wide
+    When the visitor selects the &quot;Map camera controls&quot; expander
+    Then the camera controls expand and the expander reports aria-expanded=&quot;true&quot;
+    And the map keeps its height (&lt;height&gt;)
+    Examples:
+      | viewport | height |
+      | 1440px   | 900px  |
+      | 390px    | 670px  |
+
+  Scenario: Visitor opens the map full screen
+    Given a Journey Planner page
+    When the visitor selects &quot;Toggle fullscreen view&quot;
+    Then the map fills the screen
+    And selecting the control again restores the inline map
+
+  Scenario: Mobile visitor plans a route
+    Given a Journey Planner page
+    And the browser viewport is 390px wide
+    When the visitor begins a journey
+    Then the route inputs and map fit the 390px viewport with no horizontal scrolling
+    And the map remains pannable by touch
+
+  Scenario: Maps key is locked to the new domains
+    Given the Journey Planner is deployed on EDS
+    When the map is requested from an approved EDS host and from an unlisted host
+    Then the map loads on the approved host
+    And the Maps API rejects the request from the unlisted host
+
+  Scenario: Keyboard user plans a route
+    Given a Journey Planner page
+    When the visitor uses only the keyboard
+    Then &quot;BEGIN YOUR JOURNEY&quot;, route inputs, Map/Satellite and fullscreen controls are reachable with Tab
+    And each control has an accessible name
+    And the route can be submitted with Enter
+
+  Scenario: Journey Planner links and imagery after migration
+    Given the migrated Journey Planner page
+    When the page is previewed
+    Then every link in the block resolves
+    And the 3 links that opened in a new tab on live still open in a new tab
+    And non-map images (icons, markers) have alt text
+</pre></details>
+<h2>Where it is used (websites)</h2><table class=''><tr><th>Website (list)</th><th>Brand look</th><th>Brand file</th><th>Wave</th><th class=n>Pages in your list</th><th class=n>Pages beyond the list</th><th>Evidence</th></tr><tr><td><a href='../../all-websites/sites/caltex-com-my.html'>caltex.com_my</a></td><td>Caltex redesign</td><td>Caltex</td><td>4.1 Caltex redesign countries</td><td class=n>4</td><td class=n>0</td><td><a href='https://www.caltex.com/my/business-solutions/fleet-cards/caltex-journey-planner' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/caltex-com-sg.html'>caltex.com_sg</a></td><td>Caltex redesign</td><td>Caltex</td><td>4.0 Pilot</td><td class=n>3</td><td class=n>0</td><td><a href='https://www.caltex.com/sg/business-solutions/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/caltex-com-hk-en.html'>caltex.com_hk_en</a></td><td>Caltex redesign</td><td>Caltex</td><td>4.1 Caltex redesign countries</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.caltex.com/hk/en/business-solutions/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/caltex-com-hk-zh.html'>caltex.com_hk_zh</a></td><td>Caltex redesign</td><td>Caltex</td><td>4.1 Caltex redesign countries</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.caltex.com/hk/zh/business-solutions/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/caltex-com-ph.html'>caltex.com_ph</a></td><td>Caltex redesign</td><td>Caltex</td><td>4.1 Caltex redesign countries</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.caltex.com/ph/business/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/caltex-com-th.html'>caltex.com_th</a></td><td>Caltex legacy</td><td>Caltex</td><td>4.3 Thailand, global hub, caltexlubricants.com</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.caltex.com/th/business-solutions/fleet-cards/caltex-journey-planner.html' target=_blank rel=noopener>example</a></td></tr></table>
+<h2>Templates that use it</h2><table class=''><tr><th>Template</th><th class=n>Pages</th></tr><tr><td><a href='../templates/p2-journey-planner.html'>journey-planner</a></td><td class=n>15</td></tr></table>
+<h2>Variations (block analysis)</h2><table class=''><tr><th>Variation</th><th class=n>Pages</th><th>Theme options</th><th>Looks captured</th><th>Top websites</th></tr><tr><td>default</td><td class=n>6</td><td></td><td>caltex-redesign</td><td>caltex-com-hk-en 1, caltex-com-hk-zh 1, caltex-com-my 1, caltex-com-ph 1, caltex-com-sg 1</td></tr></table></main></body></html>

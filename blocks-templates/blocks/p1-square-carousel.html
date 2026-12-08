@@ -1,0 +1,583 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Square Carousel — Phase 1 · chevron-platform (Track A)</title><style>body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}header.top{background:#0b2d5b;color:#fff;padding:10px 24px}header.top a{color:#cfe0ff;margin-left:14px}
+main{max-width:1400px;margin:0 auto;padding:18px 24px 60px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid #d8dde6;padding-bottom:4px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 12px;font-size:13px}th,td{border:1px solid #e1e5ec;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef1f6;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:15px;color:#33405a;max-width:1100px}.muted{color:#6b7588}.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.tile{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:10px 14px;min-width:150px}.tile .v{font-size:22px;font-weight:600}.tile .l{color:#5b6680;font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#e8eef9;color:#1d3f7a;margin:1px 2px}.tag.h{background:#fde8e8;color:#8a1f1f}.tag.m{background:#fff4dc;color:#7a5200}.tag.l{background:#e4f5e9;color:#1f6b3a}.tag.g{background:#eceff3;color:#4a5466}
+.box{background:#fff;border-left:4px solid #3a6fd8;padding:10px 14px;margin:10px 0}.box.warn{border-color:#d88a1a}.shots{display:flex;flex-wrap:wrap;gap:12px}.shot{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:6px;width:330px;font-size:12px}
+.shot img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid #eef0f3;display:block}.thumb{width:110px;max-height:70px;object-fit:cover;object-position:top;border:1px solid #e1e5ec}
+details{background:#fff;border:1px solid #e1e5ec;border-radius:4px;margin:4px 0;padding:4px 8px}details pre{white-space:pre-wrap;font-size:12px;background:#f8f9fb;padding:8px;margin:6px 0}summary{cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.filters input,.filters select{padding:5px 8px;border:1px solid #c9d0db;border-radius:4px}.mx td{text-align:center;font-size:12px}.mx td.z{color:#ccc}.mx th.r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500}</style></head><body><header class=top><b>Blocks and templates · Phase 1 and Phase 2</b><a href='../index.html'>overview</a><a href='../phase-1.html'>Phase 1</a><a href='../phase-2.html'>Phase 2</a><a href='../stories-phase-1.html'>Phase 1 stories</a><a href='../stories-phase-2.html'>Phase 2 stories</a></header><main><p class=muted><a href='../phase-1.html'>Phase 1 · chevron-platform (Track A)</a> › blocks</p>
+<h1>Square Carousel</h1>
+<table><tr><th style='width:220px'>Block name (stories)</th><td><b>Square Carousel</b></td></tr><tr><th>AEM component it replaces</th><td><code>square-carousel</code></td></tr>
+<tr><th>Edge Delivery block (proposed)</th><td>carousel</td></tr><tr><th>Kind</th><td>Block</td></tr>
+<tr><th>Repositories (four tracks)</th><td>chevron, texaco, rewards — each of these repositories builds its own</td></tr>
+<tr><th>Pattern</th><td>Carousels and sliders</td></tr><tr><th>Complexity</th><td><span class='tag m'>Medium</span> Generated from evidence: 94 unique page(s) on 22 site(s), 1 layout variation(s), theme options: defaultBackground, transparent, light-gray, white; interactive behaviour observed.</td></tr>
+<tr><th>What it is</th><td>Square Carousel: square product/content tiles slider with arrows<br><i>As a site visitor, I want to scroll through a row of square tiles with images and links, so that I can discover related products and articles quickly.</i></td></tr>
+<tr><th>Used on</th><td><b>490</b> working pages (427 in your lists, 63 found beyond them) on <b>23</b> websites, 5 templates</td></tr></table>
+<h2>What changes to support the websites and themes</h2><ul><li>Used on 5 brand looks (Texaco Lubricants, Chevron Lubricants, Chevron Marine Products, Chevron Texaco Rewards / ExtraMile, Oronite): one block, the look comes from the brand file tokens (colour, type, spacing, radius). Compare each look with its screenshot below.</li><li>Theme options seen on the live pages (become block variants or section styles): defaultBackground (77), light-gray (13), white (3), transparent (2)</li><li>Variations: multiple-slides with background option default, light-gray, white, transparent</li><li>Brands: Chevron, Texaco lubricants</li><li>Open question: Probe saw no slide change when dot 2 of 5 was clicked. Confirm whether dots must navigate to that page or are indicators only.</li></ul>
+<h2>Screenshots per brand look (live site, desktop)</h2><div class=shots><div class=shot><a href='../shots/p1-square-carousel-chevron-multiple-slides.jpg' target=_blank><img loading=lazy src='../shots/p1-square-carousel-chevron-multiple-slides.jpg' alt='Square Carousel on Chevron Lubricants'></a><b>Chevron Lubricants</b> · multiple-slides<br>chevronlubricants-ca · <a href='https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/isoclean/mining-elevate-your-program-with-isoclean.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-square-carousel-texaco-lubricants-multiple-slides.jpg' target=_blank><img loading=lazy src='../shots/p1-square-carousel-texaco-lubricants-multiple-slides.jpg' alt='Square Carousel on Texaco Lubricants'></a><b>Texaco Lubricants</b> · multiple-slides<br>bg-texacolubricants-com · <a href='https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/havoline.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-square-carousel-marine-multiple-slides.jpg' target=_blank><img loading=lazy src='../shots/p1-square-carousel-marine-multiple-slides.jpg' alt='Square Carousel on Chevron Marine Products'></a><b>Chevron Marine Products</b> · multiple-slides<br>chevronmarineproducts-com · <a href='https://www.chevronmarineproducts.com/en_mp/home/products/lubricant_products/product_category.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-square-carousel-oronite-multiple-slides.jpg' target=_blank><img loading=lazy src='../shots/p1-square-carousel-oronite-multiple-slides.jpg' alt='Square Carousel on Oronite'></a><b>Oronite</b> · multiple-slides<br>oronite-com · <a href='https://www.oronite.com/about/history.html' target=_blank rel=noopener>live page</a></div><div class=shot><a href='../shots/p1-square-carousel-rewards-multiple-slides.jpg' target=_blank><img loading=lazy src='../shots/p1-square-carousel-rewards-multiple-slides.jpg' alt='Square Carousel on Chevron Texaco Rewards and ExtraMile'></a><b>Chevron Texaco Rewards and ExtraMile</b> · multiple-slides<br>extramile-chevrontexacorewards-com · <a href='https://extramile.chevrontexacorewards.com/en_us/home/delete-user-account.html' target=_blank rel=noopener>live page</a></div></div>
+<h2>Development stories</h2><table class=''><tr><th>Key</th><th>Story</th><th>Plan step</th><th>Wave</th></tr><tr><td><b>CP-E04-014</b></td><td>Square Carousel: square product/content tiles slider with arrows</td><td>4 · Content and product blocks</td><td>1 Platform (before the first launch)</td></tr><tr><td><b>CP-E11-009</b></td><td>Bulk migration: remaining Content page pages (Fuels &amp; Rewards)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr><tr><td><b>CP-E11-021</b></td><td>Bulk migration: remaining Brand / product listing pages (Lubricants B2</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr></table><details><summary><b>CP-E04-014</b> Square Carousel: square product/content tiles slider with arrows <span class=muted>· step 4 · 1 Platform (before the first launch) · Medium</span></summary><p><i>As a site visitor, I want to scroll through a row of square tiles with images and links, so that I can discover related products and articles quickly.</i></p><pre>As a site visitor, I want to scroll through a row of square tiles with images and links, so that I can discover related products and articles quickly.
+
+*Family:* Lubricants B2B, Fuels &amp; Rewards
+
+*Scope*
+* Variations: multiple-slides with background option default, light-gray, white, transparent
+* Brands: Chevron, Texaco lubricants
+* Templates: article, brand-listing, content-page, locator
+* Storybook: Chevron platform/Blocks/square-carousel
+
+*Notes*
+* Live: never auto-advances; moves only on next arrow, swipe or dot
+* Live: the carousel does not loop; previous has no effect on the first slide (desktop and 390px)
+* Tile height stays constant while navigating (Texaco 482px, Chevron 516px at 1440px)
+* Next arrow carries analytics hook gtm-square-carousel; keep an equivalent data attribute for E09 tracking
+
+*Depends on:* CP-E02 (brand tokens), CP-E09 (analytics)
+
+*Open questions*
+* Probe saw no slide change when dot 2 of 5 was clicked. Confirm whether dots must navigate to that page or are indicators only.
+
+h3. Acceptance criteria
+{noformat}
+Feature: Square Carousel: square product/content tiles slider with arrows
+  As a site visitor, I want to scroll through a row of square tiles with images and links, so that I can discover related products and articles quickly.
+
+  Scenario Outline: Author builds a square carousel with a background option
+    Given an author adds a Square Carousel (&lt;option&gt;) block with one row per tile containing an image, title and link
+    When the page is previewed on the &lt;brand&gt; site
+    Then each row renders as a square tile in a horizontal row
+    And previous and next arrows and numbered dots are shown
+    And the block background uses the &lt;option&gt; colour of the &lt;brand&gt; theme
+    And every tile image has alt text and responsive renditions
+    Examples:
+      | option      | brand             |
+      | default     | Chevron           |
+      | default     | Texaco lubricants |
+      | light-gray  | Chevron           |
+      | white       | Texaco lubricants |
+      | transparent | Chevron           |
+
+  Scenario: Same block renders in each brand theme without a code fork
+    Given the same Square Carousel content is placed on a Chevron page and a Texaco lubricants page
+    When both pages are previewed
+    Then each carousel uses its site&#x27;s brand colours and fonts
+    And both are served by the same block code
+
+  Scenario Outline: Visitor advances with the next arrow
+    Given a &lt;brand&gt; page with a Square Carousel block on its first slide
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects the next arrow
+    Then the carousel advances to the next tile
+    And the carousel height stays the same
+    Examples:
+      | brand             | width  |
+      | Texaco lubricants | 1440px |
+      | Chevron           | 1440px |
+      | Chevron           | 390px  |
+
+  Scenario Outline: Previous has no effect on the first slide
+    Given a page with a Square Carousel block on its first slide
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects the previous arrow
+    Then the first tile stays in place
+    And the carousel does not wrap to the last tile
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario Outline: Carousel does not rotate on its own
+    Given a page with a Square Carousel block
+    And the viewport is &lt;width&gt; wide
+    When the visitor waits 7 seconds without interacting
+    Then the first tile is still in the first position
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario Outline: Dots show the current page
+    Given a page with a Square Carousel block with five pages of tiles
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects dot 2
+    Then dot 2 is marked as current
+    And the carousel height stays the same
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario: Square carousel on a 390px mobile viewport
+    Given a page with a Square Carousel block
+    And the viewport is 390px wide
+    When the page loads
+    Then the block fits within the 390px viewport without page-level horizontal scroll
+    And the tile row scrolls horizontally
+
+  Scenario: Keyboard visitor operates the carousel
+    Given a page with a Square Carousel block
+    When the visitor tabs to the next arrow and presses Enter
+    Then the arrow shows a visible focus indicator
+    And the carousel advances to the next tile
+    And tile links are reachable by Tab in tile order
+
+  Scenario Outline: Tile links and images resolve and match the reference
+    Given a migrated page with a Square Carousel block
+    And the viewport is &lt;width&gt; wide
+    When QA follows every tile link and compares the block with the signed-off Storybook reference
+    Then every link returns a page without a 404
+    And every image loads from the EDS media path
+    And tile size, spacing and arrow styling match the reference
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+{noformat}
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 4 Content and product blocks · 1 Platform (before the first launch)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.ca/en_ca/home/learning/about-our-brands/isoclean/mining-elevate-your-program-with-isoclean.html
+- https://www.chevronlubricants.com/en_us/home/services/pro-services/personal-rec-vehicles/havoline-xpress-lube-discover-the-chevron-family.html
+- https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/havoline.html
+- https://cz.texacolubricants.com/cs_cz/home/learning/about-our-brands/havoline.html
+- https://www.chevronmarineproducts.com/en_mp/home/products/lubricant_products/product_category.html
+- https://www.oronite.com/about/history.html
+- https://extramile.chevrontexacorewards.com/en_us/home/delete-user-account.html
+- https://www.chevrontexacorewards.com/es_us/home/delete-user-account.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E04-014__1.jpg — square-carousel multiple-slides on chevronlubricants-ca (desktop)
+- CP-E04-014__2.jpg — square-carousel multiple-slides on chevronlubricants-com (desktop)
+- CP-E04-014__3.jpg — square-carousel multiple-slides on bg-texacolubricants-com (desktop)</pre><pre>Feature: Square Carousel: square product/content tiles slider with arrows
+  As a site visitor, I want to scroll through a row of square tiles with images and links, so that I can discover related products and articles quickly.
+
+  Scenario Outline: Author builds a square carousel with a background option
+    Given an author adds a Square Carousel (&lt;option&gt;) block with one row per tile containing an image, title and link
+    When the page is previewed on the &lt;brand&gt; site
+    Then each row renders as a square tile in a horizontal row
+    And previous and next arrows and numbered dots are shown
+    And the block background uses the &lt;option&gt; colour of the &lt;brand&gt; theme
+    And every tile image has alt text and responsive renditions
+    Examples:
+      | option      | brand             |
+      | default     | Chevron           |
+      | default     | Texaco lubricants |
+      | light-gray  | Chevron           |
+      | white       | Texaco lubricants |
+      | transparent | Chevron           |
+
+  Scenario: Same block renders in each brand theme without a code fork
+    Given the same Square Carousel content is placed on a Chevron page and a Texaco lubricants page
+    When both pages are previewed
+    Then each carousel uses its site&#x27;s brand colours and fonts
+    And both are served by the same block code
+
+  Scenario Outline: Visitor advances with the next arrow
+    Given a &lt;brand&gt; page with a Square Carousel block on its first slide
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects the next arrow
+    Then the carousel advances to the next tile
+    And the carousel height stays the same
+    Examples:
+      | brand             | width  |
+      | Texaco lubricants | 1440px |
+      | Chevron           | 1440px |
+      | Chevron           | 390px  |
+
+  Scenario Outline: Previous has no effect on the first slide
+    Given a page with a Square Carousel block on its first slide
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects the previous arrow
+    Then the first tile stays in place
+    And the carousel does not wrap to the last tile
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario Outline: Carousel does not rotate on its own
+    Given a page with a Square Carousel block
+    And the viewport is &lt;width&gt; wide
+    When the visitor waits 7 seconds without interacting
+    Then the first tile is still in the first position
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario Outline: Dots show the current page
+    Given a page with a Square Carousel block with five pages of tiles
+    And the viewport is &lt;width&gt; wide
+    When the visitor selects dot 2
+    Then dot 2 is marked as current
+    And the carousel height stays the same
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+
+  Scenario: Square carousel on a 390px mobile viewport
+    Given a page with a Square Carousel block
+    And the viewport is 390px wide
+    When the page loads
+    Then the block fits within the 390px viewport without page-level horizontal scroll
+    And the tile row scrolls horizontally
+
+  Scenario: Keyboard visitor operates the carousel
+    Given a page with a Square Carousel block
+    When the visitor tabs to the next arrow and presses Enter
+    Then the arrow shows a visible focus indicator
+    And the carousel advances to the next tile
+    And tile links are reachable by Tab in tile order
+
+  Scenario Outline: Tile links and images resolve and match the reference
+    Given a migrated page with a Square Carousel block
+    And the viewport is &lt;width&gt; wide
+    When QA follows every tile link and compares the block with the signed-off Storybook reference
+    Then every link returns a page without a 404
+    And every image loads from the EDS media path
+    And tile size, spacing and arrow styling match the reference
+    Examples:
+      | width  |
+      | 1440px |
+      | 390px  |
+</pre></details><details><summary><b>CP-E11-009</b> Bulk migration: remaining Content page pages (Fuels &amp; Rewards) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 1,199 Content page pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Content page content before launch.</i></p><pre>As a content lead, I want the remaining 1,199 Content page pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Content page content before launch.
+
+*Family:* Fuels &amp; Rewards
+
+*Scope*
+* [final list] 1,199 working pages (1,183 in your lists + 16 found beyond them) on 7 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-content-page.html
+* Pilot: https://www.chevronwithtechron.com/en_us/home/chevron-cars.html
+* Blocks not on the pilot: accordion-text, html-component, square-carousel, video, iframe, tabPanel, cards-carousel-component, find-a-station-search, modals
+
+*Depends on:* CP-E11-008, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Content page pages (Fuels &amp; Rewards)
+  As a content lead, I want the remaining 1,199 Content page pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Content page content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevrontexacorewards-com           | 1108  |
+      | extramile-chevrontexacorewards-com | 33    |
+      | chevronwithtechron-com             | 20    |
+      | texaco-com                         | 12    |
+      | chevronwithtechron-com-es-us       | 10    |
+      | chevroncontechron-com              | 8     |
+      | chevrontexacorewards-com-es-us     | 8     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example accordion-text, html-component, square-carousel, video)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronwithtechron-com             | 15    | 5      |
+      | chevrontexacorewards-com           | 12    | 5      |
+      | extramile-chevrontexacorewards-com | 8     | 5      |
+      | texaco-com                         | 8     | 5      |
+      | chevroncontechron-com              | 6     | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+{noformat}
+
+*Four repositories: this story covers the 37 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronwithtechron.com/en_us/home/chevron-cars.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-009__1.jpg — page www.chevronwithtechron.com/en_us/home/chevron-cars.html</pre><pre>Feature: Bulk migration: remaining Content page pages (Fuels &amp; Rewards)
+  As a content lead, I want the remaining 1,199 Content page pages imported with the signed-off pilot rules, so that every site of Fuels &amp; Rewards has its Content page content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevrontexacorewards-com           | 1108  |
+      | extramile-chevrontexacorewards-com | 33    |
+      | chevronwithtechron-com             | 20    |
+      | texaco-com                         | 12    |
+      | chevronwithtechron-com-es-us       | 10    |
+      | chevroncontechron-com              | 8     |
+      | chevrontexacorewards-com-es-us     | 8     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example accordion-text, html-component, square-carousel, video)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronwithtechron-com             | 15    | 5      |
+      | chevrontexacorewards-com           | 12    | 5      |
+      | extramile-chevrontexacorewards-com | 8     | 5      |
+      | texaco-com                         | 8     | 5      |
+      | chevroncontechron-com              | 6     | 5      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+</pre></details><details><summary><b>CP-E11-021</b> Bulk migration: remaining Brand / product listing pages (Lubricants B2 <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 485 Brand / product listing pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Brand / product listing content before launch.</i></p><pre>As a content lead, I want the remaining 485 Brand / product listing pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Brand / product listing content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 485 working pages (485 in your lists + 0 found beyond them) on 18 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-brand-listing.html
+* Pilot: https://www.texacolubricants.com/en_uk/home/products/by_brand/techron.html
+* Blocks not on the pilot: contact-tiles, square-carousel, accordion-text, multi-column, parsys
+* Not imported: 1 identical copies (same content under another URL); they redirect to the migrated page
+
+*Depends on:* CP-E11-020, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Brand / product listing pages (Lubricants B2
+  As a content lead, I want the remaining 485 Brand / product listing pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Brand / product listing content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | texacolubricants-com               | 111   |
+      | chevronlubricants-ca               | 108   |
+      | chevronlubricants-com              | 101   |
+      | it-texacolubricants-com            | 15    |
+      | latinamerica-chevronlubricants-com | 15    |
+      | cz-texacolubricants-com            | 11    |
+      | de-texacolubricants-com            | 11    |
+      | fr-texacolubricants-com            | 11    |
+      | nl-texacolubricants-com            | 11    |
+      | ro-texacolubricants-com            | 11    |
+      | ru-texacolubricants-com            | 11    |
+      | se-texacolubricants-com            | 11    |
+      | bg-texacolubricants-com            | 10    |
+      | gr-texacolubricants-com            | 10    |
+      | hu-texacolubricants-com            | 10    |
+      | pl-texacolubricants-com            | 10    |
+      | pt-texacolubricants-com            | 10    |
+      | fr-chevronlubricants-ca            | 8     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example contact-tiles, square-carousel, accordion-text, multi-column)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 30    | 5      |
+      | latinamerica-chevronlubricants-com | 8     | 5      |
+      | cz-texacolubricants-com            | 6     | 5      |
+      | de-texacolubricants-com            | 6     | 5      |
+      | fr-texacolubricants-com            | 6     | 5      |
+      | it-texacolubricants-com            | 6     | 5      |
+      | nl-texacolubricants-com            | 6     | 5      |
+      | ro-texacolubricants-com            | 6     | 5      |
+      | ru-texacolubricants-com            | 6     | 5      |
+      | se-texacolubricants-com            | 6     | 5      |
+      | bg-texacolubricants-com            | 5     | 5      |
+      | gr-texacolubricants-com            | 5     | 5      |
+      | hu-texacolubricants-com            | 5     | 5      |
+      | pl-texacolubricants-com            | 5     | 5      |
+      | pt-texacolubricants-com            | 5     | 5      |
+      | texacolubricants-com               | 5     | 5      |
+      | fr-chevronlubricants-ca            | 4     | 4      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example techron11.html → techron1.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                 | copies |
+      | chevronlubricants-ca | 1      |
+{noformat}
+
+*Four repositories: this story covers the 16 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.texacolubricants.com/en_uk/home/products/by_brand/techron.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-021__1.jpg — page www.texacolubricants.com/en_uk/home/products/by_brand/techro</pre><pre>Feature: Bulk migration: remaining Brand / product listing pages (Lubricants B2
+  As a content lead, I want the remaining 485 Brand / product listing pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Brand / product listing content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | texacolubricants-com               | 111   |
+      | chevronlubricants-ca               | 108   |
+      | chevronlubricants-com              | 101   |
+      | it-texacolubricants-com            | 15    |
+      | latinamerica-chevronlubricants-com | 15    |
+      | cz-texacolubricants-com            | 11    |
+      | de-texacolubricants-com            | 11    |
+      | fr-texacolubricants-com            | 11    |
+      | nl-texacolubricants-com            | 11    |
+      | ro-texacolubricants-com            | 11    |
+      | ru-texacolubricants-com            | 11    |
+      | se-texacolubricants-com            | 11    |
+      | bg-texacolubricants-com            | 10    |
+      | gr-texacolubricants-com            | 10    |
+      | hu-texacolubricants-com            | 10    |
+      | pl-texacolubricants-com            | 10    |
+      | pt-texacolubricants-com            | 10    |
+      | fr-chevronlubricants-ca            | 8     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example contact-tiles, square-carousel, accordion-text, multi-column)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-ca               | 30    | 5      |
+      | latinamerica-chevronlubricants-com | 8     | 5      |
+      | cz-texacolubricants-com            | 6     | 5      |
+      | de-texacolubricants-com            | 6     | 5      |
+      | fr-texacolubricants-com            | 6     | 5      |
+      | it-texacolubricants-com            | 6     | 5      |
+      | nl-texacolubricants-com            | 6     | 5      |
+      | ro-texacolubricants-com            | 6     | 5      |
+      | ru-texacolubricants-com            | 6     | 5      |
+      | se-texacolubricants-com            | 6     | 5      |
+      | bg-texacolubricants-com            | 5     | 5      |
+      | gr-texacolubricants-com            | 5     | 5      |
+      | hu-texacolubricants-com            | 5     | 5      |
+      | pl-texacolubricants-com            | 5     | 5      |
+      | pt-texacolubricants-com            | 5     | 5      |
+      | texacolubricants-com               | 5     | 5      |
+      | fr-chevronlubricants-ca            | 4     | 4      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example techron11.html → techron1.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                 | copies |
+      | chevronlubricants-ca | 1      |
+</pre></details>
+<h2>Where it is used (websites)</h2><table class=''><tr><th>Website (list)</th><th>Brand look</th><th>Brand file</th><th>Wave</th><th class=n>Pages in your list</th><th class=n>Pages beyond the list</th><th>Evidence</th></tr><tr><td><a href='../../all-websites/sites/texacolubricants-com.html'>texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.1 Texaco lubricants hub</td><td class=n>78</td><td class=n>1</td><td><a href='https://www.texacolubricants.com/content/chevron-lubricants/bg_bg/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-ca.html'>chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>73</td><td class=n>0</td><td><a href='https://www.chevronlubricants.ca/content/chevron-lubricants/bg_bg/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-com.html'>chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.0 Pilot</td><td class=n>72</td><td class=n>1</td><td><a href='https://www.chevronlubricants.com/content/chevron-lubricants/bg_bg/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevrontexacorewards-com.html'>chevrontexacorewards.com</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.1 Chevron Texaco Rewards</td><td class=n>66</td><td class=n>0</td><td><a href='https://www.chevrontexacorewards.com/content/chevron-lubricants/bg_bg/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/it-texacolubricants-com.html'>it.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>12</td><td class=n>8</td><td><a href='https://it.texacolubricants.com/content/chevron-lubricants/en_uk/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/de-texacolubricants-com.html'>de.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>11</td><td><a href='https://de.texacolubricants.com/content/chevron-lubricants/de_de/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/ru-texacolubricants-com.html'>ru.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>9</td><td><a href='https://ru.texacolubricants.com/content/chevron-lubricants/ru_ru/home/learning/about-our-brands/delo/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/latinamerica-chevronlubricants-com.html'>latinamerica.chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>14</td><td class=n>1</td><td><a href='https://latinamerica.chevronlubricants.com/content/chevron-lubricants/es_mx/home/learning/about-our-brands/industrial-products/power-gen-varnish-costs-you-more-now-than-later.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/nl-texacolubricants-com.html'>nl.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>10</td><td class=n>5</td><td><a href='https://nl.texacolubricants.com/content/chevron-lubricants/nl_nl/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/fr-texacolubricants-com.html'>fr.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>5</td><td><a href='https://fr.texacolubricants.com/content/chevron-lubricants/fr_fr/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/pl-texacolubricants-com.html'>pl.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>5</td><td><a href='https://pl.texacolubricants.com/content/chevron-lubricants/pl_pl/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/se-texacolubricants-com.html'>se.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>5</td><td><a href='https://se.texacolubricants.com/content/chevron-lubricants/sv_se/home/learning/about-our-brands/delo/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/ro-texacolubricants-com.html'>ro.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>6</td><td class=n>6</td><td><a href='https://ro.texacolubricants.com/content/chevron-lubricants/ro_ro/home/learning/about-our-brands/delo/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/cz-texacolubricants-com.html'>cz.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>6</td><td class=n>5</td><td><a href='https://cz.texacolubricants.com/content/chevron-lubricants/cs_cz/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/fr-chevronlubricants-ca.html'>fr.chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>8</td><td class=n>1</td><td><a href='https://fr.chevronlubricants.ca/content/chevron-lubricants/fr_ca/home/learning/about-our-brands/isoclean/mining-did-you-check-the-third-spec.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/bg-texacolubricants-com.html'>bg.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>0</td><td><a href='https://bg.texacolubricants.com/bg_bg/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/gr-texacolubricants-com.html'>gr.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>0</td><td><a href='https://gr.texacolubricants.com/content/chevron-lubricants/el_gr/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/hu-texacolubricants-com.html'>hu.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>0</td><td><a href='https://hu.texacolubricants.com/content/chevron-lubricants/hu_hu/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/pt-texacolubricants-com.html'>pt.texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.2 Texaco country sites</td><td class=n>8</td><td class=n>0</td><td><a href='https://pt.texacolubricants.com/content/chevron-lubricants/pt_pt/home/learning/about-our-brands/delo.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/extramile-chevrontexacorewards-com.html'>extramile.chevrontexacorewards.com</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.0 Pilot</td><td class=n>5</td><td class=n>0</td><td><a href='https://extramile.chevrontexacorewards.com/content/chevron-lubricants/en_us/home/learning/about-our-brands/delo/delo-customer-success-stories.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronmarineproducts-com.html'>chevronmarineproducts.com</a></td><td>Chevron Marine Products</td><td>Chevron</td><td>1.2 Marine and Oronite</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.chevronmarineproducts.com/content/chevron-lubricants/en_mp/home/products/lubricant_products/product_category.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/oronite-com.html'>oronite.com</a></td><td>Oronite</td><td>Chevron</td><td>1.2 Marine and Oronite</td><td class=n>2</td><td class=n>0</td><td><a href='https://www.oronite.com/about/history.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevrontexacorewards-com-es-us.html'>chevrontexacorewards.com_es_us</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.1 Chevron Texaco Rewards</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.chevrontexacorewards.com/es_us/home/delete-user-account.html' target=_blank rel=noopener>example</a></td></tr></table>
+<h2>Templates that use it</h2><table class=''><tr><th>Template</th><th class=n>Pages</th></tr><tr><td><a href='../templates/p1-article.html'>article</a></td><td class=n>452</td></tr><tr><td><a href='../templates/p1-content-page.html'>content-page</a></td><td class=n>14</td></tr><tr><td><a href='../templates/p1-locator.html'>locator</a></td><td class=n>12</td></tr><tr><td><a href='../templates/p1-contact-form.html'>contact-form</a></td><td class=n>7</td></tr><tr><td><a href='../templates/p1-brand-listing.html'>brand-listing</a></td><td class=n>5</td></tr></table>
+<h2>Variations (block analysis)</h2><table class=''><tr><th>Variation</th><th class=n>Pages</th><th>Theme options</th><th>Looks captured</th><th>Top websites</th></tr><tr><td>multiple-slides</td><td class=n>94</td><td>defaultBackground 77, transparent 2, light-gray 13, white 3</td><td>texaco-lubricants, chevron</td><td>chevronlubricants-ca 19, latinamerica-chevronlubricants-com 10, chevronlubricants-com 9, texacolubricants-com 6, fr-chevronlubricants-ca 5</td></tr></table></main></body></html>

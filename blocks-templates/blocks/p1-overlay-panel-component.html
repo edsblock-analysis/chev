@@ -1,0 +1,359 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Overlay Panel Component — Phase 1 · chevron-platform (Track A)</title><style>body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}header.top{background:#0b2d5b;color:#fff;padding:10px 24px}header.top a{color:#cfe0ff;margin-left:14px}
+main{max-width:1400px;margin:0 auto;padding:18px 24px 60px}h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid #d8dde6;padding-bottom:4px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0 12px;font-size:13px}th,td{border:1px solid #e1e5ec;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef1f6;position:sticky;top:0}td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:15px;color:#33405a;max-width:1100px}.muted{color:#6b7588}.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.tile{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:10px 14px;min-width:150px}.tile .v{font-size:22px;font-weight:600}.tile .l{color:#5b6680;font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#e8eef9;color:#1d3f7a;margin:1px 2px}.tag.h{background:#fde8e8;color:#8a1f1f}.tag.m{background:#fff4dc;color:#7a5200}.tag.l{background:#e4f5e9;color:#1f6b3a}.tag.g{background:#eceff3;color:#4a5466}
+.box{background:#fff;border-left:4px solid #3a6fd8;padding:10px 14px;margin:10px 0}.box.warn{border-color:#d88a1a}.shots{display:flex;flex-wrap:wrap;gap:12px}.shot{background:#fff;border:1px solid #e1e5ec;border-radius:6px;padding:6px;width:330px;font-size:12px}
+.shot img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid #eef0f3;display:block}.thumb{width:110px;max-height:70px;object-fit:cover;object-position:top;border:1px solid #e1e5ec}
+details{background:#fff;border:1px solid #e1e5ec;border-radius:4px;margin:4px 0;padding:4px 8px}details pre{white-space:pre-wrap;font-size:12px;background:#f8f9fb;padding:8px;margin:6px 0}summary{cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.filters input,.filters select{padding:5px 8px;border:1px solid #c9d0db;border-radius:4px}.mx td{text-align:center;font-size:12px}.mx td.z{color:#ccc}.mx th.r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500}</style></head><body><header class=top><b>Blocks and templates · Phase 1 and Phase 2</b><a href='../index.html'>overview</a><a href='../phase-1.html'>Phase 1</a><a href='../phase-2.html'>Phase 2</a><a href='../stories-phase-1.html'>Phase 1 stories</a><a href='../stories-phase-2.html'>Phase 2 stories</a></header><main><p class=muted><a href='../phase-1.html'>Phase 1 · chevron-platform (Track A)</a> › blocks</p>
+<h1>Overlay Panel Component</h1>
+<table><tr><th style='width:220px'>Block name (stories)</th><td><b>Overlay Panel Component</b></td></tr><tr><th>AEM component it replaces</th><td><code>overlay-panel-component</code></td></tr>
+<tr><th>Edge Delivery block (proposed)</th><td>overlay-panel-component</td></tr><tr><th>Kind</th><td>Block</td></tr>
+<tr><th>Repositories (four tracks)</th><td>chevron</td></tr>
+<tr><th>Pattern</th><td>Modals and overlays</td></tr><tr><th>Complexity</th><td><span class='tag m'>Medium</span> Generated from evidence: 3 unique page(s) on 1 site(s), 1 layout variation(s); interactive behaviour observed.</td></tr>
+<tr><th>What it is</th><td>Overlay panel: hero with segment dropdown overlaying the image<br><i>As a site visitor, I want to pick my vehicle or fleet segment from a panel over the hero, so that I can go straight to the content for my business.</i></td></tr>
+<tr><th>Used on</th><td><b>11</b> working pages (8 in your lists, 3 found beyond them) on <b>6</b> websites, 3 templates</td></tr></table>
+<h2>What changes to support the websites and themes</h2><ul><li>Used on 3 brand looks (Chevron Lubricants, Chevron Texaco Rewards / ExtraMile, Texaco Lubricants): one block, the look comes from the brand file tokens (colour, type, spacing, radius). Compare each look with its screenshot below.</li><li>Site-specific variations: hero+overlay-panel only on fr-chevronlubricants-ca</li><li>Variations: hero+overlay-panel</li><li>Brands: Chevron lubricants (fr-CA)</li><li>Open question: What does selecting a segment option do: navigate to a segment page, or swap the panel content in place? Live probe only verified opening the list.</li></ul>
+<h2>Screenshots per brand look (live site, desktop)</h2><div class=shots><div class=shot><a href='../shots/p1-overlay-panel-component-chevron-hero-overlay-panel.jpg' target=_blank><img loading=lazy src='../shots/p1-overlay-panel-component-chevron-hero-overlay-panel.jpg' alt='Overlay Panel Component on Chevron Lubricants'></a><b>Chevron Lubricants</b> · hero+overlay-panel<br>fr-chevronlubricants-ca · <a href='https://fr.chevronlubricants.ca/' target=_blank rel=noopener>live page</a></div></div>
+<h2>Development stories</h2><table class=''><tr><th>Key</th><th>Story</th><th>Plan step</th><th>Wave</th></tr><tr><td><b>CP-E04-028</b></td><td>Overlay panel: hero with segment dropdown overlaying the image</td><td>4 · Content and product blocks</td><td>1 Platform (before the first launch)</td></tr><tr><td><b>CP-E11-029</b></td><td>Bulk migration: remaining Find us (locator) pages (Lubricants B2B)</td><td>12 · Rollout: launch the websites one by one</td><td>1 Rollout (all waves)</td></tr></table><details><summary><b>CP-E04-028</b> Overlay panel: hero with segment dropdown overlaying the image <span class=muted>· step 4 · 1 Platform (before the first launch) · Medium</span></summary><p><i>As a site visitor, I want to pick my vehicle or fleet segment from a panel over the hero, so that I can go straight to the content for my business.</i></p><pre>As a site visitor, I want to pick my vehicle or fleet segment from a panel over the hero, so that I can go straight to the content for my business.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* Variations: hero+overlay-panel
+* Brands: Chevron lubricants (fr-CA)
+* Storybook: Chevron platform/Blocks/overlay-panel-component
+
+*Notes*
+* The dropdown is an expander (aria-expanded false to true), not a modal; no dialog opens
+* Opening the list overlays the hero: block height stays 420px desktop and 320px at 390px
+* Options are segment labels such as &quot;Parcs de véhicules à essence + centres de service&quot; and &quot;Véhicules personnels récréatif&quot;; content is French-only today
+
+*Depends on:* CP-E02 (brand tokens)
+
+*Open questions*
+* What does selecting a segment option do: navigate to a segment page, or swap the panel content in place? Live probe only verified opening the list.
+
+h3. Acceptance criteria
+{noformat}
+Feature: Overlay panel: hero with segment dropdown overlaying the image
+  As a site visitor, I want to pick my vehicle or fleet segment from a panel over the hero, so that I can go straight to the content for my business.
+
+  Scenario: Author builds a hero with overlay panel
+    Given an author adds an Overlay Panel block with a background image, an h1 heading, and one row per segment holding a label and link
+    When the page is previewed at 1440px
+    Then the h1 heading (e.g. &quot;Passons à l’action&quot;) is the only heading in the block
+    And the panel sits over the hero image with a collapsed segment dropdown showing the first label
+    And every image renders with its alt text and a responsive rendition
+    And the layout matches the signed-off Storybook reference
+
+  Scenario Outline: Visitor opens the segment dropdown
+    Given a page with an overlay panel at &lt;viewport&gt;
+    When the visitor selects the dropdown &quot;Parcs de véhicules à essence + centres de service&quot;
+    Then the segment list opens over the hero
+    And the dropdown reports expanded to assistive technology
+    And the hero block height stays &lt;height&gt;
+    And no modal dialog opens
+    Examples:
+      | viewport | height |
+      | 1440px   | 420px  |
+      | 390px    | 320px  |
+
+  Scenario: Visitor hovers a segment option
+    Given a page with an overlay panel whose dropdown is open at 1440px
+    When the visitor hovers an option such as &quot;Véhicules personnels récréatif&quot;
+    Then the option shows visual hover feedback
+    And the pointer changes to a link cursor
+
+  Scenario: Keyboard user operates the dropdown
+    Given a page with an overlay panel at 1440px
+    When the visitor tabs to the dropdown and presses Enter
+    Then the dropdown has a visible focus indicator
+    And Enter opens the list and the options are reachable with Tab or arrow keys
+    And Escape closes the list and returns focus to the dropdown
+
+  Scenario: Mobile visitor sees the panel at 390px
+    Given a page with an overlay panel at 390px
+    When the page loads
+    Then the heading, panel and dropdown fit the 390px viewport
+    And no page-level horizontal scroll appears
+
+  Scenario: Panel links resolve after migration
+    Given a migrated page with an overlay panel
+    When QA follows every link in the block
+    Then each link returns HTTP 200 on the fr-CA site
+    And no link points to the legacy AEM host
+
+  Scenario: Overlay panel without segment rows
+    Given an author adds an Overlay Panel block with an image and heading but no segment rows
+    When the page is previewed
+    Then the hero renders with its heading
+    And no empty dropdown is shown
+{noformat}
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 4 Content and product blocks · 1 Platform (before the first launch)
+*Evidence URLs (live pages of the supplied lists):*
+- https://fr.chevronlubricants.ca/
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E04-028__1.jpg — overlay-panel-component hero+overlay-panel on fr-chevronlubricants-ca (desktop)</pre><pre>Feature: Overlay panel: hero with segment dropdown overlaying the image
+  As a site visitor, I want to pick my vehicle or fleet segment from a panel over the hero, so that I can go straight to the content for my business.
+
+  Scenario: Author builds a hero with overlay panel
+    Given an author adds an Overlay Panel block with a background image, an h1 heading, and one row per segment holding a label and link
+    When the page is previewed at 1440px
+    Then the h1 heading (e.g. &quot;Passons à l’action&quot;) is the only heading in the block
+    And the panel sits over the hero image with a collapsed segment dropdown showing the first label
+    And every image renders with its alt text and a responsive rendition
+    And the layout matches the signed-off Storybook reference
+
+  Scenario Outline: Visitor opens the segment dropdown
+    Given a page with an overlay panel at &lt;viewport&gt;
+    When the visitor selects the dropdown &quot;Parcs de véhicules à essence + centres de service&quot;
+    Then the segment list opens over the hero
+    And the dropdown reports expanded to assistive technology
+    And the hero block height stays &lt;height&gt;
+    And no modal dialog opens
+    Examples:
+      | viewport | height |
+      | 1440px   | 420px  |
+      | 390px    | 320px  |
+
+  Scenario: Visitor hovers a segment option
+    Given a page with an overlay panel whose dropdown is open at 1440px
+    When the visitor hovers an option such as &quot;Véhicules personnels récréatif&quot;
+    Then the option shows visual hover feedback
+    And the pointer changes to a link cursor
+
+  Scenario: Keyboard user operates the dropdown
+    Given a page with an overlay panel at 1440px
+    When the visitor tabs to the dropdown and presses Enter
+    Then the dropdown has a visible focus indicator
+    And Enter opens the list and the options are reachable with Tab or arrow keys
+    And Escape closes the list and returns focus to the dropdown
+
+  Scenario: Mobile visitor sees the panel at 390px
+    Given a page with an overlay panel at 390px
+    When the page loads
+    Then the heading, panel and dropdown fit the 390px viewport
+    And no page-level horizontal scroll appears
+
+  Scenario: Panel links resolve after migration
+    Given a migrated page with an overlay panel
+    When QA follows every link in the block
+    Then each link returns HTTP 200 on the fr-CA site
+    And no link points to the legacy AEM host
+
+  Scenario: Overlay panel without segment rows
+    Given an author adds an Overlay Panel block with an image and heading but no segment rows
+    When the page is previewed
+    Then the hero renders with its heading
+    And no empty dropdown is shown
+</pre></details><details><summary><b>CP-E11-029</b> Bulk migration: remaining Find us (locator) pages (Lubricants B2B) <span class=muted>· step 12 · 1 Rollout (all waves) · High</span></summary><p><i>As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.</i></p><pre>As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+*Family:* Lubricants B2B
+
+*Scope*
+* [final list] 210 working pages (192 in your lists + 18 found beyond them) on 18 list(s); a page that is in two lists is migrated once and redirected from the other; every page: report/blocks-templates/templates/p1-locator.html
+* Pilot: https://www.chevronlubricants.com/en_us/home/services/pro-services/industrial-machinery/isoclean-program.html
+* Blocks not on the pilot: retailer-finder, contact-tiles, product-list-component, knowledge-center, social-media, cards-carousel-component, isoclean-calculator, image-carousel, accordion-text, overlay-panel-component
+* Not imported: 1 identical copies (same content under another URL); they redirect to the migrated page
+
+*Depends on:* CP-E11-028, CP-E11-004
+
+h3. Acceptance criteria
+{noformat}
+Feature: Bulk migration: remaining Find us (locator) pages (Lubricants B2B)
+  As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 47    |
+      | chevronlubricants-ca               | 42    |
+      | texacolubricants-com               | 31    |
+      | latinamerica-chevronlubricants-com | 20    |
+      | fr-chevronlubricants-ca            | 19    |
+      | nl-texacolubricants-com            | 5     |
+      | bg-texacolubricants-com            | 4     |
+      | cz-texacolubricants-com            | 4     |
+      | de-texacolubricants-com            | 4     |
+      | fr-texacolubricants-com            | 4     |
+      | gr-texacolubricants-com            | 4     |
+      | it-texacolubricants-com            | 4     |
+      | pl-texacolubricants-com            | 4     |
+      | ro-texacolubricants-com            | 4     |
+      | ru-texacolubricants-com            | 4     |
+      | se-texacolubricants-com            | 4     |
+      | hu-texacolubricants-com            | 3     |
+      | pt-texacolubricants-com            | 3     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example retailer-finder, contact-tiles, product-list-component, knowledge-center)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 12    | 5      |
+      | chevronlubricants-ca               | 10    | 5      |
+      | latinamerica-chevronlubricants-com | 10    | 5      |
+      | bg-texacolubricants-com            | 3     | 3      |
+      | cz-texacolubricants-com            | 3     | 3      |
+      | de-texacolubricants-com            | 3     | 3      |
+      | fr-texacolubricants-com            | 3     | 3      |
+      | gr-texacolubricants-com            | 3     | 3      |
+      | hu-texacolubricants-com            | 3     | 3      |
+      | it-texacolubricants-com            | 3     | 3      |
+      | nl-texacolubricants-com            | 3     | 3      |
+      | pl-texacolubricants-com            | 3     | 3      |
+      | pt-texacolubricants-com            | 3     | 3      |
+      | ro-texacolubricants-com            | 3     | 3      |
+      | ru-texacolubricants-com            | 3     | 3      |
+      | se-texacolubricants-com            | 3     | 3      |
+      | texacolubricants-com               | 3     | 3      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example best-in-class-assessment.html → best-in-class-assessment.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                               | copies |
+      | latinamerica-chevronlubricants-com | 1      |
+{noformat}
+
+*Four repositories: this story covers the 58 pages of this template owned by the Pod 1 websites (Chevron lubricants, Marine, Oronite, Chevron with Techron). Pages owned by the Texaco and Rewards websites are migrated by the Pod 2 and Pod 3 bulk-migration stories; their other addresses redirect.*
+
+*Plan:* Pod 1 · Chevron (repository chevron) · step 12 Rollout: launch the websites one by one · 1 Rollout (all waves)
+*Evidence URLs (live pages of the supplied lists):*
+- https://www.chevronlubricants.com/en_us/home/services/pro-services/industrial-machinery/isoclean-program.html
+*Screenshots (attach from the ZIP of this CSV):*
+- CP-E11-029__1.jpg — page www.chevronlubricants.com/en_us/home/services/pro-services/i</pre><pre>Feature: Bulk migration: remaining Find us (locator) pages (Lubricants B2B)
+  As a content lead, I want the remaining 210 Find us (locator) pages imported with the signed-off pilot rules, so that every site of Lubricants B2B has its Find us (locator) content before launch.
+
+  Scenario Outline: Remaining pages are imported per site
+    Given the pilot is signed off
+    When the remaining &lt;pages&gt; pages of &lt;site&gt; are imported
+    Then every page is created in the site content source
+    And the import report lists no failed page
+    Examples:
+      | site                               | pages |
+      | chevronlubricants-com              | 47    |
+      | chevronlubricants-ca               | 42    |
+      | texacolubricants-com               | 31    |
+      | latinamerica-chevronlubricants-com | 20    |
+      | fr-chevronlubricants-ca            | 19    |
+      | nl-texacolubricants-com            | 5     |
+      | bg-texacolubricants-com            | 4     |
+      | cz-texacolubricants-com            | 4     |
+      | de-texacolubricants-com            | 4     |
+      | fr-texacolubricants-com            | 4     |
+      | gr-texacolubricants-com            | 4     |
+      | it-texacolubricants-com            | 4     |
+      | pl-texacolubricants-com            | 4     |
+      | ro-texacolubricants-com            | 4     |
+      | ru-texacolubricants-com            | 4     |
+      | se-texacolubricants-com            | 4     |
+      | hu-texacolubricants-com            | 3     |
+      | pt-texacolubricants-com            | 3     |
+
+  Scenario: Pages with blocks not on the pilot
+    Given a page uses a component that the pilot did not have (for example retailer-finder, contact-tiles, product-list-component, knowledge-center)
+    When the import reaches that component
+    Then the page is flagged instead of imported without the component
+    And the parser is extended, reviewed on one page of that kind, and the flagged pages are re-imported
+
+  Scenario: Automated checks pass on every page
+    Given the imported pages of a site
+    When the validation job runs
+    Then each page has a title and description
+    And no section or block is empty
+    And every image and document link resolves
+    And every internal link resolves or is in the URL map
+    And no AEM author, preview or /content/ URL remains
+
+  Scenario Outline: Sampled pages match the source
+    Given the imported &lt;pages&gt; pages of &lt;site&gt;
+    When QA compares &lt;sample&gt; sampled pages with the live pages
+    Then each sampled page passes the visual and content check
+    And more than 5 % failing samples stops the batch until the rule is fixed
+    Examples:
+      | site                               | pages | sample |
+      | chevronlubricants-com              | 16    | 5      |
+      | fr-chevronlubricants-ca            | 12    | 5      |
+      | chevronlubricants-ca               | 10    | 5      |
+      | latinamerica-chevronlubricants-com | 10    | 5      |
+      | bg-texacolubricants-com            | 3     | 3      |
+      | cz-texacolubricants-com            | 3     | 3      |
+      | de-texacolubricants-com            | 3     | 3      |
+      | fr-texacolubricants-com            | 3     | 3      |
+      | gr-texacolubricants-com            | 3     | 3      |
+      | hu-texacolubricants-com            | 3     | 3      |
+      | it-texacolubricants-com            | 3     | 3      |
+      | nl-texacolubricants-com            | 3     | 3      |
+      | pl-texacolubricants-com            | 3     | 3      |
+      | pt-texacolubricants-com            | 3     | 3      |
+      | ro-texacolubricants-com            | 3     | 3      |
+      | ru-texacolubricants-com            | 3     | 3      |
+      | se-texacolubricants-com            | 3     | 3      |
+      | texacolubricants-com               | 3     | 3      |
+
+  Scenario: Late content changes are re-imported
+    Given the content freeze date of the site
+    When the delta import runs before launch
+    Then pages changed on AEM after the first import are re-imported
+    And pages created after the first import are imported
+
+  Scenario: Authors spot-check their pages
+    Given the site&#x27;s imported pages
+    When an author of each site opens a sample of them
+    Then the author can edit them with the same blocks as the pilot
+    And issues found are logged against this story
+
+  Scenario Outline: Identical copies are redirected, not imported
+    Given the &lt;copies&gt; pages of &lt;site&gt; whose content is identical to a migrated page (for example best-in-class-assessment.html → best-in-class-assessment.html)
+    When the URL map is generated
+    Then each copy has one 301 entry to the migrated page
+    And no copy is created in the content source
+    And the migrated page is the only one in the sitemap and the query index
+    Examples:
+      | site                               | copies |
+      | latinamerica-chevronlubricants-com | 1      |
+</pre></details>
+<h2>Where it is used (websites)</h2><table class=''><tr><th>Website (list)</th><th>Brand look</th><th>Brand file</th><th>Wave</th><th class=n>Pages in your list</th><th class=n>Pages beyond the list</th><th>Evidence</th></tr><tr><td><a href='../../all-websites/sites/fr-chevronlubricants-ca.html'>fr.chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>4</td><td class=n>0</td><td><a href='https://fr.chevronlubricants.ca/' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/latinamerica-chevronlubricants-com.html'>latinamerica.chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>0</td><td class=n>3</td><td><a href='https://latinamerica.chevronlubricants.com/es_mx/home-gasoline-fleets-and-oil-change-service-center.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-ca.html'>chevronlubricants.ca</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.1 Chevron lubricants Canada and Latin America</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.chevronlubricants.ca/content/chevron-lubricants/fr_ca/home.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevronlubricants-com.html'>chevronlubricants.com</a></td><td>Chevron Lubricants</td><td>Chevron</td><td>1.0 Pilot</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.chevronlubricants.com/content/chevron-lubricants/fr_ca/home.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/chevrontexacorewards-com.html'>chevrontexacorewards.com</a></td><td>Chevron Texaco Rewards / ExtraMile</td><td>Rewards / ExtraMile</td><td>3.1 Chevron Texaco Rewards</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.chevrontexacorewards.com/content/chevron-lubricants/fr_ca/home.html' target=_blank rel=noopener>example</a></td></tr><tr><td><a href='../../all-websites/sites/texacolubricants-com.html'>texacolubricants.com</a></td><td>Texaco Lubricants</td><td>Texaco lubricants</td><td>2.1 Texaco lubricants hub</td><td class=n>1</td><td class=n>0</td><td><a href='https://www.texacolubricants.com/content/chevron-lubricants/fr_ca/home.html' target=_blank rel=noopener>example</a></td></tr></table>
+<h2>Templates that use it</h2><table class=''><tr><th>Template</th><th class=n>Pages</th></tr><tr><td><a href='../templates/p1-home.html'>home</a></td><td class=n>5</td></tr><tr><td><a href='../templates/p1-locator.html'>locator</a></td><td class=n>3</td></tr><tr><td><a href='../templates/p1-content-page.html'>content-page</a></td><td class=n>2</td></tr><tr><td>redirect-alias</td><td class=n>1</td></tr></table>
+<h2>Variations (block analysis)</h2><table class=''><tr><th>Variation</th><th class=n>Pages</th><th>Theme options</th><th>Looks captured</th><th>Top websites</th></tr><tr><td>hero+overlay-panel</td><td class=n>3</td><td></td><td>chevron</td><td>fr-chevronlubricants-ca 3</td></tr></table></main></body></html>
